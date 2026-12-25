@@ -3,1493 +3,1706 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 欧洲旅行互动地图攻略 · 西班牙 · 法国 · 瑞士</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <title>2027 欧洲三国互动行程表 · 西班牙 · 法国 · 瑞士</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            spain: { light: '#FEF2F2', DEFAULT: '#DC2626', dark: '#991B1B' },
+            france: { light: '#EEF2FF', DEFAULT: '#4F46E5', dark: '#3730A3' },
+            swiss: { light: '#F0FDFA', DEFAULT: '#0D9488', dark: '#115E59' },
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --surface-soft: #f1eee8;
-      --text: #1c2127;
-      --text-muted: #5a6169;
-      --border: #e3ded5;
-      --accent: #1d4e89;
-      --barcelona: #c2410c;
-      --barcelona-soft: #fff1eb;
-      --madrid: #b91c1c;
-      --madrid-soft: #fef2f2;
-      --paris: #1e3a8a;
-      --paris-soft: #eff6ff;
-      --swiss: #0f766e;
-      --swiss-soft: #f0fdfa;
-      --gold: #a16207;
-      --gold-soft: #fefce8;
-      --green: #166534;
-      --green-soft: #f0fdf4;
-      --radius: 14px;
-      --shadow: 0 4px 18px rgba(24, 24, 27, 0.06);
-      --header-h: 64px;
-      --daybar-h: 52px;
+    html, body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
-    /* Top Header */
-    .topbar {
-      height: var(--header-h);
-      background: linear-gradient(120deg, #0f2942 0%, #1d4e89 55%, #0f766e 100%);
-      color: #fff;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.2);
-      z-index: 60;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.16);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .brand h1 {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand small {
-      display: block;
-      font-size: 11.5px;
-      opacity: 0.85;
-      font-weight: 400;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .city-tabs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .city-tabs::-webkit-scrollbar { display: none; }
-    .city-btn {
-      border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s;
-    }
-    .city-btn:hover { background: rgba(255,255,255,0.24); }
-    .city-btn.active {
-      background: #fff;
-      color: #0f2942;
-      border-color: #fff;
-    }
-    .city-btn[data-city="barcelona"].active { color: var(--barcelona); }
-    .city-btn[data-city="madrid"].active { color: var(--madrid); }
-    .city-btn[data-city="paris"].active { color: var(--paris); }
-    .city-btn[data-city="swiss"].active { color: var(--swiss); }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .info-modal-btn {
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.18s;
-    }
-    .info-modal-btn:hover { background: rgba(255,255,255,0.28); }
-
-    /* Day Strip */
-    .daybar {
-      height: var(--daybar-h);
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      z-index: 50;
-    }
-    .day-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex: 1;
-      padding: 4px 0;
-    }
-    .day-pills::-webkit-scrollbar { display: none; }
-    .day-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-    .day-pill:hover { border-color: #b7afa2; }
-    .day-pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .day-pill.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-    .day-pill[data-city="barcelona"].active { background: var(--barcelona); border-color: var(--barcelona); }
-    .day-pill[data-city="madrid"].active { background: var(--madrid); border-color: var(--madrid); }
-    .day-pill[data-city="paris"].active { background: var(--paris); border-color: var(--paris); }
-    .day-pill[data-city="swiss"].active { background: var(--swiss); border-color: var(--swiss); }
-
-    .search-wrap {
-      position: relative;
-      width: 210px;
-      flex-shrink: 0;
-    }
-    .search-wrap input {
-      width: 100%;
-      padding: 6px 12px 6px 32px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 12.5px;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .search-wrap input:focus {
-      border-color: var(--accent);
-      background: #fff;
-    }
-    .search-wrap span {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 12px;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    /* Mobile Toggle */
-    .mobile-toggle {
-      display: none;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 16px;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .mobile-toggle button {
-      flex: 1;
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .mobile-toggle button.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    /* Split Workspace */
-    .workspace {
-      flex: 1;
-      display: flex;
-      min-height: 0;
-      position: relative;
-    }
-
-    /* Left List Panel */
-    .sidebar {
-      width: 450px;
-      max-width: 46vw;
-      background: var(--bg);
-      border-right: 1px solid var(--border);
-      overflow-y: auto;
-      padding: 14px 14px 36px;
-      flex-shrink: 0;
-    }
-    .sidebar-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-    }
-    .sidebar-summary strong { color: var(--text); }
-
-    .day-group {
-      margin-bottom: 20px;
-    }
-    .day-group-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      padding: 6px 8px;
-      border-radius: 10px;
-      transition: background 0.15s;
-    }
-    .day-group-header:hover { background: var(--surface-soft); }
-    .day-group-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .day-date-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      color: #fff;
-    }
-    .day-note-box {
-      font-size: 12px;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 9px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .day-note-box strong { color: var(--text); }
-
-    .place-item {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px;
-      display: flex;
-      gap: 11px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-      transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
-    }
-    .place-item:hover {
-      border-color: #bfb7aa;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow);
-    }
-    .place-item.selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.14);
-    }
-    .place-item[data-city="barcelona"].selected { border-color: var(--barcelona); box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.14); }
-    .place-item[data-city="madrid"].selected { border-color: var(--madrid); box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14); }
-    .place-item[data-city="paris"].selected { border-color: var(--paris); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14); }
-    .place-item[data-city="swiss"].selected { border-color: var(--swiss); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
-
-    .place-thumb {
-      width: 96px;
-      height: 82px;
-      border-radius: 10px;
-      overflow: hidden;
-      flex-shrink: 0;
-      position: relative;
-      background: #e6e0d6;
-    }
-    .place-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .thumb-num {
-      position: absolute;
-      top: 5px;
-      left: 5px;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 5px;
-      border-radius: 999px;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.28);
-    }
-    .place-content {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .place-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .place-name {
-      font-size: 14px;
-      font-weight: 750;
-      line-height: 1.28;
-      color: var(--text);
-    }
-    .place-name a:hover { color: var(--accent); text-decoration: underline; }
-    .badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .badge-slot { background: var(--surface-soft); color: #444; }
-    .badge-hotel { background: #e0f2fe; color: #075985; }
-    .badge-alt { background: #fef3c7; color: #92400e; }
-    .badge-booked { background: #dcfce7; color: #166534; }
-    .badge-station { background: #ede9fe; color: #5b21b6; }
-    .badge-airport { background: #dbeafe; color: #1d4ed8; }
-
-    .place-en {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .place-desc {
-      font-size: 12px;
-      color: #3f444c;
-      line-height: 1.48;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-    .place-item.selected .place-desc {
-      -webkit-line-clamp: unset;
-    }
-    .place-tip {
-      display: none;
-      font-size: 11.5px;
-      color: #4b5563;
-      background: var(--surface-soft);
-      border-radius: 8px;
-      padding: 6px 8px;
-      margin-bottom: 7px;
-      line-height: 1.45;
-    }
-    .place-item.selected .place-tip { display: block; }
-
-    .place-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: auto;
-    }
-    .btn-mini {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 650;
-      padding: 4px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.15s;
-    }
-    .btn-mini:hover { border-color: #9ca3af; background: var(--surface-soft); }
-    .btn-mini.gmap {
-      background: #1c2127;
-      color: #fff;
-      border-color: #1c2127;
-    }
-    .btn-mini.gmap:hover { background: var(--accent); border-color: var(--accent); }
-
-    /* Right Map Container */
-    .map-pane {
-      flex: 1;
-      position: relative;
-      background: #e9e4dc;
-      min-width: 0;
-    }
-    #map {
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-    .map-legend {
-      position: absolute;
-      left: 14px;
-      bottom: 18px;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      box-shadow: var(--shadow);
-      font-size: 11.5px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      max-width: calc(100% - 28px);
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 600;
-      color: #374151;
-    }
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      display: inline-block;
-    }
-    .legend-dot.dashed {
-      background: transparent;
-      border: 2px dashed #92400e;
-    }
-    .map-float-actions {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .map-tool-btn {
-      background: rgba(255,255,255,0.95);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 650;
-      color: var(--text);
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s;
-    }
-    .map-tool-btn:hover { background: #fff; border-color: var(--accent); color: var(--accent); }
-    .map-tool-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
-
-    /* Custom Leaflet Markers */
+    /* Custom Map Marker Styling */
     .custom-pin {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 30px;
       height: 30px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      color: #fff;
-      font-weight: 800;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-weight: 700;
       font-size: 12px;
-      border: 2.5px solid #fff;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.32);
-      transition: transform 0.15s;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+      transition: transform 0.2s ease;
     }
-    .custom-pin span { transform: rotate(45deg); display: block; line-height: 1; }
-    .custom-pin.hotel { border-radius: 10px; transform: rotate(0deg); font-size: 14px; }
-    .custom-pin.hotel span { transform: rotate(0deg); }
-    .custom-pin.station { border-radius: 999px; transform: rotate(0deg); font-size: 13px; border-color: #fde68a; }
-    .custom-pin.station span { transform: rotate(0deg); }
-    .custom-pin.airport { border-radius: 10px; transform: rotate(0deg); font-size: 13px; border-color: #bfdbfe; }
-    .custom-pin.airport span { transform: rotate(0deg); }
-    .custom-pin.alt { border-style: dashed; border-width: 2px; }
     .custom-pin.active-pin {
-      width: 36px;
-      height: 36px;
-      font-size: 13.5px;
-      box-shadow: 0 0 0 5px rgba(255,255,255,0.65), 0 6px 16px rgba(0,0,0,0.4);
+      transform: scale(1.25);
+      z-index: 999 !important;
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.85), 0 6px 14px rgba(15, 23, 42, 0.35);
     }
-
-    /* Leaflet Popup Card */
+    .custom-pin-food {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #F59E0B;
+      color: #ffffff;
+      font-size: 11px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
+    }
     .leaflet-popup-content-wrapper {
-      padding: 0;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+      border-radius: 12px !important;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important;
     }
     .leaflet-popup-content {
-      margin: 0 !important;
-      width: 280px !important;
-    }
-    .popup-card img {
-      width: 100%;
-      height: 148px;
-      object-fit: cover;
-      display: block;
-      background: #e5e0d8;
-    }
-    .popup-body { padding: 12px 13px 13px; }
-    .popup-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-    .popup-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.3;
-      margin-bottom: 2px;
-    }
-    .popup-en {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 7px;
-    }
-    .popup-desc {
-      font-size: 12.5px;
-      color: #374151;
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-    .popup-tip {
-      font-size: 11.5px;
-      color: #4b5563;
-      background: var(--surface-soft);
-      padding: 6px 8px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      line-height: 1.45;
-    }
-    .popup-gmap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: #1c2127;
-      color: #fff !important;
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: background 0.15s;
-    }
-    .popup-gmap:hover { background: var(--accent); }
-
-    /* Offline Map Fallback */
-    .map-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      background: var(--bg);
-      color: var(--text-muted);
-      z-index: 30;
+      margin: 12px 14px !important;
+      font-family: 'Inter', 'Noto Sans SC', sans-serif !important;
     }
 
-    /* Info Modal (Bookings & Updates) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: 18px;
-      max-width: 780px;
-      width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 22px 24px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .modal-head h2 { font-size: 19px; font-weight: 800; }
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .modal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .m-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-    }
-    .m-card strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--text); }
-    .m-card p { color: var(--text-muted); line-height: 1.5; }
-    .m-card .links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-    .m-link {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .m-link:hover { background: var(--accent); color: #fff; }
-    .modal-foot {
-      font-size: 12px;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-    .modal-foot a { color: var(--accent); text-decoration: underline; }
-
-    .empty-list {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-muted);
-      font-size: 13px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-    }
-
-    @media (max-width: 900px) {
-      .topbar { padding: 0 12px; gap: 8px; }
-      .brand small { display: none; }
-      .city-tabs { display: none; }
-      .search-wrap { width: 150px; }
-      .mobile-toggle { display: flex; }
-      .workspace { position: relative; }
-      .sidebar {
-        width: 100%;
-        max-width: 100%;
-        border-right: none;
-        display: block;
-      }
-      .map-pane {
-        position: absolute;
-        inset: 0;
-        display: none;
-      }
-      body.mobile-map .sidebar { display: none; }
-      body.mobile-map .map-pane { display: block; }
-    }
+    /* Hide scrollbar for horizontal day pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">🗺️</div>
-      <div>
-        <h1>2027 欧洲旅行互动地图</h1>
-        <small>2/10–2/21 · 巴塞罗那 → 马德里 → 巴黎 → 因特拉肯 → 卢塞恩 → 苏黎世</small>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand / Trip Title -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-teal-600 to-rose-500 flex items-center justify-center text-white shadow-md">
+            <i class="fa-solid fa-earth-europe text-lg"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">2027 欧洲三国冬日之旅</h1>
+            <p class="text-xs text-slate-500 flex items-center flex-wrap gap-x-2 gap-y-0.5">
+              <span><i class="fa-regular fa-calendar mr-1"></i>2027/02/10 – 02/21（2/22 抵沪）</span>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <span class="text-rose-600 font-medium">西</span>·<span class="text-indigo-600 font-medium">法</span>·<span class="text-teal-600 font-medium">瑞</span>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <span>所有时间均为当地时间</span>
+            </p>
+          </div>
+        </div>
+        <!-- Mobile Map Toggle Button -->
+        <button id="mobileMapToggle" onclick="toggleMobileMap()" class="lg:hidden px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-map-location-dot text-indigo-600"></i>
+          <span id="mobileMapToggleText">展开地图</span>
+        </button>
       </div>
-    </div>
 
-    <div class="city-tabs" role="tablist" aria-label="按城市缩放地图">
-      <button class="city-btn active" data-city="all">全部路线</button>
-      <button class="city-btn" data-city="barcelona">巴塞罗那</button>
-      <button class="city-btn" data-city="madrid">马德里</button>
-      <button class="city-btn" data-city="paris">巴黎</button>
-      <button class="city-btn" data-city="swiss">瑞士</button>
-    </div>
-
-    <div class="topbar-right">
-      <button class="info-modal-btn" id="open-info">🎫 已购 / 更新</button>
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+        <button onclick="switchMainTab('itinerary')" id="tab-itinerary" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap bg-slate-900 text-white shadow-sm">
+          <i class="fa-solid fa-route"></i> 每日行程 & 地图
+        </button>
+        <button onclick="switchMainTab('tickets')" id="tab-tickets" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          <i class="fa-solid fa-ticket"></i> 门票 & 2月核查
+        </button>
+        <button onclick="switchMainTab('dining')" id="tab-dining" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          <i class="fa-solid fa-utensils"></i> 美食餐厅库
+        </button>
+        <button onclick="switchMainTab('swiss')" id="tab-swiss" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          <i class="fa-solid fa-train-subway"></i> 瑞士通票 vs 半价卡
+        </button>
+      </nav>
     </div>
   </header>
 
-  <div class="daybar">
-    <div class="day-pills" id="day-pills"></div>
-    <div class="search-wrap">
-      <span>🔍</span>
-      <input type="search" id="search-input" placeholder="搜索景点 / 酒店..." aria-label="搜索景点或酒店" />
-    </div>
-  </div>
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto">
 
-  <div class="mobile-toggle">
-    <button id="m-list-btn" class="active">📋 行程列表</button>
-    <button id="m-map-btn">🗺️ 互动地图</button>
-  </div>
+    <!-- ==================== VIEW 1: ITINERARY + INTERACTIVE MAP ==================== -->
+    <section id="view-itinerary" class="view-section">
+      <!-- Day Selector Bar -->
+      <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5 sticky top-[106px] lg:top-[65px] z-30">
+        <div id="daySelectorBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <!-- Dynamically populated day buttons -->
+        </div>
+      </div>
 
-  <div class="workspace">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-summary">
-        <span>共 <strong id="visible-count">--</strong> 个标注点 · 点卡片定位地图，点按钮跳转 <strong>Google Maps</strong></span>
-        <button class="btn-mini" id="reset-view">重置视野</button>
-      </div>
-      <div id="itinerary-list"></div>
-    </aside>
+      <!-- Split Screen Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-135px)]">
+        <!-- Left Column: Timeline & Day Details -->
+        <div class="lg:col-span-6 xl:col-span-5 p-4 sm:p-6 space-y-5 overflow-y-auto">
+          <!-- Day Hero Summary Card -->
+          <div id="dayHeroCard" class="rounded-2xl p-5 border shadow-sm bg-white">
+            <!-- Populated by JS -->
+          </div>
 
-    <section class="map-pane">
-      <div id="map"></div>
-      <div class="map-float-actions">
-        <button class="map-tool-btn active" id="toggle-lines" title="显示或隐藏行程连线">🧭 行程连线</button>
-        <button class="map-tool-btn" id="fit-all-btn" title="缩放到当前筛选全部地点">🎯 适应视野</button>
-        <button class="map-tool-btn" id="switch-basemap" title="切换街道、地形、卫星底图">🛰️ 切换底图</button>
-      </div>
-      <div class="map-legend">
-        <span class="legend-item"><i class="legend-dot" style="background:var(--barcelona)"></i>巴塞罗那</span>
-        <span class="legend-item"><i class="legend-dot" style="background:var(--madrid)"></i>马德里</span>
-        <span class="legend-item"><i class="legend-dot" style="background:var(--paris)"></i>巴黎</span>
-        <span class="legend-item"><i class="legend-dot" style="background:var(--swiss)"></i>瑞士</span>
-        <span class="legend-item">🏨 酒店</span>
-        <span class="legend-item">✈️ 机场</span>
-        <span class="legend-item">🚆 车站/缆车</span>
-        <span class="legend-item"><i class="legend-dot dashed"></i>备选 / 机动</span>
-      </div>
-      <div class="map-fallback" id="map-fallback">
-        <div>
-          <h3>暂时无法加载地图瓦片</h3>
-          <p style="margin-top:6px;">请检查网络连接后刷新页面。左侧全部景点介绍与 Google Maps 跳转链接仍可正常使用。</p>
+          <!-- Optimization & Special Alerts for this Day -->
+          <div id="dayAlertsContainer" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Interactive Timeline -->
+          <div id="dayTimeline" class="space-y-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Nearby Restaurants for this Day -->
+          <div id="dayRestaurants" class="pt-4 border-t border-slate-200">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Interactive Leaflet Map -->
+        <div id="mapColumn" class="hidden lg:block lg:col-span-6 xl:col-span-7 relative border-l border-slate-200 bg-slate-100">
+          <div class="sticky top-[120px] h-[55vh] lg:h-[calc(100vh-120px)] w-full relative">
+            <div id="map" class="w-full h-full z-10"></div>
+
+            <!-- Floating Map Controls -->
+            <div class="absolute top-3 right-3 z-20 flex flex-col gap-2">
+              <button onclick="fitCurrentDayBounds()" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-2 rounded-xl shadow-md border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-compress-arrows-alt text-indigo-600"></i> 居中当日全览
+              </button>
+              <button onclick="fitAllTripBounds()" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-2 rounded-xl shadow-md border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-globe text-teal-600"></i> 三国全程总览
+              </button>
+              <button onclick="toggleFoodMarkers()" id="btnToggleFood" class="bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-2 rounded-xl shadow-md border border-amber-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-utensils text-amber-600"></i> <span>隐藏餐厅点位</span>
+              </button>
+              <button onclick="switchBasemap()" id="btnSwitchBasemap" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-2 rounded-xl shadow-md border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-layer-group text-slate-600"></i> <span>地形底图</span>
+              </button>
+            </div>
+
+            <!-- Floating Map Legend -->
+            <div class="absolute bottom-4 left-3 z-20 bg-white/95 backdrop-blur px-3.5 py-2 rounded-xl shadow-md border border-slate-200 text-[11px] text-slate-600 flex items-center gap-3">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>西班牙</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>法国</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>瑞士</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>推荐餐厅</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- Info Modal: Confirmed Bookings + Updates -->
-  <div class="modal-backdrop" id="info-modal" aria-hidden="true">
-    <div class="modal" role="dialog" aria-labelledby="modal-title">
-      <div class="modal-head">
-        <h2 id="modal-title">🎫 已购票据、酒店与行前更新</h2>
-        <button class="modal-close" id="close-info" aria-label="关闭">×</button>
+    <!-- ==================== VIEW 2: TICKETS, STUDENT DISCOUNTS & FEB ALERTS ==================== -->
+    <section id="view-tickets" class="view-section hidden p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">🎫 门票预约提醒、学生优惠与 2 月冬季核查</h2>
+          <p class="text-sm text-slate-500 mt-1">勾选状态会自动保存在浏览器本地，方便行前逐项落实。</p>
+        </div>
+        <div id="checklistProgress" class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-semibold">
+          已完成 0 / 0 项
+        </div>
       </div>
 
-      <h3 style="font-size:14.5px;margin-bottom:8px;">已购交通与门票</h3>
-      <div class="modal-grid" id="modal-bookings"></div>
+      <!-- 2027 February Special Verification Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm">
+          <div class="flex items-center gap-2 text-rose-700 font-bold text-sm mb-2">
+            <i class="fa-solid fa-calendar-check"></i> 2/12 桂尔宫 Santa Eulàlia 免费日
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            2 月 12 日恰逢巴塞罗那冬季守护神节 <b>Santa Eulàlia</b>，桂尔宫面向公众免费开放（周一闭馆，周五正常 10:00–17:30 开放）。官网通常于 <b>2/8 左右放票</b>，名额有限，建议准点抢 10:00 场次。
+          </p>
+        </div>
 
-      <h3 style="font-size:14.5px;margin-bottom:8px;">这几天补查的攻略更新</h3>
-      <div class="modal-grid" id="modal-updates"></div>
+        <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm">
+          <div class="flex items-center gap-2 text-amber-700 font-bold text-sm mb-2">
+            <i class="fa-solid fa-futbol"></i> 诺坎普球场翻新与时段优化
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Spotify Camp Nou 仍处于改造阶段，参观以<b>巴萨沉浸式博物馆 + 施工观景台</b>为主（约 1.5 小时）。因 Hostal Sans 距球场极近（地铁 L5 仅 2 站），<b>最顺路时段为 2/12（周五）上午 09:30</b>，逛完回酒店拿行李直奔 Sants 站，零回头路！
+          </p>
+        </div>
 
-      <div class="modal-foot">
-        数据整理自 <strong>旅行计划.docx</strong>（时间均为当地时间；景点和瑞士境内换乘是攻略安排，不代表都已订票）。原参考讨论：
-        <a href="https://chatgpt.com/c/6ac22d2f-daf4-83e9-93b9-030decd8d642" target="_blank" rel="noopener noreferrer">之前的完整行程讨论 ↗</a>
+        <div class="bg-white rounded-2xl p-5 border border-indigo-200 shadow-sm">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm mb-2">
+            <i class="fa-solid fa-snowflake"></i> 巴黎迪士尼《冰雪奇缘》已开放
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Disney Adventure World（原影城）的 <b>World of Frozen 园区</b>已于 2026 年 3 月 29 日正式开园，2027 年 2 月可完整打卡！此外，<b>卢浮宫周二闭馆、周一正常开放</b>，你排在 2/15（周一）完美避开闭馆日。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-teal-200 shadow-sm">
+          <div class="flex items-center gap-2 text-teal-700 font-bold text-sm mb-2">
+            <i class="fa-solid fa-masks-theater"></i> 2/17 巴塞尔狂欢节 (Fasnacht)
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            2027 年巴塞尔狂欢节官方日期为 <b>2 月 15–17 日</b>！你抵达巴塞尔的 <b>2/17（周三）恰逢收官日</b>，下午 <b>13:30–18:00</b> 有第二场盛大花车巡游（Cortège）。可在 Basel SBB 存包后看 1 小时巡游，约 15:00 再乘车去因特拉肯！
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-sky-200 shadow-sm">
+          <div class="flex items-center gap-2 text-sky-700 font-bold text-sm mb-2">
+            <i class="fa-solid fa-cable-car"></i> 瑞士 2 月山地缆车维护核查
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            2 月属瑞士冬季滑雪旺季，主干线路<b>全部正常运营</b>：① 艾格快线 & 少女峰铁路全年 365 天运营；② <b>雪朗峰新缆车 Schilthornbahn 20XX</b>（Stechelberg 直达 Mürren–Birg–Schilthorn）全年无休，检修在 4 月底；③ 瑞吉山齿轨列车与卢塞恩冬季游船均开行，但冬季船班较少，须提前查好 SBB 时刻。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-sm">
+          <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm mb-2">
+            <i class="fa-solid fa-graduation-cap"></i> 学生证优惠核查汇总
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            务必随身携带<b>英文/国际学生证原件 + 护照</b>：<br/>
+            • <b>普拉多博物馆</b>：18–25 岁全日制学生免费！<br/>
+            • <b>巴特罗之家 / 米拉之家</b>：立减约 €6–€8<br/>
+            • <b>圣家堂</b>：约减 €2；<b>古埃尔公园</b>：无常规学生票<br/>
+            • <b>卢浮宫</b>：26 岁以下免票仅限欧盟居民，需购成人票。
+          </p>
+        </div>
       </div>
-    </div>
+
+      <!-- Interactive Booking Checklist -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="font-bold text-slate-800 text-sm sm:text-base"><i class="fa-solid fa-list-check text-indigo-600 mr-2"></i>行前预约 & 确认清单（可点击勾选）</h3>
+          <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-rose-600 transition">重置勾选</button>
+        </div>
+        <div id="ticketChecklistBody" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DINING GUIDE ==================== -->
+    <section id="view-dining" class="view-section hidden p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">🍽️ 五城高性价比口碑餐厅库</h2>
+          <p class="text-sm text-slate-500 mt-1">精选各城市酒店步行圈 & 核心景点周边 Google 4.5★+ 本地口碑名店，点击「定位地图」可直接跳转查看位置。</p>
+        </div>
+        <div id="diningCityFilters" class="flex items-center gap-1.5 flex-wrap">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="diningGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SWISS TRAVEL PASS VS HALF FARE CARD ==================== -->
+    <section id="view-swiss" class="view-section hidden p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
+      <div class="bg-gradient-to-r from-teal-700 to-emerald-700 rounded-2xl p-6 text-white shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">2026/2027 最新官方费率核查</span>
+            <h2 class="text-xl sm:text-2xl font-bold">🇨🇭 瑞士旅行通票 (STP) vs 半价卡 (SHFC) 费用精算</h2>
+            <p class="text-sm text-teal-100 mt-1">覆盖 2/17–2/21 共 5 天行程（巴塞尔 → 因特拉肯 → 少女峰 → 雪朗峰 → 卢塞恩 → 瑞吉山 → 苏黎世机场）</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-xl p-3 text-xs space-y-1 shrink-0">
+            <div>• 半价卡 (1个月)：<b>CHF 150</b>（2026年起已由120上调）</div>
+            <div>• 6天通票 (2等座)：成人 <b>CHF 399</b> / 青年(&lt;25) <b>CHF 282</b></div>
+            <div>• 注：STP无5天票，5天行程需买6天票或4天+单买</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Calculator Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-5">
+          <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-teal-600"></i> 自定义行程参数
+          </h3>
+
+          <!-- Age Group -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-2">出行人年龄类型（影响 STP 青年票价）</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setSwissAge('adult')" id="btnAgeAdult" class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition bg-teal-600 text-white border-teal-600">
+                成人 (25岁及以上)
+              </button>
+              <button onclick="setSwissAge('youth')" id="btnAgeYouth" class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+                青年 (16–24岁)
+              </button>
+            </div>
+          </div>
+
+          <!-- Excursion Toggles -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-semibold text-slate-600">勾选计划前往的山地/景点路段</label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="chkJungfrau" checked onchange="recalcSwiss()" class="w-4 h-4 accent-teal-600 rounded" />
+                <div>
+                  <div class="text-xs font-bold text-slate-800">2/18 少女峰往返环线</div>
+                  <div class="text-[11px] text-slate-500">艾格快线上 + 文根下（半价卡5折 / STP仅山顶75折）</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">全价 ~224</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="chkSchilthorn" checked onchange="recalcSwiss()" class="w-4 h-4 accent-teal-600 rounded" />
+                <div>
+                  <div class="text-xs font-bold text-slate-800">2/19 雪朗峰 + 米伦往返</div>
+                  <div class="text-[11px] text-slate-500">经劳特布龙嫩–施特歇尔贝格新缆车</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">全价 ~114</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="chkRigi" checked onchange="recalcSwiss()" class="w-4 h-4 accent-teal-600 rounded" />
+                <div>
+                  <div class="text-xs font-bold text-slate-800">2/21 晴天：瑞吉山 + 卢塞恩湖游船</div>
+                  <div class="text-[11px] text-slate-500">STP 全免！若阴天取消则勾选关闭</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">全价 ~80</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="chkSupersaver" onchange="recalcSwiss()" class="w-4 h-4 accent-teal-600 rounded" />
+                <div>
+                  <div class="text-xs font-bold text-slate-800">半价卡叠加 SBB 早鸟票 (Supersaver)</div>
+                  <div class="text-[11px] text-slate-500">巴塞尔→因特拉肯、卢塞恩→机场提前订可再省 ~25 CHF</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-emerald-600">-25 CHF</span>
+            </label>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+            <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>
+            <b>省钱小贴士：</b>入住因特拉肯酒店（Hotel Harder Minerva）与卢塞恩酒店（Hotel Luzernerhof）均会<b>免费赠送当地游客卡</b>，已包含因特拉肯及卢塞恩市内公交，无需额外买市内交通票！
+          </div>
+        </div>
+
+        <!-- Results & Comparison Table -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Verdict Banner -->
+          <div id="swissVerdictCard" class="rounded-2xl p-5 border-2 shadow-sm bg-white">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Itemized Breakdown Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-bold text-slate-800 text-sm">逐段费用明细（单位：瑞士法郎 CHF / 2等座）</h3>
+              <span class="text-[11px] text-slate-500">1 CHF ≈ 8.2 RMB</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-4 font-semibold">路段 / 项目</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">原价</th>
+                    <th class="py-2.5 px-3 font-semibold text-right text-teal-700">半价卡</th>
+                    <th class="py-2.5 px-3 font-semibold text-right text-indigo-700">STP 6天</th>
+                  </tr>
+                </thead>
+                <tbody id="swissTableBody" class="divide-y divide-slate-100">
+                  <!-- Populated by JS -->
+                </tbody>
+                <tfoot id="swissTableFoot" class="bg-slate-50 font-bold border-t-2 border-slate-200">
+                  <!-- Populated by JS -->
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 pointer-events-none">
+    <i class="fa-solid fa-circle-info text-teal-400"></i>
+    <span id="toastMsg">提示信息</span>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
   <script>
-    const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-    const wikiImg = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=800`;
-
-    const CITY_COLORS = {
-      barcelona: '#c2410c',
-      madrid: '#b91c1c',
-      paris: '#1e3a8a',
-      swiss: '#0f766e',
-    };
-    const CITY_NAMES = {
-      barcelona: '巴塞罗那',
-      madrid: '马德里',
-      paris: '巴黎',
-      swiss: '瑞士',
+    // =========================================================================
+    // 1. MASTER ITINERARY DATA (2027/02/10 - 02/21, All Local Times)
+    // =========================================================================
+    const COUNTRY_META = {
+      ES: { name: '西班牙', color: '#DC2626', bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200', badge: 'bg-rose-600' },
+      FR: { name: '法国', color: '#4F46E5', bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', badge: 'bg-indigo-600' },
+      CH: { name: '瑞士', color: '#0D9488', bg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200', badge: 'bg-teal-600' }
     };
 
-    function fallbackSvg(title, city) {
-      const c1 = CITY_COLORS[city] || '#1f2937';
-      const safe = title.replace(/[<>&'"]/g, '');
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="#0f2942"/></linearGradient></defs>
-        <rect width="600" height="360" fill="url(#g)"/>
-        <text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="38">📍</text>
-        <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700">${safe}</text>
-      </svg>`;
-      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    const RESTAURANTS = [
+      // Barcelona
+      {
+        id: 'r-bcn-1', city: '巴塞罗那', country: 'ES', near: '酒店 Hostal Sans 附近',
+        name: 'La Tere Gastrobar', rating: '4.6 ★ (2.2K)', price: '€€ (约€20–30)',
+        desc: 'Sants 区高人气创意加泰罗尼亚 Tapas 酒馆，距离 Hostal Sans 步行仅 5 分钟，松露薯球与烤章鱼口碑极佳。',
+        hours: '周一–四 13:00–17:00, 20:00–00:00；周五–六全天', lat: 41.3765, lng: 2.1375
+      },
+      {
+        id: 'r-bcn-2', city: '巴塞罗那', country: 'ES', near: '酒店 Hostal Sans 附近',
+        name: 'Bar LUTE', rating: '4.7 ★ (1.3K)', price: '€ (约€15–22)',
+        desc: '本地居民私藏小馆，主打地道海鲜 Tapas 与西班牙火腿，性价比极高，适合 2/10 晚抵步或 2/11 晚回酒店用餐。',
+        hours: '周一–四 18:00–23:45；周五–六 14:00–23:45', lat: 41.3746, lng: 2.1342
+      },
+      {
+        id: 'r-bcn-3', city: '巴塞罗那', country: 'ES', near: '米拉之家 / 巴特罗之家商圈',
+        name: 'Cervecería Catalana', rating: '4.5 ★ (25.5K)', price: '€€ (约€22–35)',
+        desc: '巴塞罗那传奇级 Tapas 餐厅，位于格拉西亚大道旁，鹅肝牛排小汉堡、蒜香虾与桑格利亚必点（建议错峰 12:30 前到）。',
+        hours: '每日 08:30–01:00', lat: 41.3923, lng: 2.1608
+      },
+      // Madrid
+      {
+        id: 'r-mad-1', city: '马德里', country: 'ES', near: '酒店 Hostal Alfaro / 格兰大道',
+        name: 'Vinitus Gran Vía', rating: '4.6 ★ (8.9K)', price: '€€ (约€20–30)',
+        desc: '格兰大道高评分地中海 Tapas 餐厅，环境时髦、出餐快，适合逛完老城后聚餐，海鲜饭与小点心水准稳定。',
+        hours: '每日 09:00–01:00', lat: 40.4193, lng: -3.6991
+      },
+      {
+        id: 'r-mad-2', city: '马德里', country: 'ES', near: '太阳门 / 酒店步行 5 分钟',
+        name: 'Cervecería Cruz de Malta', rating: '4.7 ★ (5.0K)', price: '€ (约€15–22)',
+        desc: '太阳门旁地道西班牙酒馆，炸鱿鱼圈、伊比利亚火腿与冰镇生啤性价比超高，深夜仍营业。',
+        hours: '周日–四 11:00–01:00；周五–六至 02:00', lat: 40.4158, lng: -3.7018
+      },
+      {
+        id: 'r-mad-3', city: '马德里', country: 'ES', near: '太阳门 / 马约尔广场商圈',
+        name: 'Restaurante Puerto Rico', rating: '4.5 ★ (5.3K)', price: '€€ (约€18–28)',
+        desc: '老牌木质装潢西班牙家常菜馆，海鲜饭 (Paella)、西班牙冷汤与煎蛋饼口碑扎实，深受本地人喜爱。',
+        hours: '每日 13:00–00:00', lat: 40.4195, lng: -3.7042
+      },
+      // Paris
+      {
+        id: 'r-par-1', city: '巴黎', country: 'FR', near: '酒店 Hôtel Bastille Secret 附近',
+        name: 'Le Rempart Bastille', rating: '4.7 ★ (3.9K)', price: '€€ (约€20–32)',
+        desc: '巴士底广场旁高分法式小酒馆，油封鸭腿、洋葱汤与法式早午餐俱佳，全天营业无需担心法餐午休闭门。',
+        hours: '每日 07:00–00:00（周六至 01:00）', lat: 48.8533, lng: 2.3679
+      },
+      {
+        id: 'r-par-2', city: '巴黎', country: 'FR', near: '巴士底 / 孚日广场步行圈',
+        name: 'Chez Roger Bastille', rating: '4.8 ★ (114+)', price: '€€ (约€25–35)',
+        desc: '精致温馨的社区传统法餐，位于里昂站与巴士底之间，红酒炖牛肉与每日黑板菜极有诚意。',
+        hours: '每日 12:00–14:30, 19:00–22:00', lat: 48.8505, lng: 2.3728
+      },
+      {
+        id: 'r-par-3', city: '巴黎', country: 'FR', near: '蒙马特 / 爱墙山脚',
+        name: 'Bouillon Pigalle', rating: '4.6 ★ (57.4K)', price: '€ (约€15–22)',
+        desc: '巴黎国民级平价法餐食堂，蜗牛 €7.5、油封鸭 €13.8、焦糖布丁 €4.5！就在蒙马特山脚，2/15 逛完圣心堂下来吃最顺路。',
+        hours: '每日 12:00–00:00', lat: 48.8825, lng: 2.3376
+      },
+      // Interlaken
+      {
+        id: 'r-int-1', city: '因特拉肯', country: 'CH', near: '酒店 Hotel Harder Minerva 附近',
+        name: 'Restaurant Taverne', rating: '4.5 ★ (1.4K)', price: 'CHF 28–45',
+        desc: '赫厄马特草地旁经典瑞士餐厅，奶酪火锅 (Fondue)、瑞士土豆煎饼 (Rösti) 与小牛肉分量十足，营业时间友好。',
+        hours: '周三–周一 14:00–23:00', lat: 46.6865, lng: 7.8588
+      },
+      {
+        id: 'r-int-2', city: '因特拉肯', country: 'CH', near: '下塞恩老城 / 西站步行 6 分钟',
+        name: 'Restaurant Bären Unterseen', rating: '4.6 ★ (1.4K)', price: 'CHF 30–48',
+        desc: '百年木屋阿尔卑斯风情餐厅，距因特拉肯西站仅 5 分钟步程，主打传统奶酪火锅与烤香肠，本地人聚餐首选。',
+        hours: '周三–周五 16:30–23:00；周六–日 10:00 起（周一二休）', lat: 46.6873, lng: 7.8492
+      },
+      {
+        id: 'r-int-3', city: '因特拉肯', country: 'CH', near: '因特拉肯西站旁',
+        name: 'Hopplá Bistro', rating: '4.8 ★ (741)', price: 'CHF 22–35',
+        desc: '口碑极高的温馨小馆，在物价高昂的瑞士算性价比之选，手作汉堡、炖肉与热汤非常适合雪山归来暖胃。',
+        hours: '周三–四 18:00–21:00；周五–日 12:00 起', lat: 46.6836, lng: 7.8548
+      },
+      // Lucerne
+      {
+        id: 'r-luz-1', city: '卢塞恩', country: 'CH', near: '酒店 Hotel Luzernerhof / 老城',
+        name: 'Restaurant Bündnerland', rating: '4.6 ★ (1.7K)', price: 'CHF 28–45',
+        desc: '卡佩尔廊桥北岸步行 3 分钟，地道瑞士格劳宾登风味，奶酪火锅与牛肉炖菜好评如潮，且周六周日均正常营业。',
+        hours: '每日 12:00–22:30', lat: 47.0528, lng: 8.3075
+      },
+      {
+        id: 'r-luz-2', city: '卢塞恩', country: 'CH', near: '狮子纪念碑 / 酒店步行 5 分钟',
+        name: 'Old Swiss House', rating: '4.5 ★ (1.7K)', price: 'CHF 40–65',
+        desc: '1858 年历史名店，就在狮子纪念碑旁，桌边现煎维也纳小牛排 (Wiener Schnitzel) 是招牌（注意周日闭店，建议 2/20 周六晚吃）。',
+        hours: '周二–六 11:30–14:30, 18:00–23:30（周日一休）', lat: 47.0574, lng: 8.3106
+      },
+      {
+        id: 'r-luz-3', city: '卢塞恩', country: 'CH', near: '狮子纪念碑附近',
+        name: 'Restaurant Wey', rating: '4.9 ★ (570)', price: 'CHF 25–42',
+        desc: '4.9 分超高口碑社区宝藏餐厅，距 Hotel Luzernerhof 步行约 6 分钟，瑞士菜与意式料理兼具，氛围轻松。',
+        hours: '每日 11:00–23:00', lat: 47.0566, lng: 8.3132
+      }
+    ];
+
+    const ITINERARY_DAYS = [
+      {
+        day: 1, date: '2/10', weekday: '周三', country: 'ES', city: '巴塞罗那',
+        title: '上海启程 · 经迪拜飞抵巴塞罗那',
+        hotel: 'Hostal Sans（Plaça de Sants 站旁）',
+        summary: '长途飞行日，落地 BCN 后避开维修通道，经 L9 Sud 换乘 L5 直达酒店入住休息，倒时差养精蓄锐。',
+        alerts: [
+          { type: 'info', title: '地铁换乘提醒', text: '机场地铁票需购买 Airport Ticket（€5.70 左右，普通 T-Casual 不可直接进出机场地铁站）。L9 Sud 到 Collblanc 换乘 L5（蓝线）仅 2 站到 Plaça de Sants，避开 Sants Estació 换乘维修通道。' }
+        ],
+        restaurants: ['r-bcn-1', 'r-bcn-2'],
+        stops: [
+          {
+            time: '06:15 – 18:55', name: '巴塞罗那国际机场 (BCN T1)', type: 'flight',
+            lat: 41.2974, lng: 2.0833,
+            desc: 'EK305 上海浦东 06:15 → 迪拜 12:05（转机 2h15m）→ EK187 14:20 → 18:55 抵达 BCN。预留约 50–60 分钟入境与取行李。',
+            tags: ['已定航班', '入境约1h'],
+            transitToNext: { mode: '地铁 L9 Sud → Collblanc 换 L5', duration: '约 35–40 分钟', tight: false }
+          },
+          {
+            time: '20:30', name: 'Hostal Sans 入住休息', type: 'hotel',
+            lat: 41.3755, lng: 2.1357,
+            desc: 'Plaça de Sants 站出站即达酒店区域。办理入住后可在楼下 Bar LUTE 或 La Tere 简单吃点热食，早点休息倒时差。',
+            tags: ['已定住宿 2晚', 'Sants区']
+          }
+        ]
+      },
+      {
+        day: 2, date: '2/11', weekday: '周四', country: 'ES', city: '巴塞罗那',
+        title: '高迪建筑巡礼 & 哥特老城漫步',
+        hotel: 'Hostal Sans',
+        summary: '精华全天！由北向南一路顺路串联：古埃尔公园 → 圣家堂 → 米拉之家 → 巴特罗之家 → 加泰罗尼亚广场 → 哥特区/大教堂/兰布拉大道/皇家广场。',
+        alerts: [
+          { type: 'tip', title: '诺坎普时段优化建议', text: '今日高迪四件套 + 老城已达体力上限，强烈建议将「诺坎普 Tour」移至明日 2/12（周五）上午 09:30！理由：酒店就在诺坎普旁，明早逛完取行李去 Sants 站零回头路。' },
+          { type: 'student', title: '学生证优惠核查', text: '今日务必带学生证原件：巴特罗之家立减 ~€6、米拉之家享学生价、圣家堂减 ~€2；古埃尔公园无常规国际学生折扣。' }
+        ],
+        restaurants: ['r-bcn-3', 'r-bcn-1'],
+        stops: [
+          {
+            time: '09:30 – 11:00', name: '古埃尔公园 (Park Güell)', type: 'sight',
+            lat: 41.4145, lng: 2.1527,
+            desc: '从酒店乘地铁 L3 至 Vallcarca 或 Lesseps 站（步行上山有自动扶梯）或公交 V19/24 路直达。早晨光线柔和、游客最少。',
+            tags: ['需提前预约', '建议游玩1.5h'],
+            transitToNext: { mode: '公交 V19 / 步行+地铁或打车', duration: '打车 10 分钟 / 公交 20 分钟', tight: false }
+          },
+          {
+            time: '11:30 – 13:15', name: '圣家堂 (Sagrada Família)', type: 'sight',
+            lat: 41.4036, lng: 2.1744,
+            desc: '建议预约 11:30–12:00 场次，正午阳光透过彩绘玻璃洒入殿堂最为震撼。含语音导览约 1.5 小时（登塔另加 30 分钟）。',
+            tags: ['必须提前2周+预约', '学生证优惠'],
+            transitToNext: { mode: '地铁 L5 至 Diagonal 站', duration: '约 12 分钟', tight: false }
+          },
+          {
+            time: '13:30 – 15:30', name: '午餐 + 米拉之家 (Casa Milà)', type: 'sight',
+            lat: 41.3954, lng: 2.1619,
+            desc: '先在附近 Cervecería Catalana 午餐，随后参观米拉之家波浪石墙与标志性屋顶武士烟囱（约 1 小时）。',
+            tags: ['学生证优惠', '格拉西亚大道'],
+            transitToNext: { mode: '沿格拉西亚大道步行', duration: '约 6 分钟', tight: false }
+          },
+          {
+            time: '15:45 – 17:00', name: '巴特罗之家 (Casa Batlló)', type: 'sight',
+            lat: 41.3917, lng: 2.1649,
+            desc: '高迪最梦幻的海洋童话建筑，含 AR 智能导览。建议预约 15:45 场次，冬季 17:30 后天黑，出来正好拍亮灯外墙。',
+            tags: ['需提前预约', '学生证立减€6'],
+            transitToNext: { mode: '步行向南', duration: '约 8 分钟', tight: false }
+          },
+          {
+            time: '17:15 – 19:30', name: '加泰罗尼亚广场 → 哥特区 → 大教堂 → 兰布拉大道 & 皇家广场', type: 'sight',
+            lat: 41.3840, lng: 2.1762,
+            desc: '傍晚一路向南漫步：穿过加泰罗尼亚广场，深入哥特区探访巴塞罗那大教堂、叹息桥，最后逛兰布拉大道与高迪路灯所在的皇家广场。',
+            tags: ['免费步行串联', '注意防扒'],
+            transitToNext: { mode: '地铁 L3 (Liceu/Catalunya) → Plaça de Sants', duration: '约 15 分钟', tight: false }
+          }
+        ]
+      },
+      {
+        day: 3, date: '2/12', weekday: '周五', country: 'ES', city: '巴塞罗那 → 马德里',
+        title: '诺坎普参观 (或桂尔宫免费日) · 高铁赴马德里',
+        hotel: 'Hostal Alfaro（马德里市中心）',
+        summary: '上午在诺坎普 Tour 与桂尔宫 Santa Eulàlia 免费开放日二选一；12:30 前抵 Sants 站乘 OUIGO 高铁赴马德里，傍晚打卡马德里核心广场群。',
+        alerts: [
+          { type: 'tight', title: '最紧张换乘段：11:15–12:30 取行李赶高铁', text: 'OUIGO 06530 13:24 发车，西班牙高铁需过行李安检且提前 20 分钟停止检票！无论选诺坎普还是桂尔宫，务必 11:15 前结束参观，留足回酒店取行李 + 步行/地铁到 Sants 站的时间，确保 12:30 前抵达车站。' },
+          { type: 'tip', title: '2/12 桂尔宫免费日 (Santa Eulàlia)', text: '今日恰逢巴塞罗那守护神节，桂尔宫免费开放（预计 2/8 官网放票）。若未抢到票或更偏爱足球，则按主方案 09:30 去诺坎普，距酒店仅 2 站地铁最稳妥！' }
+        ],
+        restaurants: ['r-mad-1', 'r-mad-2', 'r-mad-3'],
+        stops: [
+          {
+            time: '09:30 – 11:00', name: '诺坎普球场博物馆 Tour（备选：桂尔宫免费场）', type: 'sight',
+            lat: 41.3809, lng: 2.1228,
+            desc: '从 Hostal Sans 乘 L5 仅 2 站到 Collblanc 步行即达。参观沉浸式巴萨博物馆与球场翻新观景台（约 1.5h）。备选：若抢到 10:00 桂尔宫免费票，可坐 L3 至 Liceu 参观，11:15 必须撤离。',
+            tags: ['最顺路时段', '2/8盯桂尔宫放票'],
+            transitToNext: { mode: '地铁 L5 回酒店取行李 → 步行至 Sants 站', duration: '共约 35–45 分钟（需含安检）', tight: true }
+          },
+          {
+            time: '13:24 – 16:26', name: 'OUIGO 06530：巴塞罗那 Sants → 马德里 Atocha', type: 'train',
+            lat: 41.3791, lng: 2.1401,
+            desc: '12:30 前抵达巴塞罗那圣徒站过安检。13:24 发车，约 3 小时直达马德里阿托查站（Atocha），车上可休整与吃简餐。',
+            tags: ['已购高铁', '提前30分钟安检'],
+            transitToNext: { mode: '地铁 L1 (Atocha → Sol / Gran Vía) 或打车', duration: '约 15–20 分钟', tight: false }
+          },
+          {
+            time: '17:00', name: 'Hostal Alfaro 办理入住', type: 'hotel',
+            lat: 40.4183, lng: -3.7024,
+            desc: '地理位置极佳，紧邻格兰大道与太阳门，放下行李轻装出门逛马德里夜景。',
+            tags: ['已定住宿 2晚', '核心商圈'],
+            transitToNext: { mode: '步行', duration: '约 5 分钟', tight: false }
+          },
+          {
+            time: '17:45 – 20:30', name: '太阳门 → 马约尔广场 → 圣米格尔市场 → 王宫外观 & 东方广场 → 格兰大道', type: 'sight',
+            lat: 40.4154, lng: -3.7074,
+            desc: '经典马德里老城晚间闭环：在太阳门打卡熊与草莓树，经马约尔广场到圣米格尔市场尝海鲜小吃，东方广场拍王宫璀璨夜景，最后沿格兰大道返回晚餐。',
+            tags: ['纯步行闭环', '夜景绝佳']
+          }
+        ]
+      },
+      {
+        day: 4, date: '2/13', weekday: '周六', country: 'ES', city: '马德里',
+        title: '王宫瑰宝 · 普拉多艺术殿堂 · 皇马备选之夜',
+        hotel: 'Hostal Alfaro',
+        summary: '上午深入马德里王宫，下午沉浸普拉多博物馆并漫步阿尔卡拉门与丽池公园；晚间视西甲赛程灵活安排皇马主场球赛或伯纳乌球场参观。',
+        alerts: [
+          { type: 'student', title: '普拉多博物馆 18–25 岁学生免费！', text: '非欧盟全日制学生（18–25岁）凭有效学生证 + 护照，可在售票处换取免费门票！周六开放时间为 10:00–20:00（18:00–20:00 亦面向全员免费但排队较长）。' },
+          { type: 'info', title: '皇马比赛机动方案', text: '西甲具体开球时间通常提前 2–3 周敲定。若 2/13 晚有比赛则优先看球；若改至 2/14 与赴巴黎航班冲突，则于今日 17:30 安排「伯纳乌球场 Tour」（周六开放至 19:00）。' }
+        ],
+        restaurants: ['r-mad-1', 'r-mad-2', 'r-mad-3'],
+        stops: [
+          {
+            time: '10:00 – 12:00', name: '马德里王宫 (Palacio Real)', type: 'sight',
+            lat: 40.4180, lng: -3.7143,
+            desc: '冬季周六 10:00–18:00 开放，建议提前官网预约 10:00 第一批入场，避开旅行团高峰，重点看王座厅、瓷器厅与皇家武器库。',
+            tags: ['建议提前预约', '学生证优惠'],
+            transitToNext: { mode: '步行穿越太阳门 或 地铁 L2 (Ópera → Banco de España)', duration: '约 20–25 分钟', tight: false }
+          },
+          {
+            time: '13:30 – 16:00', name: '普拉多博物馆 (Museo del Prado)', type: 'sight',
+            lat: 40.4138, lng: -3.6921,
+            desc: '世界四大博物馆之一，必看委拉斯开兹《宫娥》、戈雅《黑色绘画》与博斯《人间乐园》。馆内禁止拍照，建议留足 2.5 小时。',
+            tags: ['18–25岁学生免票', '周六开至20:00'],
+            transitToNext: { mode: '步行', duration: '约 8 分钟', tight: false }
+          },
+          {
+            time: '16:15 – 17:30', name: '丽池公园 & 阿尔卡拉门', type: 'sight',
+            lat: 40.4153, lng: -3.6845,
+            desc: '从普拉多步行进入丽池公园，打卡水晶宫与大湖，随后从西北出口出园欣赏标志性的阿尔卡拉门。',
+            tags: ['免费开放', '日落散步'],
+            transitToNext: { mode: '地铁 L10 或 打车至伯纳乌', duration: '约 20–25 分钟', tight: false }
+          },
+          {
+            time: '晚间机动', name: '伯纳乌球场（看球 或 Tour 参观）', type: 'sight',
+            lat: 40.4530, lng: -3.6883,
+            desc: '若西甲赛程定在 2/13 晚则现场观赛；若改期至 2/14 与早班机冲突，则改在 17:30 前入场参加全新改造后的伯纳乌球场 Tour。',
+            tags: ['赛程待定', 'Plan B: Tour']
+          }
+        ]
+      },
+      {
+        day: 5, date: '2/14', weekday: '周日', country: 'FR', city: '马德里 → 巴黎',
+        title: '飞抵浪漫巴黎 · 塞纳河左岸与西岱岛夜景',
+        hotel: 'Hôtel Bastille Secret（巴士底区）',
+        summary: '早班机飞抵巴黎奥利机场，寄存行李后打卡西岱岛（圣礼拜堂、重开后的巴黎圣母院）、新桥与杜乐丽花园，夜晚二选一欣赏铁塔璀璨整点闪灯。',
+        alerts: [
+          { type: 'tight', title: '早班机提醒：06:45 前抵达马德里机场 (MAD)', text: 'TO4631 航班 09:05 起飞，建议 06:00–06:15 从 Hostal Alfaro 打车前往 MAD 机场（约 25–30 分钟，清晨最稳妥省力，避免地铁换乘耽误）。' },
+          { type: 'tip', title: '2/14 情人节特别提醒', text: '今日恰逢西方情人节（周日）！巴黎热门餐厅及圣礼拜堂、巴黎圣母院预约名额极易爆满，强烈建议提前预订门票时段及晚餐座位！' }
+        ],
+        restaurants: ['r-par-1', 'r-par-2'],
+        stops: [
+          {
+            time: '09:05 – 11:05', name: '航班 TO4631：马德里 MAD → 巴黎奥利 ORY', type: 'flight',
+            lat: 48.7262, lng: 2.3652,
+            desc: '申根区内航班无需边检。抵达奥利机场后，推荐直接乘全新开通的地铁 M14 线（直达 Gare de Lyon 仅约 23 分钟！），再步行或换 1 站至酒店。',
+            tags: ['已购航班', 'M14直达里昂站超快'],
+            transitToNext: { mode: '地铁 M14 至 Gare de Lyon + 步行约 12 分钟', duration: '约 35–40 分钟', tight: false }
+          },
+          {
+            time: '12:15', name: 'Hôtel Bastille Secret 寄存行李 / 入住', type: 'hotel',
+            lat: 48.8548, lng: 2.3712,
+            desc: '位于热闹且交通便利的巴士底区域，先寄存行李并在周边 Le Rempart Bastille 享用抵达巴黎的第一顿简餐。',
+            tags: ['已定住宿 3晚', '近里昂站'],
+            transitToNext: { mode: '地铁 M1 (Bastille → Châtelet)', duration: '约 12 分钟', tight: false }
+          },
+          {
+            time: '14:00 – 16:30', name: '圣礼拜堂 → 巴黎圣母院 → 新桥', type: 'sight',
+            lat: 48.8554, lng: 2.3450,
+            desc: '先参观彩绘玻璃天花板「圣礼拜堂」（需提前预约 14:00 场，安检严格），步行 5 分钟打卡浴火重生后的「巴黎圣母院」（免费但须提前 2 天官网约时段），随后沿塞纳河逛新桥。',
+            tags: ['圣礼拜堂需预约', '圣母院需约免费时段'],
+            transitToNext: { mode: '沿塞纳河右岸步行', duration: '约 12 分钟', tight: false }
+          },
+          {
+            time: '16:45 – 18:00', name: '卢浮宫玻璃金字塔外观 & 杜乐丽花园', type: 'sight',
+            lat: 48.8610, lng: 2.3358,
+            desc: '黄昏蓝调时刻在卢浮宫庭院拍玻璃金字塔倒影，穿过杜乐丽花园至协和广场。',
+            tags: ['蓝调时刻拍照', '免费'],
+            transitToNext: { mode: '地铁 M1 至 Charles de Gaulle-Étoile 或 M8/M9 至 Trocadéro', duration: '约 15–20 分钟', tight: false }
+          },
+          {
+            time: '19:00 – 21:00', name: '夜景二选一：特罗卡德罗广场看铁塔 / 凯旋门香街', type: 'sight',
+            lat: 48.8616, lng: 2.2893,
+            desc: '推荐首选「特罗卡德罗广场 (Trocadéro)」：视野正对埃菲尔铁塔无遮挡，天黑后每逢整点有 5 分钟浪漫闪灯！若精力充沛可顺道去凯旋门外观。',
+            tags: ['整点铁塔闪灯', '情人节之夜']
+          }
+        ]
+      },
+      {
+        day: 6, date: '2/15', weekday: '周一', country: 'FR', city: '巴黎',
+        title: '卢浮宫深度游 · 歌剧院穹顶 · 蒙马特高地',
+        hotel: 'Hôtel Bastille Secret',
+        summary: '周一完美避开卢浮宫闭馆日！上午 3 小时沉浸卢浮宫三宝，下午打卡歌剧院、老佛爷免费穹顶与蒙马特圣心大教堂，晚间可选塞纳河游船。',
+        alerts: [
+          { type: 'info', title: '卢浮宫开放核查 ✓', text: '卢浮宫每周二闭馆，2/15（周一）正常开放（09:00–18:00）！注意：非欧盟学生不享 26 岁以下免票，需提前 1 个月在官网预订 09:00 或 09:30 成人票。' }
+        ],
+        restaurants: ['r-par-3', 'r-par-1'],
+        stops: [
+          {
+            time: '09:00 – 12:15', name: '卢浮宫博物馆 (Musée du Louvre)', type: 'sight',
+            lat: 48.8606, lng: 2.3376,
+            desc: '从 Bastille 乘 M1 线直达 Palais Royal-Musée du Louvre 站（约 12 分钟）。建议预约 09:00 首场，重点逛德农馆《蒙娜丽莎》《胜利女神》及叙利馆《维纳斯》。',
+            tags: ['必须提前预约', '周一正常开放', '游玩约3h'],
+            transitToNext: { mode: '步行经皇家宫殿花园 或 地铁 M7', duration: '步行约 15 分钟', tight: false }
+          },
+          {
+            time: '13:30 – 15:30', name: '巴黎歌剧院 & 老佛爷百货穹顶', type: 'sight',
+            lat: 48.8720, lng: 2.3316,
+            desc: '参观金碧辉煌的加尼叶歌剧院（约 1h），随后步行 3 分钟进入老佛爷主馆仰望百年彩绘玻璃穹顶，可免费上顶层露台远眺巴黎屋顶与铁塔。',
+            tags: ['歌剧院建议预约', '老佛爷露台免费'],
+            transitToNext: { mode: '地铁 M12 (Trinité → Abbesses)', duration: '约 12 分钟', tight: false }
+          },
+          {
+            time: '15:45 – 18:15', name: '蒙马特高地：爱墙 → 小丘广场 → 圣心大教堂', type: 'sight',
+            lat: 48.8867, lng: 2.3431,
+            desc: 'Abbesses 站出站即达「爱墙」，随后沿石阶上行至画家云集的小丘广场，傍晚在「圣心大教堂」前俯瞰全巴黎华灯初上。晚餐强推山脚的 Bouillon Pigalle！',
+            tags: ['俯瞰巴黎日落', '防手绳党'],
+            transitToNext: { mode: '地铁 M2/M6 至铁塔码头 (可选游船)', duration: '约 25 分钟', tight: false }
+          },
+          {
+            time: '20:00（可选）', name: '塞纳河游船 (Bateaux Parisiens)', type: 'sight',
+            lat: 48.8598, lng: 2.2932,
+            desc: '若不累可在铁塔脚下乘 1 小时观光游船，从水面仰望奥赛、圣母院与闪灯铁塔。冬季河面风大，务必穿羽绒服戴帽！',
+            tags: ['可选项目', '约1小时']
+          }
+        ]
+      },
+      {
+        day: 7, date: '2/16', weekday: '周二', country: 'FR', city: '巴黎迪士尼',
+        title: '迪士尼双园狂欢 · 打卡全新《冰雪奇缘》园区',
+        hotel: 'Hôtel Bastille Secret',
+        summary: '已购双园票！早起从里昂站乘 RER A 直达，先冲全新开放的 Disney Adventure World《冰雪奇缘》园区，下午转战主园看晚间城堡烟花秀。',
+        alerts: [
+          { type: 'tip', title: '全新 World of Frozen 攻略', text: '2026 年 3 月新开的《冰雪奇缘》园区人气最高！建议 08:45 前抵达检票口，开园直冲 Disney Adventure World 玩 Frozen Ever After，再顺路刷料理鼠王与复仇者联盟。' },
+          { type: 'info', title: '次日超早高铁提醒', text: '明早 2/17 是 07:20 发车的 TGV！今晚看完烟花秀（冬季通常 19:00–20:00 闭园）立刻乘 RER A 返回里昂站回酒店打包，保证充足睡眠。' }
+        ],
+        restaurants: ['r-par-2', 'r-par-1'],
+        stops: [
+          {
+            time: '08:00 – 08:45', name: '巴黎里昂站 (Gare de Lyon) → RER A 直达迪士尼', type: 'train',
+            lat: 48.8443, lng: 2.3735,
+            desc: '从酒店步行约 12 分钟至 Gare de Lyon，乘 RER A（红线，往 Marne-la-Vallée/Chessy 方向，认准米老鼠图标）至终点站，车程约 38–42 分钟。',
+            tags: ['车程约40分钟', '提前买往返票'],
+            transitToNext: { mode: '出站步行至检票口', duration: '约 5 分钟', tight: false }
+          },
+          {
+            time: '09:30 – 14:00', name: 'Disney Adventure World（主攻《冰雪奇缘》）', type: 'sight',
+            lat: 48.8673, lng: 2.7790,
+            desc: '入园直奔阿伦黛尔王国（World of Frozen），体验冰雪奇缘游船、阿伦黛尔湾湖畔演出，顺路打卡料理鼠王、玩具总动员与漫威区。',
+            tags: ['双园票已购', '2026新开冰雪奇缘'],
+            transitToNext: { mode: '两园步行互通', duration: '约 5 分钟', tight: false }
+          },
+          {
+            time: '14:15 – 20:00', name: 'Disneyland Park 主园 & 晚间城堡烟花秀', type: 'sight',
+            lat: 48.8722, lng: 2.7758,
+            desc: '下午转场经典睡美人城堡主园，刷飞跃太空山、加勒比海盗、花车巡游，闭园前提前 40 分钟在中心广场占位欣赏震撼城堡光影烟花秀。',
+            tags: ['城堡晚间秀', '注意冬季保暖']
+          }
+        ]
+      },
+      {
+        day: 8, date: '2/17', weekday: '周三', country: 'CH', city: '巴黎 → 巴塞尔 → 因特拉肯',
+        title: 'TGV 一等座赴瑞士 · 偶遇巴塞尔狂欢节 · 抵达因特拉肯',
+        hotel: 'Hotel Harder Minerva（因特拉肯西站旁）',
+        summary: '清晨 07:20 TGV Lyria 跨国赴巴塞尔；恰逢 2027 巴塞尔狂欢节收官日！可选存包看下午 13:30 花车巡游后再赴因特拉肯，或直奔因特拉肯漫步阿勒河与下塞恩老城。',
+        alerts: [
+          { type: 'tight', title: '清晨赶车预警：06:50 前抵达巴黎里昂站', text: 'TGV Lyria 9203 于 07:20 准时发车（无复杂安检但月台步行较远），建议 06:35 从酒店出发步行/打车，06:50 前到达里昂站看大屏找站台。' },
+          { type: 'tip', title: '2/17 巴塞尔狂欢节实测时刻（二选一）', text: '2027 巴塞尔狂欢节为 2/15–17，今日 13:30–18:00 有盛大花车巡游！方案 A（看狂欢节）：Basel SBB 存包，逛老城吃午饭，13:30–14:30 看巡游，乘 15:28 火车 17:28 抵因特拉肯；方案 B（早到雪山）：10:56 直接转车，13:00 抵因特拉肯逛整个下午。' }
+        ],
+        restaurants: ['r-int-1', 'r-int-2', 'r-int-3'],
+        stops: [
+          {
+            time: '07:20 – 10:26', name: 'TGV Lyria 9203：巴黎里昂站 → 巴塞尔中央站 (Basel SBB)', type: 'train',
+            lat: 47.5474, lng: 7.5896,
+            desc: '已购一等座！舒适欣赏法瑞边境雪景，10:26 抵达巴塞尔中央站。',
+            tags: ['一等座已购', '法瑞跨国列车'],
+            transitToNext: { mode: '电车至老城（若看狂欢节）或直接换乘 SBB 火车', duration: '至老城 10 分钟 / 至因特拉肯约 2 小时', tight: false }
+          },
+          {
+            time: '10:45 – 14:45（可选）', name: '巴塞尔老城 & 狂欢节大巡游 (Fasnacht Cortège)', type: 'sight',
+            lat: 47.5581, lng: 7.5880,
+            desc: '瑞士唯一入选 UNESCO 非遗的狂欢节！13:30 起全城鼓笛乐队、彩绘巨灯与花车巡游开启（建议在车站花 CHF 10 买一枚狂欢节徽章 Blaggedde 支持传统）。',
+            tags: ['2027/2/17收官日', '车站可存行李'],
+            transitToNext: { mode: 'SBB 火车 (Basel SBB → Bern/Spiez → Interlaken West)', duration: '约 2 小时（部分班次直达）', tight: false }
+          },
+          {
+            time: '13:00 或 17:30', name: 'Hotel Harder Minerva 入住 + 阿勒河 & 赫厄马特草地 & 下塞恩老城', type: 'hotel',
+            lat: 46.6852, lng: 7.8525,
+            desc: '抵达因特拉肯西站（Interlaken West），步行约 5 分钟入住酒店（记得领取免费因特拉肯游客卡！）。逛赫厄马特草地看滑翔伞降落、沿碧蓝阿勒河漫步下塞恩老城。',
+            tags: ['已定住宿 3晚', '酒店送免费公交卡']
+          }
+        ]
+      },
+      {
+        day: 9, date: '2/18', weekday: '周四', country: 'CH', city: '少女峰 (Jungfraujoch)',
+        title: '欧洲之巅少女峰环线 · 艾格快线 + 文根下山',
+        hotel: 'Hotel Harder Minerva',
+        summary: '经典的「东上西下」不走回头路环线：艾格快线缆车直冲冰川，登顶 3,454m 少女峰山口，下山经小沙伊德克、童话悬崖村文根与瀑布镇劳特布龙嫩。',
+        alerts: [
+          { type: 'info', title: '18、19 日天气灵活互换原则', text: '出发前一晚及清晨 07:00 务必查看 Jungfrau.ch 实时山顶摄像头（Webcam）！哪天晴天能见度高，就把少女峰放哪天，保证不白花高额登山票。' }
+        ],
+        restaurants: ['r-int-2', 'r-int-1'],
+        stops: [
+          {
+            time: '08:05 – 08:40', name: '因特拉肯西站 → 东站 → 格林德瓦终点站 (Grindelwald Terminal)', type: 'train',
+            lat: 46.6225, lng: 8.0241,
+            desc: '从西站乘火车 4 分钟到东站（Interlaken Ost），换乘 BOB 列车 30 分钟抵达格林德瓦终点站。',
+            tags: ['东上西下环线', '查实时Webcam'],
+            transitToNext: { mode: '艾格快线 Eiger Express 缆车 + 少女峰铁路', duration: '15 分钟缆车 + 26 分钟火车', tight: false }
+          },
+          {
+            time: '09:35 – 12:45', name: '少女峰山口 (Jungfraujoch · 3454m)', type: 'sight',
+            lat: 46.5475, lng: 7.9851,
+            desc: '打卡斯芬克斯观景台（360° 俯瞰阿莱奇冰川）、阿尔卑斯震撼体验馆、超级冰宫与雪原高原平台（Plateau）。冬季建议带墨镜与防风羽绒服。',
+            tags: ['半价卡5折更省', '防高反慢行'],
+            transitToNext: { mode: '少女峰铁路 → 小沙伊德克换乘 WAB 齿轨列车', duration: '至文根约 1 小时 10 分钟', tight: false }
+          },
+          {
+            time: '14:15 – 16:00', name: '小沙伊德克 → 文根 (Wengen) → 劳特布龙嫩', type: 'sight',
+            lat: 46.6054, lng: 7.9217,
+            desc: '下山走西线！在小沙伊德克近距离仰望艾格峰北壁，中途可在无车童话山村「文根」下车喝杯热巧克力看劳特布龙嫩峡谷全景，再乘齿轨下到谷底乘火车回因特拉肯。',
+            tags: ['绝美雪山列车', '冬季全线正常运营'],
+            transitToNext: { mode: 'BOB 火车至 Interlaken Ost → 西站', duration: '约 30 分钟', tight: false }
+          }
+        ]
+      },
+      {
+        day: 10, date: '2/19', weekday: '周五', country: 'CH', city: '雪朗峰 & 米伦',
+        title: '全新雪朗峰缆车 · 悬崖步道 · 童话米伦村',
+        hotel: 'Hotel Harder Minerva',
+        summary: '体验全新完工的 Schilthornbahn 20XX 世界最陡缆车直上米伦与雪朗峰 360° 观景台，下午慢逛无车悬崖小镇米伦。（若遇阴雨雪天，则改走图恩湖 + 施皮茨城堡轻松看湖）。',
+        alerts: [
+          { type: 'tip', title: '新缆车 Schilthornbahn 20XX 已全线运营 ✓', text: 'Stechelberg → Mürren → Birg → Schilthorn 三段全新缆车全年 365 天运营（2 月无检修），总耗时从原来的 32+ 分钟大幅缩短至约 22 分钟，且无需在 Gimmelwald 换乘！' },
+          { type: 'info', title: '阴天备选方案：图恩 + 施皮茨', text: '若山顶大雾全白，无需硬上雪朗峰！从因特拉肯西站乘火车 20 分钟至「施皮茨 (Spiez)」看湖畔葡萄园城堡，再 10 分钟至「图恩 (Thun)」逛廊桥与老城城堡。' }
+        ],
+        restaurants: ['r-int-3', 'r-int-1'],
+        stops: [
+          {
+            time: '08:35 – 09:30', name: '因特拉肯 → 劳特布龙嫩 → 施特歇尔贝格缆车站 (Stechelberg)', type: 'train',
+            lat: 46.5567, lng: 7.9029,
+            desc: '乘火车至劳特布龙嫩（20 分钟），站外无缝换乘 141 路邮政巴士（12 分钟）直达施特歇尔贝格山谷缆车站，沿途欣赏冰封瀑布谷。',
+            tags: ['141路巴士无缝衔接'],
+            transitToNext: { mode: 'Schilthornbahn 20XX 新缆车 (Stechelberg→Mürren→Birg→顶)', duration: '约 25 分钟', tight: false }
+          },
+          {
+            time: '10:00 – 12:45', name: '雪朗峰 (Schilthorn · 2970m) & Piz Gloria 旋转餐厅', type: 'sight',
+            lat: 46.5572, lng: 7.8353,
+            desc: '007《女王密使》取景地！360° 无死角平视艾格峰、僧侣峰、少女峰三巨头（视角甚至比少女峰顶更震撼）。可选在旋转餐厅享用早午餐/咖啡。',
+            tags: ['360°三峰同框', '007主题展'],
+            transitToNext: { mode: '缆车下至 Birg 站', duration: '约 5 分钟', tight: false }
+          },
+          {
+            time: '13:00 – 13:45', name: '比尔格 (Birg) 悬崖惊险步道 Thrill Walk', type: 'sight',
+            lat: 46.5612, lng: 7.8576,
+            desc: '在海拔 2,677 米的垂直岩壁外缘行走玻璃栈道与钢丝网桥（视冬季积雪情况开放，免费体验），非常刺激出片！',
+            tags: ['免费体验', '视雪况开放'],
+            transitToNext: { mode: '缆车下至米伦 (Mürren)', duration: '约 6 分钟', tight: false }
+          },
+          {
+            time: '14:00 – 16:30', name: '米伦无车童话村 (Mürren) 漫步', type: 'sight',
+            lat: 46.5594, lng: 7.8926,
+            desc: '建在 800 米垂直悬崖上的绝美木屋村，沿主街慢走拍照、在雪景露台晒太阳喝热茶。回程可经 Grütschalp 悬崖小火车+缆车下回劳特布龙嫩，换个角度看山谷！',
+            tags: ['绝美悬崖村', '强烈推荐']
+          }
+        ]
+      },
+      {
+        day: 11, date: '2/20', weekday: '周六', country: 'CH', city: '因特拉肯 → 卢塞恩',
+        title: '金色山口景观列车 · 龙疆/布里恩茨湖 · 卢塞恩老城',
+        hotel: 'Hotel Luzernerhof（卢塞恩湖畔/老城旁）',
+        summary: '乘 Luzern–Interlaken Express 景观列车穿越湖光山色，中途选一站停靠拍绝美冬日湖景；下午抵达卢塞恩，打卡卡佩尔廊桥与悲伤狮子纪念碑。',
+        alerts: [
+          { type: 'tip', title: '布里恩茨 vs 龙疆二选一建议', text: '带大件行李推荐「龙疆 (Lungern)」：出站步行 10 分钟到经典机位即可俯瞰翡翠色龙疆湖+雪山教堂全景（小站无寄存柜，可看情况或改在「布里恩茨 Brienz」站有少量寄存柜+湖边步行极平缓）。同日点对点车票允许中途下车！' }
+        ],
+        restaurants: ['r-luz-2', 'r-luz-1', 'r-luz-3'],
+        stops: [
+          {
+            time: '09:04 – 10:00', name: '因特拉肯东站 → 景观列车（布里恩茨 / 龙疆中途停留）', type: 'train',
+            lat: 46.7848, lng: 8.1597,
+            desc: '每小时 04 分从 Interlaken Ost 发车！坐列车右侧（行进方向右侧）看湖景最佳！建议在布里恩茨（车程 20m）或龙疆（车程 46m）下车逛 1–1.5 小时，再搭下一班车去卢塞恩。',
+            tags: ['坐行进方向右侧', '1小时一班'],
+            transitToNext: { mode: 'Luzern–Interlaken Express 续乘至卢塞恩', duration: '龙疆出发约 50 分钟', tight: false }
+          },
+          {
+            time: '12:30', name: 'Hotel Luzernerhof 寄存/入住', type: 'hotel',
+            lat: 47.0548, lng: 8.3108,
+            desc: '从卢塞恩火车站过桥步行约 8–10 分钟即达酒店（或乘公交 2 站，酒店送免费卢塞恩游客卡）。',
+            tags: ['已定住宿 1晚', '位置极佳'],
+            transitToNext: { mode: '步行', duration: '约 6 分钟', tight: false }
+          },
+          {
+            time: '14:00 – 17:30', name: '卡佩尔廊桥 → 罗伊斯河老城 → 狮子纪念碑', type: 'sight',
+            lat: 47.0516, lng: 8.3075,
+            desc: '下午轻松暴走卢塞恩精华：欧洲最古老木桥「卡佩尔廊桥」与八角水塔、罗伊斯河畔天鹅与壁画建筑、老城古巷，最后步行至「垂死狮子像」与冰川公园外围。晚餐推荐去旁边百年名店 Old Swiss House！',
+            tags: ['纯步行精华', '周六吃Old Swiss House']
+          }
+        ]
+      },
+      {
+        day: 12, date: '2/21', weekday: '周日', country: 'CH', city: '卢塞恩 → 瑞吉山 → 苏黎世机场',
+        title: '山峦皇后瑞吉山 (晴天) / 苏黎世老城 (阴天) · 满载返程',
+        hotel: '阿联酋航空 EK86（2/22 21:05 抵上海浦东）',
+        summary: '收官日严格控时！晴天上午走「阿尔特–戈尔道上、菲茨瑙乘船回」经典瑞吉山环线；阴天则提早赴苏黎世逛老城与 ETH 观景台（二选一绝不贪多），确保 18:50 前从容抵苏黎世机场。',
+        alerts: [
+          { type: 'tight', title: '最紧张换乘段：冬季船班衔接 & 赶机场', text: '2 月卢塞恩湖游船班次较少（约 1–2 小时一班）！务必提前在 SBB App 锁死「Vitznau 码头 → Luzern 码头」船班，建议最晚 15:47 回到卢塞恩，取完行李搭 16:35 或 17:09 直达火车（约 1h05m）前往 Zürich Flughafen，确保 18:15–18:50 抵达机场办退税与值机！' },
+          { type: 'info', title: '二选一原则（切勿两处排满）', text: '【晴天】只玩瑞吉山+游船，取行李直奔机场；【阴天】上午退房直接把行李带去苏黎世中央站存包，轻松逛班霍夫大街 + 苏黎世大教堂 + ETH 观景台，18:20 从苏黎世中央站坐 10 分钟火车直达机场。' }
+        ],
+        restaurants: ['r-luz-1', 'r-luz-3'],
+        stops: [
+          {
+            time: '08:30', name: '退房并将行李寄存于酒店或卢塞恩火车站', type: 'hotel',
+            lat: 47.0502, lng: 8.3102,
+            desc: '若晴天去瑞吉山，把行李寄存在卢塞恩火车站地下寄存柜最省时间（下船走 2 分钟就能取包上机场火车！）。',
+            tags: ['建议存火车站'],
+            transitToNext: { mode: '火车 Luzern → Arth-Goldau + 蓝线齿轨上山', duration: '28m 火车 + 45m 齿轨', tight: false }
+          },
+          {
+            time: '10:15 – 12:45', name: '瑞吉山顶 (Rigi Kulm · 1798m) [晴天主方案]', type: 'sight',
+            lat: 47.0567, lng: 8.4853,
+            desc: '「山峦皇后」360° 俯瞰卢塞恩湖、楚格湖与阿尔卑斯群峰！STP 持卡者全程免费（含齿轨+游船），半价卡享 5 折。',
+            tags: ['STP全免', '半价卡5折'],
+            transitToNext: { mode: '红线齿轨下至 Vitznau (35m) → 游船回卢塞恩 (55m)', duration: '共约 1 小时 45 分钟（须对准冬季船班！）', tight: true }
+          },
+          {
+            time: '阴天备选 11:00–17:30', name: '苏黎世老城 & ETH 联邦理工观景台 [阴天备选]', type: 'sight',
+            lat: 47.3764, lng: 8.5481,
+            desc: '仅当瑞吉山阴天起雾时启用：卢塞恩直达苏黎世中央站存包，逛利马特河两岸、林登霍夫山、大教堂及 ETH Polyterrasse 观景台。',
+            tags: ['阴天B方案', '与瑞吉山二选一'],
+            transitToNext: { mode: 'SBB 直达列车至苏黎世机场 (Zürich Flughafen)', duration: '卢塞恩出发 65 分钟 / 苏黎世HB出发 10 分钟', tight: true }
+          },
+          {
+            time: '18:50 抵达 · 21:50 起飞', name: '苏黎世国际机场 (ZRH) 退税值机返沪', type: 'flight',
+            lat: 47.4582, lng: 8.5555,
+            desc: '留足时间办理瑞士/欧盟退税（注意：欧盟西法购物退税海关盖章应在离开欧盟最后一站或瑞士边境办理，具体提前核对 Global Blue/Planet 规则）。EK86 21:50 起飞 → 迪拜转 EK304 → 2/22 21:05 抵上海浦东！',
+            tags: ['建议18:50前到', 'EK86 → EK304']
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. TICKET & PRE-TRIP CHECKLIST DATA
+    // =========================================================================
+    const CHECKLIST_ITEMS = [
+      { id: 'c1', urgency: '高优先级 · 提前1个月+', city: '巴塞罗那', title: '圣家堂门票 (2/11 约 11:30 场)', detail: '官网勾选 Student 票（约减 €2），需带学生证原件。', status: '待预约' },
+      { id: 'c2', urgency: '高优先级 · 提前1个月+', city: '巴黎', title: '卢浮宫门票 (2/15 周一 09:00 场)', detail: '周一正常开放！非欧盟学生需买成人票（约 €22），必须预约入场时段。', status: '待预约' },
+      { id: 'c3', urgency: '高优先级 · 提前2–4周', city: '巴塞罗那', title: '古埃尔公园 + 巴特罗之家 + 米拉之家 (2/11)', detail: '巴特罗（学生立减 €6）、米拉（学生优惠）、古埃尔公园（成人价）均建议提前网购锁定时间。', status: '待预约' },
+      { id: 'c4', urgency: '高优先级 · 2/8 盯放票', city: '巴塞罗那', title: '桂尔宫免费票 (2/12 Santa Eulàlia 节) 或 诺坎普 Tour', detail: '2/12 为桂尔宫免费日，预计 2/8 官网放票；若选诺坎普 Tour（09:30场）可提前官网订票。', status: '2/8 关注' },
+      { id: 'c5', urgency: '中优先级 · 提前2–3周', city: '马德里', title: '马德里王宫 (2/13 上午) + 普拉多博物馆 + 皇马赛程确认', detail: '18–25 岁学生凭学生证+护照免费换普拉多票！提前 2–3 周紧盯西甲官方开球时间决定看球或伯纳乌 Tour。', status: '待预约' },
+      { id: 'c6', urgency: '中优先级 · 提前2–3周', city: '巴黎', title: '圣礼拜堂 (2/14 14:00) + 巴黎圣母院 (提前2天) + 情人节晚餐', detail: '2/14 恰逢情人节，圣礼拜堂与巴黎歌剧院(2/15)需提前约；圣母院免费入场时段通常提前 2 天在官网/App 放出。', status: '待预约' },
+      { id: 'c7', urgency: '中优先级 · 出发前1周', city: '瑞士', title: '购买瑞士半价卡 (SHFC · CHF 150) & 下载 SBB Mobile App', detail: '建议下载 SBB App 绑定信用卡，随时查冬季船班/火车实时站台，少女峰/雪朗峰看天气预报当天再买即可。', status: '待购买' },
+      { id: 'c8', urgency: '已落实 ✓', city: '全程交通/迪士尼', title: '国际往返机票、OUIGO、TO4631、TGV Lyria 一等座、迪士尼双园票', detail: '均已预订完成，建议将所有电子票 PDF 与二维码离线存至手机相册与云端。', status: '已购', defaultChecked: true }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let currentDayIndex = 0;
+    let map = null;
+    let dayLayerGroup = null;
+    let foodLayerGroup = null;
+    let showFoodMarkers = true;
+    let activeMarkers = [];
+    let swissAge = 'adult';
+    let diningFilter = '全部';
+    let checkedMap = {};
+
+    // Load checklist state from localStorage safely
+    try {
+      const saved = localStorage.getItem('eu_trip_2027_checklist');
+      if (saved) {
+        checkedMap = JSON.parse(saved);
+      } else {
+        CHECKLIST_ITEMS.forEach(item => {
+          if (item.defaultChecked) checkedMap[item.id] = true;
+        });
+      }
+    } catch (e) {
+      console.warn('LocalStorage unavailable:', e);
     }
 
-    const DAYS = [
-      {
-        id: '0210', label: '2/10', city: 'barcelona', title: '上海 → 迪拜 → 巴塞罗那',
-        note: '<strong>EK305</strong> 06:15 → 迪拜 12:05；转 <strong>EK187</strong> 14:20 → 巴塞罗那 18:55。机场到酒店走 <strong>L9 Sud → Collblanc 换 L5 → Plaça de Sants</strong>，避开维修通道。抵达较晚，加泰罗尼亚广场和兰布拉大道已调到 2/11。',
-        places: [
-          { name: '巴塞罗那国际机场（BCN）', en: 'Barcelona–El Prat Airport', slot: '18:55 抵达', kind: 'airport', lat: 41.2974, lng: 2.0833, query: 'Barcelona-El Prat Airport', img: '', desc: '搭乘 EK187 于当地时间 18:55 抵达巴塞罗那埃尔普拉特国际机场。', tip: '机场乘地铁 L9 Sud → Collblanc 换乘 L5 → Plaça de Sants 前往酒店。' },
-          { name: 'Hostal Sans（酒店）', en: 'Hostal Sans, Sants', slot: '入住 2晚', kind: 'hotel', lat: 41.3752, lng: 2.1337, query: 'Hostal Sans Barcelona', img: '', desc: '巴塞罗那两晚住宿地，紧邻桑斯火车站（Sants）与 Plaça de Sants 地铁站，去机场和赶 12 日高铁都非常方便。', tip: '抵达较晚，办理入住后直接休息养精蓄锐。' },
-        ],
-      },
-      {
-        id: '0211', label: '2/11', city: 'barcelona', title: '巴塞罗那：高迪建筑与老城',
-        note: '已将原 2/10 晚的<strong>加泰罗尼亚广场、兰布拉大道</strong>调至本日。<strong>诺坎普仅参观球场、不看球</strong>，如当日有合适场次可顺路安排。巴特罗和米拉之家带<strong>学生证</strong>，两人有机会省约 €32。',
-        places: [
-          { name: '圣家堂', en: 'Sagrada Família', slot: '上午', lat: 41.4036, lng: 2.1744, query: 'Sagrada Familia Barcelona', img: 'Sagrada_Familia_01.jpg', desc: '高迪倾注毕生心血设计的传世杰作，森林般的分叉石柱与彩绘玻璃光影极其震撼。', tip: '建议预约早场门票，上午东侧诞生立面光影最佳。' },
-          { name: '古埃尔公园', en: 'Park Güell', slot: '上午', lat: 41.4145, lng: 2.1527, query: 'Park Güell Barcelona', img: 'Sagrada_Familia_as_seen_from_the_top_of_Park_Guell.jpg', desc: '童话式世界遗产园林，波浪形马赛克长椅与糖果屋门房闻名，可俯瞰全城与圣家堂。', tip: '纪念碑核心区需按时段预约。' },
-          { name: '米拉之家', en: 'Casa Milà', slot: '下午', lat: 41.3954, lng: 2.1620, query: 'Casa Mila Barcelona', img: 'Casa_Mila,_Barcelona.jpg', desc: '高迪设计的最后一座私人住宅，波浪石材外墙与屋顶武士烟囱群极具雕塑感。', tip: '出示学生证享优惠（与巴特罗之家合计可省约 €32）。' },
-          { name: '巴特罗之家', en: 'Casa Batlló', slot: '下午', lat: 41.3917, lng: 2.1649, query: 'Casa Batllo Barcelona', img: 'Casa_Batllo,_Barcelona.jpg', desc: '以屠龙传说为灵感的碎瓷马赛克杰作，屋顶如巨龙脊背，蓝色中庭梦幻细腻。', tip: '与米拉之家同在格拉西亚大道上，步行直达。' },
-          { name: '加泰罗尼亚广场', en: 'Plaça de Catalunya', slot: '傍晚（调入）', lat: 41.3870, lng: 2.1700, query: 'Plaça de Catalunya Barcelona', img: 'Barcelona_Plaza_Catalunya.jpg', desc: '巴塞罗那新老城枢纽广场，喷泉雕塑环绕，也是兰布拉大道和格拉西亚大道的起点。', tip: '由 2/10 调入本日，沿格拉西亚大道逛下来正好顺路。' },
-          { name: '兰布拉大道', en: 'La Rambla', slot: '傍晚（调入）', lat: 41.3809, lng: 2.1734, query: 'La Rambla Barcelona', img: 'La_Rambla,_Barcelona.jpg', desc: '全长约 1.2 公里的标志性林荫步行街，连接加泰罗尼亚广场与海边，充满老城活力。', tip: '由 2/10 调入本日，人流密集注意保管随身财物。' },
-          { name: '巴塞罗那大教堂与哥特区', en: 'Barcelona Cathedral & Gothic Quarter', slot: '傍晚', lat: 41.3840, lng: 2.1762, query: 'Barcelona Cathedral', img: 'Barcelona_Cathedral_Saint_Eulalia.jpg', desc: '13 世纪哥特式主教座堂，周边哥特区石板巷弄与皇家广场在傍晚亮灯后尤为迷人。', tip: '顺路可步行至旁边的皇家广场。' },
-          { name: '诺坎普球场（仅参观）', en: 'Spotify Camp Nou (Tour Only)', slot: '仅参观/不看球', kind: 'alt', lat: 41.3809, lng: 2.1228, query: 'Spotify Camp Nou Barcelona', img: 'Camp_Nou.jpg', desc: '巴萨传奇主场，计划只做球场/博物馆参观，不看比赛。', tip: '若 11 日有合适参观场次，建议当天去以免第二天赶高铁。' },
-        ],
-      },
-      {
-        id: '0212', label: '2/12', city: 'madrid', title: '巴塞罗那 → 马德里',
-        note: '上午诺坎普参观或老城/<strong>桂尔宫免费开放</strong>（预计 2/8 放票），<strong>12:30 前</strong>到巴塞罗那圣徒站。高铁 <strong>OUIGO 06530</strong>（13:24–16:26）已购。',
-        places: [
-          { name: '桂尔宫（备选）', en: 'Palau Güell, Barcelona', slot: '上午备选', kind: 'alt', lat: 41.3789, lng: 2.1743, query: 'Palau Guell Barcelona', img: 'Palau_Güell,_Barcelona.jpg', desc: '高迪早期代表作与世界遗产，内部抛物线拱门与彩色屋顶烟囱极具看点。', tip: '2/12 上午有免费开放活动，预计 2/8 放票。' },
-          { name: '巴塞罗那圣徒火车站', en: 'Barcelona Sants Station', slot: '13:24 发车', kind: 'station', lat: 41.3792, lng: 2.1401, query: 'Barcelona Sants railway station', img: '', desc: '巴塞罗那最主要的高铁枢纽站，搭乘已购 OUIGO 06530（13:24）前往马德里。', tip: '建议 12:30 前携带行李抵达，预留安检和找站台时间。' },
-          { name: '马德里阿托查火车站', en: 'Madrid-Puerta de Atocha Station', slot: '16:26 抵达', kind: 'station', lat: 40.4065, lng: -3.6908, query: 'Madrid Atocha railway station', img: '', desc: '马德里核心高铁总站，大厅内热带植物园极具特色。', tip: 'OUIGO 06530 于 16:26 抵达，出站换乘地铁或打车去酒店。' },
-          { name: 'Hostal Alfaro（酒店）', en: 'Hostal Alfaro, Madrid', slot: '入住 2晚', kind: 'hotel', lat: 40.4153, lng: -3.7008, query: 'Hostal Alfaro Madrid', img: '', desc: '马德里市中心住宿，紧邻太阳门广场，步行可达马约尔广场、普拉多博物馆与格兰大道。', tip: '阿托查站下车后先入住或放行李。' },
-          { name: '太阳门广场', en: 'Puerta del Sol', slot: '傍晚', lat: 40.4169, lng: -3.7035, query: 'Puerta del Sol Madrid', img: 'Puerta_del_Sol_(Madrid)_10.jpg', desc: '马德里城市心脏与西班牙公路“零公里”起点，熊与草莓树雕像所在地。', tip: '傍晚走：太阳门 → 马约尔广场 → 圣米格尔市场 → 王宫外观 → 东方广场 → 格兰大道。' },
-          { name: '马约尔广场', en: 'Plaza Mayor', slot: '傍晚', lat: 40.4155, lng: -3.7074, query: 'Plaza Mayor Madrid', img: 'Madrid,_Plaza_Mayor,_2016,_(02).jpg', desc: '17 世纪宏伟矩形拱廊广场，四周红砖立面围绕，氛围古朴典雅。', tip: '距太阳门仅约 5 分钟步行。' },
-          { name: '圣米格尔市场', en: 'Mercado de San Miguel', slot: '傍晚', lat: 40.4154, lng: -3.7090, query: 'Mercado de San Miguel Madrid', img: 'Mercado_de_San_Miguel_2025.jpg', desc: '百年铁艺玻璃美食市场，汇集火腿、海鲜 Tapas 与桑格利亚果酒。', tip: '适合顺路品尝西班牙地道晚餐小吃。' },
-          { name: '格兰大道', en: 'Gran Vía', slot: '晚上', lat: 40.4200, lng: -3.7058, query: 'Gran Via Madrid', img: 'GRAN_VIA_MADRID_(ESPAÑA).JPG', desc: '马德里最繁华的百年林荫大道，大都会大厦与夜景灯火极具都市魅力。', tip: '王宫外观与东方广场之后漫步至此。' },
-        ],
-      },
-      {
-        id: '0213', label: '2/13', city: 'madrid', title: '马德里：王宫、普拉多、伯纳乌',
-        note: '不把 <strong>13 日 20:00</strong> 当成已定皇马赛程。若比赛排到 14 日与飞巴黎冲突，改做<strong>伯纳乌球场参观</strong>更稳妥。',
-        places: [
-          { name: '马德里王宫', en: 'Palacio Real de Madrid', slot: '上午', lat: 40.4180, lng: -3.7143, query: 'Royal Palace of Madrid', img: 'Palacio_Real_de_Madrid.jpg', desc: '欧洲建筑面积最大的现存王宫之一，逾三千个富丽堂皇厅室与珍贵艺术收藏。', tip: '上午入内参观，建议提前购票。' },
-          { name: '普拉多博物馆', en: 'Museo del Prado', slot: '下午', lat: 40.4138, lng: -3.6921, query: 'Museo del Prado Madrid', img: 'Museo_de_El_Prado_-_Madrid_-_España.jpg', desc: '世界顶级古典艺术殿堂，珍藏委拉斯开兹、戈雅、博斯等巨匠名作。', tip: '建议留足 2 小时以上重点欣赏镇馆之宝。' },
-          { name: '阿尔卡拉门与丽池公园', en: 'Puerta de Alcalá & Retiro Park', slot: '下午', lat: 40.4200, lng: -3.6887, query: 'Puerta de Alcala Madrid', img: 'Puerta_de_Alcalá_y_Parque_del_Retiro.jpg', desc: '新古典主义凯旋门紧邻“马德里绿肺”丽池公园，水晶宫与人工湖风景宜人。', tip: '普拉多博物馆步行即可抵达。' },
-          { name: '伯纳乌球场', en: 'Santiago Bernabéu Stadium', slot: '晚上/待定', kind: 'alt', lat: 40.4531, lng: -3.6883, query: 'Estadio Santiago Bernabeu Madrid', img: 'Estadio_Santiago_Bernabéu_38.jpg', desc: '皇家马德里主场，现代化翻新后科技感十足。', tip: '持续跟进开球时间；若 14 日比赛冲突则改做球场参观。' },
-        ],
-      },
-      {
-        id: '0214', label: '2/14', city: 'paris', title: '马德里 → 巴黎',
-        note: '航班 <strong>TO4631</strong>（09:05–11:05，已购）从马德里巴拉哈斯机场飞抵巴黎奥利机场。下午串起西岱岛、新桥、卢浮宫外观与杜乐丽花园。',
-        places: [
-          { name: '马德里巴拉哈斯机场（MAD）', en: 'Adolfo Suárez Madrid–Barajas Airport', slot: '09:05 起飞', kind: 'airport', lat: 40.4983, lng: -3.5676, query: 'Adolfo Suarez Madrid-Barajas Airport', img: '', desc: '搭乘已购 TO4631（09:05 起飞）前往巴黎奥利机场。', tip: '早班机建议提前留足安检与值机时间。' },
-          { name: '巴黎奥利机场（ORY）', en: 'Paris Orly Airport', slot: '11:05 抵达', kind: 'airport', lat: 48.7262, lng: 2.3652, query: 'Paris Orly Airport', img: '', desc: 'TO4631 于 11:05 飞抵巴黎奥利机场，距市区比戴高乐机场更近。', tip: '落地后乘地铁 14 号线或打车前往巴士底酒店。' },
-          { name: 'Hôtel Bastille Secret（酒店）', en: 'Bastille, Paris', slot: '入住 3晚', kind: 'hotel', lat: 48.8551, lng: 2.3716, query: 'Hotel Bastille Secret Paris', img: '', desc: '巴黎三晚住宿，近巴士底广场与里昂站，往返迪士尼和乘 TGV 去瑞士都很方便。', tip: '早航班抵达后先寄存行李轻装逛街。' },
-          { name: '圣礼拜堂', en: 'Sainte-Chapelle', slot: '下午', lat: 48.8554, lng: 2.3450, query: 'Sainte-Chapelle Paris', img: 'Sainte_Chapelle_Interior_Stained_Glass.jpg', desc: '13 世纪哥特皇家礼拜堂，15 米高彩绘玻璃窗在阳光下如宝石万花筒。', tip: '与圣母院同在西岱岛，建议预约时段。' },
-          { name: '巴黎圣母院', en: 'Notre-Dame de Paris', slot: '下午', lat: 48.8530, lng: 2.3499, query: 'Notre-Dame Cathedral Paris', img: 'Notre-Dame_de_Paris_2013-07-24.jpg', desc: '法国哥特式建筑巅峰，修缮焕新后重现雄伟西立面与玫瑰花窗。', tip: '塞纳河畔仰望教堂全景非常出片。' },
-          { name: '塞纳河与新桥', en: 'Pont Neuf & Seine', slot: '下午', lat: 48.8571, lng: 2.3414, query: 'Pont Neuf Paris', img: 'Pont_Neuf_Seine_Paris.jpg', desc: '巴黎现存最古老的石拱桥，横跨西岱岛西端，衔接两岸漫步路线。', tip: '顺河步行至卢浮宫外观与杜乐丽花园。' },
-          { name: '凯旋门', en: 'Arc de Triomphe', slot: '晚上可选', kind: 'alt', lat: 48.8738, lng: 2.2950, query: 'Arc de Triomphe Paris', img: 'Arc_Triomphe.jpg', desc: '香榭丽舍大街西端宏伟纪念碑，登顶可俯瞰放射状十二大道夜景。', tip: '晚上在凯旋门/香街与特罗卡德罗看铁塔之间二选一。' },
-          { name: '特罗卡德罗 · 铁塔夜景', en: 'Trocadéro & Eiffel Tower', slot: '晚上可选', kind: 'alt', lat: 48.8620, lng: 2.2886, query: 'Trocadero Eiffel Tower Viewpoint Paris', img: 'Paris_Eiffel_Tower_from_Trocadero.jpg', desc: '隔塞纳河正对埃菲尔铁塔的最佳平台，夜间整点闪灯浪漫满分。', tip: '2 月晚间河边风大注意保暖。' },
-        ],
-      },
-      {
-        id: '0215', label: '2/15', city: 'paris', title: '巴黎：卢浮宫、歌剧院、蒙马特',
-        note: '上午留约 <strong>3 小时</strong>给卢浮宫；下午歌剧院 → 老佛爷 → 蒙马特高地；晚上可选塞纳河游船。',
-        places: [
-          { name: '卢浮宫博物馆', en: 'Musée du Louvre', slot: '上午 3小时', lat: 48.8606, lng: 2.3376, query: 'Louvre Museum Paris', img: 'Louvre_at_dusk.JPG', desc: '世界规模最大艺术博物馆，玻璃金字塔与《蒙娜丽莎》《断臂维纳斯》所在。', tip: '提前锁定核心展馆线路，节省体力。' },
-          { name: '巴黎歌剧院', en: 'Palais Garnier', slot: '下午', lat: 48.8720, lng: 2.3316, query: 'Palais Garnier Paris', img: 'Facade_opera_Garnier.jpg', desc: '新巴洛克建筑典范与《歌剧魅影》原型地，金碧辉煌极尽华丽。', tip: '与老佛爷百货仅一街之隔。' },
-          { name: '老佛爷百货（穹顶）', en: 'Galeries Lafayette Haussmann', slot: '下午', lat: 48.8738, lng: 2.3320, query: 'Galeries Lafayette Haussmann Paris', img: 'Galerie_Lafayette_Haussmann_Dome.jpg', desc: '新拜占庭彩绘玻璃穹顶绝美，顶层免费露台可俯瞰巴黎歌剧院与铁塔。', tip: '不购物也值得上来拍照打卡。' },
-          { name: '蒙马特 · 爱墙', en: 'Wall of Love, Montmartre', slot: '下午', lat: 48.8848, lng: 2.3385, query: 'Wall of Love Montmartre Paris', img: "Le_mur_des_je_t'aime,_Place_des_Abbesses,_Montmartre,_Paris_(the_plaque_with_the_je_t'aime_in_311_languages).jpg", desc: '用 250 多种语言写满“我爱你”的深蓝瓷砖墙，蒙马特浪漫地标。', tip: '顺着坡道步行前往小丘广场和圣心大教堂。' },
-          { name: '圣心大教堂', en: 'Basilique du Sacré-Cœur', slot: '下午/傍晚', lat: 48.8867, lng: 2.3431, query: 'Sacre-Coeur Basilica Paris', img: 'Sacré_Coeur_Façade_1.jpg', desc: '屹立蒙马特山顶的纯白罗马-拜占庭大教堂，日落俯瞰全城视野绝佳。', tip: '台阶下留意搭讪推销者，礼貌远离即可。' },
-        ],
-      },
-      {
-        id: '0216', label: '2/16', city: 'paris', title: '巴黎迪士尼双园全天',
-        note: '两张双园票已购（16 日）。巴黎里昂站乘 <strong>RER A</strong> 前往，先去冒险世界玩《冰雪奇缘》，再去迪士尼乐园看城堡秀。',
-        places: [
-          { name: '巴黎迪士尼（冒险世界 + 乐园）', en: 'Disneyland Paris', slot: '全天已购', kind: 'booked', lat: 48.8674, lng: 2.7836, query: 'Disneyland Paris', img: 'Disneyland_Park_05,_Paris_22_August_2013.jpg', desc: '欧洲人气最高的童话乐园，粉色睡美人城堡、全新《冰雪奇缘》园区与晚间城堡烟火秀。', tip: '次日 07:20 火车，看完城堡秀回酒店直接休息。' },
-        ],
-      },
-      {
-        id: '0217', label: '2/17', city: 'swiss', title: '巴黎 → 巴塞尔 → 因特拉肯',
-        note: '<strong>TGV Lyria 9203</strong>（07:20 巴黎里昂站 → 10:26 巴塞尔中央站，一等座已购）。默认经伯尔尼转车去因特拉肯西站。',
-        places: [
-          { name: '巴黎里昂火车站', en: 'Paris Gare de Lyon', slot: '07:20 发车', kind: 'station', lat: 48.8443, lng: 2.3744, query: 'Paris Gare de Lyon', img: '', desc: '搭乘已购 TGV Lyria 9203（07:20，一等座）跨国前往瑞士巴塞尔。', tip: '离巴士底酒店很近，早晨预留 25–30 分钟提前到站。' },
-          { name: '巴塞尔中央火车站', en: 'Basel SBB Station', slot: '10:26 抵达', kind: 'station', lat: 47.5474, lng: 7.5897, query: 'Basel SBB railway station', img: '', desc: '瑞士西北交通门户，TGV Lyria 终点站及换乘伯尔尼/因特拉肯列车的车站。', tip: '如果想看巴塞尔狂欢节，可先在此寄存行李。' },
-          { name: '巴塞尔狂欢节（可选）', en: 'Basler Fasnacht, Basel', slot: '中转可选', kind: 'alt', lat: 47.5584, lng: 7.5880, query: 'Basel Market Square Switzerland', img: 'Tambourmajor.jpg', desc: '瑞士最著名的非遗狂欢节，以鼓笛队列、特色灯笼与巡游面具闻名。', tip: '车站寄存行李看一段巡游；否则直接转车去因特拉肯更轻松。' },
-          { name: '伯尔尼火车站（换乘）', en: 'Bern Railway Station', slot: '转车节点', kind: 'station', lat: 46.9488, lng: 7.4391, query: 'Bern railway station', img: '', desc: '瑞士首都核心枢纽站，默认在此换乘直达因特拉肯。', tip: '瑞士列车换乘准点高效，注意看清站台编号。' },
-          { name: '因特拉肯西站', en: 'Interlaken West Station', slot: '抵达车站', kind: 'station', lat: 46.6824, lng: 7.8505, query: 'Interlaken West station', img: '', desc: '靠近因特拉肯老镇与 Hotel Harder Minerva 酒店的火车站。', tip: '下车后步行很快即可到达酒店办理入住。' },
-          { name: 'Hotel Harder Minerva（酒店）', en: 'Interlaken (17–20 日)', slot: '入住 3晚', kind: 'hotel', lat: 46.6855, lng: 7.8548, query: 'Hotel Harder Minerva Interlaken', img: '', desc: '因特拉肯三晚住宿大本营，方便根据天气对调 18、19 日雪山行程。', tip: '步行可达西站与赫厄马特草地。' },
-          { name: '赫厄马特草地与阿勒河', en: 'Höhematte & Aare River', slot: '下午', lat: 46.6863, lng: 7.8610, query: 'Hohematte Park Interlaken', img: 'Aare_in_Interlaken_2022-10-02_10.jpg', desc: '开阔草坪正对雪山少女峰，碧蓝阿勒河穿过小镇，顺路可逛下塞恩老城。', tip: '晴天经常能看到滑翔伞缓缓降落。' },
-        ],
-      },
-      {
-        id: '0218', label: '2/18', city: 'swiss', title: '少女峰山口一日游',
-        note: '因特拉肯东 → 格林德瓦终点站 → 艾格快线 → 艾格冰川站 → 少女峰；下山走小沙伊德克 → 文根 → 劳特布龙嫩。<strong>18/19 日可按能见度对调。</strong>',
-        places: [
-          { name: '因特拉肯东站', en: 'Interlaken Ost Station', slot: '早上出发', kind: 'station', lat: 46.6906, lng: 7.8689, query: 'Interlaken Ost station', img: '', desc: '前往少女峰地区（格林德瓦、劳特布龙嫩）以及景观列车去卢塞恩的统一出发站。', tip: '早班出发能避开团客高峰。' },
-          { name: '格林德瓦终点站', en: 'Grindelwald Terminal', slot: '换乘艾格快线', kind: 'station', lat: 46.6249, lng: 8.0211, query: 'Grindelwald Terminal', img: '', desc: '现代化枢纽站，从这里搭乘艾格快线（Eiger Express）三索缆车直冲艾格冰川站。', tip: '全程仅约 15 分钟，节省大量时间。' },
-          { name: '艾格冰川站', en: 'Eigergletscher Station', slot: '换乘齿轨', kind: 'station', lat: 46.5781, lng: 7.9741, query: 'Eigergletscher station', img: '', desc: '艾格快线终点与少女峰铁路换乘站，窗外即是壮观的艾格峰北壁。', tip: '在此换乘红色登山齿轨列车穿山隧道登顶。' },
-          { name: '少女峰山口 · 斯芬克斯观景台', en: 'Jungfraujoch Sphinx Observatory', slot: '全天核心', lat: 46.5475, lng: 7.9854, query: 'Jungfraujoch Sphinx Observatory', img: '5113_-_Jungfraujoch_-_Sphinx_Observatory.JPG', desc: '海拔 3454 米“欧洲之巅”，360° 俯瞰雪峰云海与冰川世界。', tip: '注意缓步防高反，带墨镜与防风保暖衣物。' },
-          { name: '阿莱奇冰川与冰宫', en: 'Aletsch Glacier & Ice Palace', slot: '山上', lat: 46.5468, lng: 7.9825, query: 'Aletsch Glacier Jungfraujoch', img: 'Jungfraujoch_090425.jpg', desc: '阿尔卑斯最长世界自然遗产冰川，冰宫由万年冰雕琢而成幽蓝奇幻。', tip: '冰宫路面较滑注意扶稳扶手。' },
-          { name: '小沙伊德克站', en: 'Kleine Scheidegg Station', slot: '下山换乘', kind: 'station', lat: 46.5852, lng: 7.9609, query: 'Kleine Scheidegg station', img: '', desc: '位于艾格、僧侣、少女三峰脚下的经典高山垭口换乘站。', tip: '下山从此转车经文根前往劳特布龙嫩。' },
-          { name: '文根站', en: 'Wengen Station', slot: '下山经停', kind: 'station', lat: 46.6054, lng: 7.9219, query: 'Wengen railway station', img: '', desc: '无车阳光露台小镇文根的登山火车站，风景开阔。', tip: '沿途欣赏劳特布龙嫩峡谷俯瞰视角。' },
-          { name: '劳特布龙嫩站', en: 'Lauterbrunnen Station', slot: '下山换乘', kind: 'station', lat: 46.5977, lng: 7.9078, query: 'Lauterbrunnen railway station', img: '', desc: '瀑布小镇枢纽站，从这里乘火车返回因特拉肯东站。', tip: '也可顺便下车拍一张经典瀑布山谷照。' },
-        ],
-      },
-      {
-        id: '0219', label: '2/19', city: 'swiss', title: '劳特布龙嫩 → 米伦 → 雪朗峰',
-        note: '经劳特布龙嫩站 → 施特歇尔贝格缆车站 → 米伦 → 比尔格 → <strong>雪朗峰</strong>（旧版采尔马特马特洪峰二选一）。阴天改去<strong>图恩、施皮茨</strong>看湖。',
-        places: [
-          { name: '劳特布龙嫩站', en: 'Lauterbrunnen Station', slot: '早上转车', kind: 'station', lat: 46.5977, lng: 7.9078, query: 'Lauterbrunnen railway station', img: '', desc: '从因特拉肯抵达后，在这里换乘邮政巴士前往施特歇尔贝格。', tip: '公交站就在火车站外，衔接紧密。' },
-          { name: '施特歇尔贝格缆车站', en: 'Stechelberg Schilthornbahn', slot: '缆车起点', kind: 'station', lat: 46.5567, lng: 7.9032, query: 'Stechelberg Schilthornbahn', img: '', desc: '上雪朗峰的峡谷底缆车总站，乘全景缆车一路陡升直上悬崖。', tip: '沿途瀑布与悬崖视角极震撼。' },
-          { name: '比尔格缆车站（换乘）', en: 'Birg Station', slot: '高山换乘', kind: 'station', lat: 46.5564, lng: 7.8576, query: 'Birg Schilthorn station', img: '', desc: '雪朗峰登顶前的最后一道换乘站，设有著名的悬崖玻璃步道 Thrill Walk。', tip: '视野好时值得停留 15 分钟体验。' },
-          { name: '雪朗峰（Piz Gloria）', en: 'Schilthorn - Piz Gloria', slot: '上午/中午', lat: 46.5572, lng: 7.8352, query: 'Schilthorn Piz Gloria Switzerland', img: 'Schilthorn_-_Piz_Gloria.jpg', desc: '007 取景地与 360° 旋转餐厅，正对艾格、僧侣、少女三峰同框。', tip: '若遇大雾阴天果断改去图恩或施皮茨湖畔。' },
-          { name: '米伦无车悬崖村', en: 'Mürren Village', slot: '下午', lat: 46.5594, lng: 7.8927, query: 'Murren Switzerland', img: 'Murren_and_the_Launterbrunnen_Valley_120622_2.jpg', desc: '悬在绝壁之上的静谧阿尔卑斯木屋村，推窗即是壮丽雪山墙。', tip: '下山时在此放空散步拍照极佳。' },
-        ],
-      },
-      {
-        id: '0220', label: '2/20', city: 'swiss', title: '因特拉肯 → 布里恩茨湖 → 卢塞恩',
-        note: '上午从<strong>因特拉肯东站</strong>乘景观列车去<strong>卢塞恩火车站</strong>，在<strong>布里恩茨或龙疆挑一站</strong>下车看湖即可。',
-        places: [
-          { name: '因特拉肯东站', en: 'Interlaken Ost Station', slot: '上午出发', kind: 'station', lat: 46.6906, lng: 7.8689, query: 'Interlaken Ost station', img: '', desc: '搭乘金色山口景观列车 Luzern–Interlaken Express 的起点站。', tip: '去卢塞恩方向靠右侧坐湖景视野最佳。' },
-          { name: '布里恩茨站 / 湖（备选 1）', en: 'Brienz Station & Lake Brienz', slot: '二选一', kind: 'alt', lat: 46.7544, lng: 8.0376, query: 'Brienz Switzerland Lake Brienz', img: '5551-5553_-_Brienz_-_Brienzersee.jpg', desc: '车站就在松石绿湖畔旁，下车即达湖景步道与木雕小镇。', tip: '与龙疆站挑一站停留 1–2 小时即可。' },
-          { name: '龙疆站 / 湖（备选 2）', en: 'Lungern Station & Lake', slot: '二选一', kind: 'alt', lat: 46.7875, lng: 8.1592, query: 'Lungern Switzerland', img: 'Lungerersee_on_a_sunny_afternoon.jpg', desc: '翡翠色高山小湖与尖顶教堂村落，明信片级经典机位。', tip: '下车步行 10–15 分钟上高处观景台俯瞰全景。' },
-          { name: '卢塞恩火车站', en: 'Luzern Railway Station', slot: '抵达枢纽', kind: 'station', lat: 47.0502, lng: 8.3102, query: 'Lucerne railway station', img: '', desc: '紧邻琉森湖畔与卡佩尔廊桥，是游览卢塞恩及次日去瑞吉山/苏黎世的中心站。', tip: '出站过马路即达湖畔与老城。' },
-          { name: '卡佩尔廊桥与罗伊斯河', en: 'Chapel Bridge (Kapellbrücke)', slot: '下午', lat: 47.0516, lng: 8.3075, query: 'Chapel Bridge Lucerne', img: 'Luzern_Kapellbruecke.jpg', desc: '建于 1333 年的欧洲最古木质廊桥与八角水塔，卢塞恩核心名片。', tip: '傍晚蓝调时刻在桥头拍照非常出片。' },
-          { name: '垂死狮子像', en: 'Lion Monument', slot: '下午', lat: 47.0584, lng: 8.3106, query: 'Lion Monument Lucerne', img: 'Lionmonumentlucerne.jpg', desc: '雕刻在天然砂岩崖壁上的庄严纪念雕塑，神态极具感染力。', tip: '距卡佩尔廊桥步行约 10 分钟。' },
-          { name: 'Hotel Luzernerhof（酒店）', en: 'Lucerne (20 日 1晚)', slot: '入住 1晚', kind: 'hotel', lat: 47.0543, lng: 8.3103, query: 'Hotel Luzernerhof Lucerne', img: '', desc: '位置绝佳，步行往返卢塞恩老城、湖畔与火车站都很近。', tip: '便于次日早上轻装上瑞吉山或赶往苏黎世。' },
-        ],
-      },
-      {
-        id: '0221', label: '2/21', city: 'swiss', title: '瑞吉山 → 苏黎世机场 → 回国',
-        note: '<strong>EK86</strong> 21:50 苏黎世起飞（建议 <strong>18:50</strong> 到机场）→ 迪拜 07:05 → 转 <strong>EK304</strong> 09:15 → <strong>2/22 21:05 浦东</strong>。不建议瑞吉山和苏黎世都排满。',
-        places: [
-          { name: '阿尔特–戈尔道站', en: 'Arth-Goldau Station', slot: '瑞吉山上山', kind: 'station', lat: 47.0488, lng: 8.5494, query: 'Arth-Goldau railway station', img: '', desc: '晴天从卢塞恩出发经此换乘瑞吉山蓝色登山齿轨火车上山。', tip: '也可考虑将大件行李先寄存于卢塞恩站。' },
-          { name: '瑞吉山（晴天方案）', en: 'Mount Rigi (Rigi Kulm)', slot: '晴天早上', lat: 47.0567, lng: 8.4853, query: 'Rigi Kulm Switzerland', img: 'Panorama_of_Swiss_Alps_from_Rigi_Kulm.jpg', desc: '“山峦皇后”，可俯瞰琉森湖、楚格湖与连绵雪山，金色环线体验极佳。', tip: '经阿尔特–戈尔道上山，再经菲茨瑙回卢塞恩取行李。' },
-          { name: '菲茨瑙站 / 码头', en: 'Vitznau Station & Ferry Pier', slot: '瑞吉山下山', kind: 'station', lat: 47.0094, lng: 8.4832, query: 'Vitznau ferry pier Switzerland', img: '', desc: '瑞吉山红色登山列车终点站与琉森湖游船码头无缝衔接，乘船返回卢塞恩。', tip: '游船靠岸即回到卢塞恩火车站门口。' },
-          { name: '苏黎世中央火车站', en: 'Zürich HB Station', slot: '市区枢纽', kind: 'station', lat: 47.3779, lng: 8.5402, query: 'Zurich HB railway station', img: '', desc: '瑞士最大铁路枢纽，往返苏黎世老城、联邦理工观景台与机场（约 10–15 分钟）。', tip: '行李可在此寄存，轻装逛市区后再直达机场。' },
-          { name: '苏黎世老城（阴天备选）', en: 'Zurich Old Town', slot: '阴天备选', kind: 'alt', lat: 47.3717, lng: 8.5422, query: 'Zurich Old Town Altstadt', img: 'Zurich_Old_Town.jpg', desc: '利马特河畔中世纪老街与双塔教堂，返程前适合轻松散步喝咖啡。', tip: '别与瑞吉山同时塞满，预留机场缓冲时间。' },
-          { name: '苏黎世联邦理工观景台', en: 'ETH Zurich Polyterrasse', slot: '阴天备选', kind: 'alt', lat: 47.3764, lng: 8.5479, query: 'Polyterrasse ETH Zurich', img: 'ETH_Zurich_from_Polyterrace.jpg', desc: '爱因斯坦母校前的免费全景露台，俯瞰苏黎世红顶老城与湖山。', tip: '之后回中央站乘火车直达苏黎世机场。' },
-          { name: '苏黎世机场（ZRH）', en: 'Zurich Airport (ZRH)', slot: '目标 18:50', kind: 'airport', lat: 47.4582, lng: 8.5555, query: 'Zurich Airport', img: '', desc: '搭乘 EK86（21:50 起飞）经迪拜转机返回上海浦东。', tip: '目标 18:50 左右抵达，留足退税与安检时间。' },
-        ],
-      },
-    ];
-
-    const BOOKINGS = [
-      { title: '去程国际航班', body: '2/10 EK305 上海浦东 06:15 → 迪拜 12:05；转 EK187 14:20 → 巴塞罗那 18:55。', links: [['PVG', 'Shanghai Pudong Airport'], ['BCN', 'Barcelona-El Prat Airport']] },
-      { title: '巴塞罗那 → 马德里高铁', body: '2/12 OUIGO 06530，13:24–16:26，桑斯站 → 阿托查站（已购）。', links: [['桑斯站', 'Barcelona Sants'], ['阿托查站', 'Madrid Atocha']] },
-      { title: '马德里 → 巴黎航班', body: '2/14 TO4631，09:05–11:05，飞抵奥利机场 ORY（已购）。', links: [['ORY', 'Paris Orly Airport']] },
-      { title: '巴黎迪士尼门票', body: '2/16 两张双园票已购，从里昂站乘 RER A 前往。', links: [['迪士尼', 'Disneyland Paris']] },
-      { title: '巴黎 → 巴塞尔 TGV', body: '2/17 TGV Lyria 9203，07:20 里昂站 → 10:26 巴塞尔（一等座已购）。', links: [['里昂站', 'Paris Gare de Lyon'], ['巴塞尔站', 'Basel SBB']] },
-      { title: '返程国际航班', body: '2/21 EK86 21:50 苏黎世 → 迪拜 07:05；转 EK304 09:15 → 2/22 21:05 浦东。', links: [['ZRH', 'Zurich Airport']] },
-    ];
-
-    const UPDATES = [
-      { title: '🚇 2/10 机场交通避坑', body: '巴塞罗那机场到酒店走 L9 Sud → Collblanc 换 L5 → Plaça de Sants，避开维修通道。' },
-      { title: '🎟️ 2/12 桂尔宫免费开放', body: '上午有免费开放活动，预计 2 月 8 日放票，可作诺坎普备选，12:30 前到桑斯站。' },
-      { title: '🎓 学生证省 €32', body: '巴特罗之家与米拉之家记得带学生证，两人都参观有机会合计省约 €32。' },
-      { title: '📅 1 月 20 日待核对', body: '核对瑞士通票、半价卡和山地交通全包费用；持续跟进皇马正式开球时间。' },
-    ];
-
-    // Flatten places with global sequence info
-    const ALL_PLACES = [];
-    DAYS.forEach((day) => {
-      day.places.forEach((p, idx) => {
-        ALL_PLACES.push({
-          ...p,
-          uid: `${day.id}-${idx}`,
-          dayId: day.id,
-          dayLabel: day.label,
-          dayTitle: day.title,
-          city: day.city,
-          seq: idx + 1,
-        });
-      });
-    });
-
-    // State
-    let activeCity = 'all';
-    let activeDay = 'all';
-    let selectedUid = null;
-    let showLines = true;
-    let map = null;
-    let markerLayer = null;
-    let lineLayer = null;
-    const markerMap = new Map();
+    // =========================================================================
+    // 4. INITIALIZATION
+    // =========================================================================
+    window.onload = function () {
+      initMap();
+      renderDaySelector();
+      selectDay(0);
+      renderChecklist();
+      renderDiningFilters();
+      renderDiningGrid();
+      recalcSwiss();
+    };
 
     const BASEMAP_ORDER = ['street', 'topo', 'sat'];
-    const BASEMAP_LABELS = {
-      street: '🗺️ 街道底图',
-      topo: '⛰️ 地形底图',
-      sat: '🛰️ 卫星底图',
-    };
+    const BASEMAP_LABELS = { street: '街道底图', topo: '地形底图', sat: '卫星底图' };
     let basemapMode = 'street';
     let basemapLayers = {};
 
     function initMap() {
-      if (typeof L === 'undefined') {
-        document.getElementById('map-fallback').style.display = 'flex';
-        return;
-      }
-      map = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView([45.5, 5.2], 5);
+      try {
+        map = L.map('map', {
+          zoomControl: true,
+          scrollWheelZoom: true
+        }).setView([45.5, 4.5], 5);
 
-      basemapLayers = {
-        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-          attribution: 'Tiles &copy; Esri',
-          maxZoom: 19,
-        }),
-        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-          attribution: 'Tiles &copy; Esri',
-          maxZoom: 19,
-        }),
-        sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-          attribution: 'Tiles &copy; Esri',
-          maxZoom: 18,
-        }),
-      };
-      basemapLayers.street.addTo(map);
+        // Free Esri ArcGIS tiles (no API key or Referer requirement)
+        basemapLayers = {
+          street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 19
+          }),
+          topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 19
+          }),
+          sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 18
+          })
+        };
+        basemapLayers.street.addTo(map);
 
-      lineLayer = L.layerGroup().addTo(map);
-      markerLayer = L.layerGroup().addTo(map);
-    }
-
-    function makeIcon(place, isActive) {
-      const bg = CITY_COLORS[place.city] || '#1d4e89';
-      const inner = place.kind === 'hotel' ? '🏨' : place.kind === 'airport' ? '✈️' : place.kind === 'station' ? '🚆' : place.seq;
-      const cls = [
-        'custom-pin',
-        place.kind === 'hotel' ? 'hotel' : '',
-        place.kind === 'airport' ? 'airport' : '',
-        place.kind === 'station' ? 'station' : '',
-        place.kind === 'alt' ? 'alt' : '',
-        isActive ? 'active-pin' : '',
-      ].filter(Boolean).join(' ');
-      const size = isActive ? 36 : 30;
-      const isRound = place.kind === 'hotel' || place.kind === 'airport' || place.kind === 'station';
-      const anchor = isRound ? [size / 2, size / 2] : [size / 2, size];
-      return L.divIcon({
-        className: '',
-        html: `<div class="${cls}" style="background:${bg}"><span>${inner}</span></div>`,
-        iconSize: [size, size],
-        iconAnchor: anchor,
-        popupAnchor: [0, isRound ? -14 : -size + 2],
-      });
-    }
-
-    function buildPopup(p) {
-      const src = p.img ? wikiImg(p.img) : fallbackSvg(p.name, p.city);
-      const fb = fallbackSvg(p.name, p.city).replace(/'/g, '%27');
-      const gurl = mapUrl(p.query);
-      return `
-        <div class="popup-card">
-          <a href="${gurl}" target="_blank" rel="noopener noreferrer">
-            <img src="${src}" alt="${p.name}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fb}';" />
-          </a>
-          <div class="popup-body">
-            <div class="popup-meta">
-              <span style="color:${CITY_COLORS[p.city]}">${CITY_NAMES[p.city]} · ${p.dayLabel}</span>
-              <span>${p.slot}</span>
-            </div>
-            <div class="popup-title">${p.name}</div>
-            <div class="popup-en">${p.en}</div>
-            <div class="popup-desc">${p.desc}</div>
-            ${p.tip ? `<div class="popup-tip">💡 ${p.tip}</div>` : ''}
-            <a class="popup-gmap" href="${gurl}" target="_blank" rel="noopener noreferrer">📍 在 Google Maps 打开 ↗</a>
-          </div>
-        </div>
-      `;
-    }
-
-    function getFilteredPlaces() {
-      const q = document.getElementById('search-input').value.trim().toLowerCase();
-      return ALL_PLACES.filter((p) => {
-        if (activeCity !== 'all' && p.city !== activeCity) return false;
-        if (activeDay !== 'all' && p.dayId !== activeDay) return false;
-        if (q) {
-          const hay = `${p.name} ${p.en} ${p.desc} ${p.tip} ${p.dayTitle} ${CITY_NAMES[p.city]}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderDayPills() {
-      const wrap = document.getElementById('day-pills');
-      const allBtn = `<button class="day-pill ${activeDay === 'all' ? 'active' : ''}" data-day="all">全部日期</button>`;
-      const btns = DAYS
-        .filter((d) => activeCity === 'all' || d.city === activeCity)
-        .map((d) => `
-          <button class="day-pill ${activeDay === d.id ? 'active' : ''}" data-day="${d.id}" data-city="${d.city}">
-            <span class="dot" style="background:${activeDay === d.id ? '#fff' : CITY_COLORS[d.city]}"></span>${d.label}
-          </button>
-        `).join('');
-      wrap.innerHTML = allBtn + btns;
-
-      wrap.querySelectorAll('.day-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeDay = btn.dataset.day;
-          selectedUid = null;
-          renderAll(true);
-        });
-      });
-    }
-
-    function renderList(filtered) {
-      const container = document.getElementById('itinerary-list');
-      document.getElementById('visible-count').textContent = filtered.length;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-list">没有找到匹配的地点，试试清空搜索框或切换城市。</div>`;
-        return;
-      }
-
-      const byDay = new Map();
-      filtered.forEach((p) => {
-        if (!byDay.has(p.dayId)) byDay.set(p.dayId, []);
-        byDay.get(p.dayId).push(p);
-      });
-
-      container.innerHTML = Array.from(byDay.entries()).map(([dayId, places]) => {
-        const day = DAYS.find((d) => d.id === dayId);
-        const color = CITY_COLORS[day.city];
-        const itemsHtml = places.map((p) => {
-          const src = p.img ? wikiImg(p.img) : fallbackSvg(p.name, p.city);
-          const fb = fallbackSvg(p.name, p.city).replace(/'/g, '%27');
-          const gurl = mapUrl(p.query);
-          const badgeCls = p.kind === 'hotel' ? 'badge-hotel' : p.kind === 'airport' ? 'badge-airport' : p.kind === 'station' ? 'badge-station' : p.kind === 'alt' ? 'badge-alt' : p.kind === 'booked' ? 'badge-booked' : 'badge-slot';
-          const badgeText = p.kind === 'hotel' ? '住宿' : p.kind === 'airport' ? '机场' : p.kind === 'station' ? '车站' : p.kind === 'alt' ? '备选' : p.kind === 'booked' ? '已定' : p.slot;
-          const thumbIcon = p.kind === 'hotel' ? '🏨' : p.kind === 'airport' ? '✈️' : p.kind === 'station' ? '🚆' : p.seq;
-
-          return `
-            <article class="place-item ${selectedUid === p.uid ? 'selected' : ''}" data-uid="${p.uid}" data-city="${p.city}">
-              <div class="place-thumb">
-                <img src="${src}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fb}';" />
-                <span class="thumb-num" style="background:${color}">${thumbIcon}</span>
-              </div>
-              <div class="place-content">
-                <div class="place-top">
-                  <div class="place-name"><a href="${gurl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${p.name}</a></div>
-                  <span class="badge ${badgeCls}">${badgeText}</span>
-                </div>
-                <div class="place-en">${p.en}</div>
-                <div class="place-desc">${p.desc}</div>
-                ${p.tip ? `<div class="place-tip">💡 ${p.tip}</div>` : ''}
-                <div class="place-actions">
-                  <button class="btn-mini focus-btn" data-uid="${p.uid}">🎯 地图定位</button>
-                  <a class="btn-mini gmap" href="${gurl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps ↗</a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        return `
-          <div class="day-group" data-day="${day.id}">
-            <div class="day-group-header" data-focus-day="${day.id}">
-              <div class="day-group-title">
-                <span class="day-date-tag" style="background:${color}">${day.label}</span>
-                <span>${day.title}</span>
-              </div>
-              <span style="font-size:11.5px;color:var(--text-muted)">看当天 →</span>
-            </div>
-            <div class="day-note-box" style="border-left-color:${color}">${day.note}</div>
-            ${itemsHtml}
-          </div>
-        `;
-      }).join('');
-
-      container.querySelectorAll('.place-item').forEach((el) => {
-        el.addEventListener('click', () => focusPlace(el.dataset.uid, true));
-      });
-      container.querySelectorAll('.focus-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          focusPlace(btn.dataset.uid, true);
-        });
-      });
-      container.querySelectorAll('[data-focus-day]').forEach((h) => {
-        h.addEventListener('click', () => {
-          activeDay = h.dataset.focusDay;
-          selectedUid = null;
-          renderAll(true);
-        });
-      });
-    }
-
-    function renderMap(filtered, shouldFit) {
-      if (!map) return;
-      markerLayer.clearLayers();
-      lineLayer.clearLayers();
-      markerMap.clear();
-
-      if (showLines) {
-        if (activeCity === 'all' && activeDay === 'all') {
-          // Macro city-to-city route
-          const macroCoords = [
-            [41.3870, 2.1700], // Barcelona
-            [40.4169, -3.7035], // Madrid
-            [48.8566, 2.3522], // Paris
-            [47.5584, 7.5880], // Basel
-            [46.6863, 7.8610], // Interlaken
-            [47.0516, 8.3075], // Lucerne
-            [47.4582, 8.5555], // Zurich Airport
-          ];
-          L.polyline(macroCoords, {
-            color: '#1d4e89',
-            weight: 3,
-            opacity: 0.55,
-            dashArray: '8, 8',
-          }).addTo(lineLayer);
-        } else {
-          // Ordered route lines per day within current filter
-          const byDay = new Map();
-          filtered.forEach((p) => {
-            if (!byDay.has(p.dayId)) byDay.set(p.dayId, []);
-            byDay.get(p.dayId).push(p);
-          });
-          byDay.forEach((list, dayId) => {
-            const coords = list.filter((p) => p.kind !== 'alt').map((p) => [p.lat, p.lng]);
-            if (coords.length >= 2) {
-              const color = CITY_COLORS[list[0].city] || '#1d4e89';
-              L.polyline(coords, {
-                color,
-                weight: 3.5,
-                opacity: 0.72,
-                dashArray: activeDay === 'all' ? '6, 6' : null,
-              }).addTo(lineLayer);
-            }
-          });
-        }
-      }
-
-      const bounds = [];
-      filtered.forEach((p) => {
-        const isActive = p.uid === selectedUid;
-        const marker = L.marker([p.lat, p.lng], {
-          icon: makeIcon(p, isActive),
-          zIndexOffset: isActive ? 1000 : (p.kind === 'hotel' ? 200 : 100),
-        }).bindPopup(buildPopup(p), { maxWidth: 280 });
-
-        marker.on('click', () => {
-          selectedUid = p.uid;
-          document.querySelectorAll('.place-item').forEach((el) => {
-            const match = el.dataset.uid === p.uid;
-            el.classList.toggle('selected', match);
-            if (match) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          });
-          markerMap.forEach((m, uid) => {
-            const item = ALL_PLACES.find((x) => x.uid === uid);
-            if (item) {
-              m.setIcon(makeIcon(item, uid === p.uid));
-              m.setZIndexOffset(uid === p.uid ? 1000 : (item.kind === 'hotel' ? 200 : 100));
-            }
-          });
-        });
-
-        marker.addTo(markerLayer);
-        markerMap.set(p.uid, marker);
-        bounds.push([p.lat, p.lng]);
-      });
-
-      if (shouldFit && bounds.length > 0) {
-        if (bounds.length === 1) {
-          map.setView(bounds[0], 14, { animate: true });
-        } else {
-          map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15, animate: true });
-        }
+        dayLayerGroup = L.layerGroup().addTo(map);
+        foodLayerGroup = L.layerGroup().addTo(map);
+      } catch (err) {
+        console.error('Map init error:', err);
       }
     }
 
-    function focusPlace(uid, switchMobileMap) {
-      const p = ALL_PLACES.find((x) => x.uid === uid);
-      if (!p) return;
-      selectedUid = uid;
-
-      document.querySelectorAll('.place-item').forEach((el) => {
-        el.classList.toggle('selected', el.dataset.uid === uid);
-      });
-
-      if (switchMobileMap && window.innerWidth <= 900) {
-        setMobileView('map');
-      }
-
-      if (map) {
-        setTimeout(() => {
-          map.invalidateSize();
-          markerMap.forEach((m, id) => {
-            const item = ALL_PLACES.find((x) => x.uid === id);
-            if (item) {
-              m.setIcon(makeIcon(item, id === uid));
-              m.setZIndexOffset(id === uid ? 1000 : (item.kind === 'hotel' ? 200 : 100));
-            }
-          });
-          const target = markerMap.get(uid);
-          const targetZoom = Math.max(map.getZoom(), 14);
-          map.setView([p.lat, p.lng], Math.min(targetZoom, 15), { animate: true });
-          if (target) target.openPopup();
-        }, switchMobileMap && window.innerWidth <= 900 ? 120 : 0);
-      }
-    }
-
-    function renderAll(shouldFit = true) {
-      renderDayPills();
-      const filtered = getFilteredPlaces();
-      renderList(filtered);
-      renderMap(filtered, shouldFit);
-    }
-
-    function setMobileView(mode) {
-      document.body.classList.toggle('mobile-map', mode === 'map');
-      document.getElementById('m-list-btn').classList.toggle('active', mode === 'list');
-      document.getElementById('m-map-btn').classList.toggle('active', mode === 'map');
-      if (mode === 'map' && map) {
-        setTimeout(() => map.invalidateSize(), 100);
-      }
-    }
-
-    function renderModalData() {
-      document.getElementById('modal-bookings').innerHTML = BOOKINGS.map((b) => `
-        <div class="m-card">
-          <strong>${b.title}</strong>
-          <p>${b.body}</p>
-          <div class="links">
-            ${b.links.map(([l, q]) => `<a class="m-link" href="${mapUrl(q)}" target="_blank" rel="noopener noreferrer">📍 ${l} ↗</a>`).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('modal-updates').innerHTML = UPDATES.map((u) => `
-        <div class="m-card">
-          <strong>${u.title}</strong>
-          <p>${u.body}</p>
-        </div>
-      `).join('');
-    }
-
-    // Event Bindings
-    document.querySelectorAll('.city-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.city-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCity = btn.dataset.city;
-        activeDay = 'all';
-        selectedUid = null;
-        renderAll(true);
-      });
-    });
-
-    document.getElementById('search-input').addEventListener('input', () => renderAll(false));
-    document.getElementById('reset-view').addEventListener('click', () => {
-      activeCity = 'all';
-      activeDay = 'all';
-      selectedUid = null;
-      document.getElementById('search-input').value = '';
-      document.querySelectorAll('.city-btn').forEach((b) => b.classList.toggle('active', b.dataset.city === 'all'));
-      renderAll(true);
-    });
-    document.getElementById('fit-all-btn').addEventListener('click', () => renderMap(getFilteredPlaces(), true));
-    document.getElementById('toggle-lines').addEventListener('click', (e) => {
-      showLines = !showLines;
-      e.currentTarget.classList.toggle('active', showLines);
-      renderMap(getFilteredPlaces(), false);
-    });
-    document.getElementById('switch-basemap').addEventListener('click', (e) => {
+    function switchBasemap() {
       if (!map) return;
       map.removeLayer(basemapLayers[basemapMode]);
       const nextIdx = (BASEMAP_ORDER.indexOf(basemapMode) + 1) % BASEMAP_ORDER.length;
       basemapMode = BASEMAP_ORDER[nextIdx];
       basemapLayers[basemapMode].addTo(map);
       const upcoming = BASEMAP_ORDER[(nextIdx + 1) % BASEMAP_ORDER.length];
-      e.currentTarget.textContent = BASEMAP_LABELS[upcoming];
-      e.currentTarget.classList.toggle('active', basemapMode !== 'street');
-    });
+      const span = document.querySelector('#btnSwitchBasemap span');
+      if (span) span.textContent = BASEMAP_LABELS[upcoming];
+    }
 
-    document.getElementById('m-list-btn').addEventListener('click', () => setMobileView('list'));
-    document.getElementById('m-map-btn').addEventListener('click', () => setMobileView('map'));
+    // =========================================================================
+    // 5. MAIN TAB NAVIGATION & MOBILE MAP TOGGLE
+    // =========================================================================
+    function switchMainTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
 
-    const modal = document.getElementById('info-modal');
-    document.getElementById('open-info').addEventListener('click', () => modal.classList.add('open'));
-    document.getElementById('close-info').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+      activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
 
-    // Boot
-    initMap();
-    renderModalData();
-    renderAll(true);
+      if (tabName === 'itinerary' && map) {
+        setTimeout(() => {
+          map.invalidateSize();
+          fitCurrentDayBounds();
+        }, 120);
+      }
+    }
+
+    function toggleMobileMap() {
+      const mapCol = document.getElementById('mapColumn');
+      const txt = document.getElementById('mobileMapToggleText');
+      const isHidden = mapCol.classList.contains('hidden');
+      if (isHidden) {
+        mapCol.classList.remove('hidden');
+        txt.textContent = '收起地图';
+        setTimeout(() => {
+          if (map) {
+            map.invalidateSize();
+            fitCurrentDayBounds();
+          }
+          mapCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      } else {
+        mapCol.classList.add('hidden');
+        txt.textContent = '展开地图';
+      }
+    }
+
+    // =========================================================================
+    // 6. DAY SELECTOR & TIMELINE RENDERING
+    // =========================================================================
+    function renderDaySelector() {
+      const bar = document.getElementById('daySelectorBar');
+      bar.innerHTML = ITINERARY_DAYS.map((d, idx) => {
+        const meta = COUNTRY_META[d.country];
+        return `
+          <button onclick="selectDay(${idx})" id="day-pill-${idx}"
+            class="day-pill shrink-0 px-3 py-1.5 rounded-xl border text-left transition flex items-center gap-2 border-slate-200 bg-white hover:bg-slate-50">
+            <span class="w-2 h-2 rounded-full ${meta.badge}"></span>
+            <div>
+              <div class="text-xs font-bold leading-tight">${d.date} <span class="font-normal opacity-75">${d.weekday}</span></div>
+              <div class="text-[10px] opacity-75 leading-tight truncate max-w-[84px]">${d.city.split('→').pop().trim()}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(idx) {
+      currentDayIndex = idx;
+      const dayData = ITINERARY_DAYS[idx];
+      const meta = COUNTRY_META[dayData.country];
+
+      // Update active pill styling
+      document.querySelectorAll('.day-pill').forEach((el, i) => {
+        if (i === idx) {
+          el.className = `day-pill shrink-0 px-3 py-1.5 rounded-xl border text-left transition flex items-center gap-2 bg-slate-900 text-white border-slate-900 shadow-sm`;
+        } else {
+          el.className = `day-pill shrink-0 px-3 py-1.5 rounded-xl border text-left transition flex items-center gap-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50`;
+        }
+      });
+
+      // Render Hero Card
+      document.getElementById('dayHeroCard').innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${meta.bg} ${meta.text} border ${meta.border}">
+                Day ${dayData.day} · ${meta.name}
+              </span>
+              <span class="text-xs font-semibold text-slate-500">2027年${dayData.date}（${dayData.weekday}）</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">${dayData.title}</h2>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button onclick="selectDay(${Math.max(0, idx - 1)})" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-30 transition" title="上一天">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button onclick="selectDay(${Math.min(ITINERARY_DAYS.length - 1, idx + 1)})" ${idx === ITINERARY_DAYS.length - 1 ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-30 transition" title="下一天">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">${dayData.summary}</p>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-600">
+          <i class="fa-solid fa-bed text-indigo-500"></i>
+          <span class="font-semibold text-slate-800">当晚住宿/航班：</span>
+          <span>${dayData.hotel}</span>
+        </div>
+      `;
+
+      // Render Alerts
+      const alertsHtml = (dayData.alerts || []).map(a => {
+        const styles = {
+          tight: 'bg-rose-50 border-rose-200 text-rose-900 icon:fa-triangle-exclamation text-rose-600',
+          tip: 'bg-amber-50 border-amber-200 text-amber-900 icon:fa-lightbulb text-amber-600',
+          student: 'bg-emerald-50 border-emerald-200 text-emerald-900 icon:fa-graduation-cap text-emerald-600',
+          info: 'bg-sky-50 border-sky-200 text-sky-900 icon:fa-circle-info text-sky-600'
+        }[a.type] || 'bg-slate-50 border-slate-200 text-slate-800';
+        const iconClass = a.type === 'tight' ? 'fa-triangle-exclamation text-rose-600'
+          : a.type === 'tip' ? 'fa-lightbulb text-amber-600'
+          : a.type === 'student' ? 'fa-graduation-cap text-emerald-600'
+          : 'fa-circle-info text-sky-600';
+        const boxClass = a.type === 'tight' ? 'bg-rose-50 border-rose-200 text-rose-900'
+          : a.type === 'tip' ? 'bg-amber-50 border-amber-200 text-amber-900'
+          : a.type === 'student' ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          : 'bg-sky-50 border-sky-200 text-sky-900';
+
+        return `
+          <div class="rounded-xl p-3.5 border ${boxClass} text-xs leading-relaxed flex gap-2.5">
+            <i class="fa-solid ${iconClass} mt-0.5 shrink-0 text-sm"></i>
+            <div>
+              <div class="font-bold mb-0.5">${a.title}</div>
+              <div class="opacity-90">${a.text}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('dayAlertsContainer').innerHTML = alertsHtml;
+
+      // Render Timeline Stops
+      const timelineHtml = dayData.stops.map((stop, sIdx) => {
+        const typeIcon = stop.type === 'flight' ? 'fa-plane'
+          : stop.type === 'train' ? 'fa-train'
+          : stop.type === 'hotel' ? 'fa-hotel'
+          : 'fa-location-dot';
+
+        const tagsHtml = (stop.tags || []).map(t => {
+          const isSpecial = t.includes('预约') || t.includes('学生') || t.includes('已购') || t.includes('已定');
+          const cls = t.includes('学生') ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : t.includes('预约') ? 'bg-rose-50 text-rose-700 border-rose-200'
+            : t.includes('已购') || t.includes('已定') ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+            : 'bg-slate-100 text-slate-600 border-slate-200';
+          return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border ${cls}">${t}</span>`;
+        }).join('');
+
+        let transitHtml = '';
+        if (stop.transitToNext) {
+          const tr = stop.transitToNext;
+          const tightStyle = tr.tight
+            ? 'bg-rose-50 border-rose-300 text-rose-800 font-semibold'
+            : 'bg-slate-50 border-slate-200 text-slate-600';
+          transitHtml = `
+            <div class="ml-5 pl-6 py-2.5 border-l-2 ${tr.tight ? 'border-rose-400 border-dashed' : 'border-slate-200'}">
+              <div class="inline-flex items-center flex-wrap gap-2 px-3 py-1.5 rounded-lg border text-[11px] ${tightStyle}">
+                <i class="fa-solid ${tr.tight ? 'fa-bolt text-rose-600' : 'fa-arrow-down-long text-slate-400'}"></i>
+                <span>${tr.mode}</span>
+                <span class="px-1.5 py-0.5 rounded bg-white/80 border border-current/15 text-[10px]">${tr.duration}</span>
+                ${tr.tight ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px]">紧张换乘</span>' : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div>
+            <div onclick="focusStop(${sIdx})" id="stop-card-${sIdx}"
+              class="stop-card group cursor-pointer bg-white hover:bg-slate-50/80 rounded-2xl p-4 border border-slate-200 hover:border-indigo-300 shadow-sm transition">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full ${meta.badge} text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm group-hover:scale-105 transition">
+                  ${sIdx + 1}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-xs font-bold ${meta.text}"><i class="fa-regular fa-clock mr-1"></i>${stop.time}</span>
+                    <span class="text-[11px] text-slate-400 group-hover:text-indigo-600 transition flex items-center gap-1">
+                      <i class="fa-solid ${typeIcon}"></i> 地图定位
+                    </span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">${stop.name}</h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${stop.desc}</p>
+                  <div class="flex items-center flex-wrap gap-1.5 mt-2.5">${tagsHtml}</div>
+                </div>
+              </div>
+            </div>
+            ${transitHtml}
+          </div>
+        `;
+      }).join('');
+      document.getElementById('dayTimeline').innerHTML = timelineHtml;
+
+      // Render Nearby Restaurants for this Day
+      const dayFoods = (dayData.restaurants || []).map(rid => RESTAURANTS.find(r => r.id === rid)).filter(Boolean);
+      document.getElementById('dayRestaurants').innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-utensils text-amber-500"></i> 当日顺路高分餐厅推荐
+          </h3>
+          <button onclick="switchMainTab('dining')" class="text-xs text-indigo-600 hover:underline font-medium">查看全部 →</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${dayFoods.map(r => `
+            <div onclick="focusRestaurant('${r.id}')" class="cursor-pointer bg-white hover:bg-amber-50/40 rounded-xl p-3.5 border border-slate-200 hover:border-amber-300 transition shadow-sm">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-xs sm:text-sm text-slate-900">${r.name}</div>
+                <span class="shrink-0 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">${r.rating}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${r.near} · ${r.price}</div>
+              <p class="text-[11px] text-slate-600 mt-1.5 line-clamp-2">${r.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Update Map Markers & Polyline
+      renderMapForDay(dayData, dayFoods);
+    }
+
+    // =========================================================================
+    // 7. MAP LINKAGE LOGIC
+    // =========================================================================
+    function renderMapForDay(dayData, dayFoods) {
+      if (!map) return;
+      dayLayerGroup.clearLayers();
+      foodLayerGroup.clearLayers();
+      activeMarkers = [];
+
+      const meta = COUNTRY_META[dayData.country];
+      const latlngs = [];
+
+      dayData.stops.forEach((stop, sIdx) => {
+        const ll = [stop.lat, stop.lng];
+        latlngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="custom-pin" id="map-pin-${sIdx}" style="background:${meta.color}">${sIdx + 1}</div>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -16]
+        });
+
+        const marker = L.marker(ll, { icon }).addTo(dayLayerGroup);
+        marker.bindPopup(`
+          <div style="min-width:190px;max-width:240px;">
+            <div style="font-size:11px;font-weight:700;color:${meta.color};margin-bottom:2px;">#${sIdx + 1} · ${stop.time}</div>
+            <div style="font-size:13px;font-weight:700;color:#0F172A;margin-bottom:4px;">${stop.name}</div>
+            <div style="font-size:11px;color:#475569;line-height:1.45;">${stop.desc}</div>
+          </div>
+        `);
+        marker.on('click', () => highlightStopCard(sIdx));
+        activeMarkers.push(marker);
+      });
+
+      // Route polyline connecting stops
+      if (latlngs.length > 1) {
+        L.polyline(latlngs, {
+          color: meta.color,
+          weight: 3.5,
+          opacity: 0.75,
+          dashArray: '7, 7'
+        }).addTo(dayLayerGroup);
+      }
+
+      // Add food markers
+      dayFoods.forEach(r => {
+        const fIcon = L.divIcon({
+          className: '',
+          html: `<div class="custom-pin-food"><i class="fa-solid fa-utensils"></i></div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+          popupAnchor: [0, -14]
+        });
+        const fMarker = L.marker([r.lat, r.lng], { icon: fIcon });
+        fMarker.bindPopup(`
+          <div style="min-width:185px;max-width:230px;">
+            <div style="font-size:10px;font-weight:700;color:#D97706;">🍽️ 推荐餐厅 · ${r.rating}</div>
+            <div style="font-size:13px;font-weight:700;color:#0F172A;margin:2px 0;">${r.name}</div>
+            <div style="font-size:11px;color:#64748B;margin-bottom:4px;">${r.near} · ${r.price}</div>
+            <div style="font-size:11px;color:#475569;line-height:1.4;">${r.desc}</div>
+          </div>
+        `);
+        fMarker.restaurantId = r.id;
+        fMarker.addTo(foodLayerGroup);
+      });
+
+      if (!showFoodMarkers && map.hasLayer(foodLayerGroup)) {
+        map.removeLayer(foodLayerGroup);
+      }
+
+      fitCurrentDayBounds();
+    }
+
+    function focusStop(sIdx) {
+      highlightStopCard(sIdx);
+      const stop = ITINERARY_DAYS[currentDayIndex].stops[sIdx];
+      if (!map || !stop) return;
+
+      // Ensure map is visible on mobile if user taps a stop
+      const mapCol = document.getElementById('mapColumn');
+      if (window.innerWidth < 1024 && mapCol.classList.contains('hidden')) {
+        showToast(`已在地图定位：${stop.name}（点击右上角「展开地图」查看）`);
+      }
+
+      map.flyTo([stop.lat, stop.lng], Math.max(map.getZoom(), 14), { duration: 0.7 });
+      if (activeMarkers[sIdx]) {
+        setTimeout(() => activeMarkers[sIdx].openPopup(), 450);
+      }
+    }
+
+    function highlightStopCard(sIdx) {
+      document.querySelectorAll('.stop-card').forEach(el => {
+        el.classList.remove('ring-2', 'ring-indigo-500', 'border-indigo-400', 'bg-indigo-50/30');
+      });
+      const card = document.getElementById(`stop-card-${sIdx}`);
+      if (card) {
+        card.classList.add('ring-2', 'ring-indigo-500', 'border-indigo-400', 'bg-indigo-50/30');
+      }
+      document.querySelectorAll('.custom-pin').forEach(el => el.classList.remove('active-pin'));
+      const pin = document.getElementById(`map-pin-${sIdx}`);
+      if (pin) pin.classList.add('active-pin');
+    }
+
+    function focusRestaurant(rid) {
+      const r = RESTAURANTS.find(x => x.id === rid);
+      if (!r || !map) return;
+
+      // If currently on dining tab, switch to itinerary tab first
+      if (document.getElementById('view-itinerary').classList.contains('hidden')) {
+        switchMainTab('itinerary');
+        // Find a day in that city
+        const matchDayIdx = ITINERARY_DAYS.findIndex(d => (d.restaurants || []).includes(rid));
+        if (matchDayIdx !== -1) selectDay(matchDayIdx);
+      }
+
+      if (!showFoodMarkers) toggleFoodMarkers();
+
+      setTimeout(() => {
+        map.flyTo([r.lat, r.lng], 15, { duration: 0.7 });
+        foodLayerGroup.eachLayer(layer => {
+          if (layer.restaurantId === rid) {
+            setTimeout(() => layer.openPopup(), 450);
+          }
+        });
+      }, 150);
+    }
+
+    function fitCurrentDayBounds() {
+      if (!map) return;
+      const stops = ITINERARY_DAYS[currentDayIndex].stops;
+      if (!stops.length) return;
+      if (stops.length === 1) {
+        map.setView([stops[0].lat, stops[0].lng], 13);
+      } else {
+        const bounds = L.latLngBounds(stops.map(s => [s.lat, s.lng]));
+        map.fitBounds(bounds, { padding: [55, 55], maxZoom: 14 });
+      }
+    }
+
+    function fitAllTripBounds() {
+      if (!map) return;
+      const allPts = [];
+      ITINERARY_DAYS.forEach(d => d.stops.forEach(s => allPts.push([s.lat, s.lng])));
+      const bounds = L.latLngBounds(allPts);
+      map.fitBounds(bounds, { padding: [40, 40] });
+      showToast('已切换至西·法·瑞三国全程视角');
+    }
+
+    function toggleFoodMarkers() {
+      showFoodMarkers = !showFoodMarkers;
+      const btn = document.getElementById('btnToggleFood');
+      if (showFoodMarkers) {
+        foodLayerGroup.addTo(map);
+        btn.querySelector('span').textContent = '隐藏餐厅点位';
+        btn.className = 'bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-2 rounded-xl shadow-md border border-amber-200 text-xs font-semibold flex items-center gap-1.5 transition';
+      } else {
+        map.removeLayer(foodLayerGroup);
+        btn.querySelector('span').textContent = '显示餐厅点位';
+        btn.className = 'bg-white/95 hover:bg-white text-slate-600 px-3 py-2 rounded-xl shadow-md border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition';
+      }
+    }
+
+    // =========================================================================
+    // 8. TICKETS CHECKLIST RENDERING
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById('ticketChecklistBody');
+      let doneCount = 0;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = !!checkedMap[item.id];
+        if (checked) doneCount++;
+        const urgColor = item.urgency.includes('高') ? 'bg-rose-100 text-rose-700'
+          : item.urgency.includes('已落实') ? 'bg-emerald-100 text-emerald-700'
+          : 'bg-amber-100 text-amber-800';
+
+        return `
+          <label class="flex items-start gap-3.5 p-4 hover:bg-slate-50 cursor-pointer transition ${checked ? 'opacity-60 bg-slate-50/50' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')" class="mt-1 w-4 h-4 accent-indigo-600 rounded cursor-pointer shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${urgColor}">${item.urgency}</span>
+                <span class="text-xs font-semibold text-slate-500">${item.city}</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900 ${checked ? 'line-through' : ''}">${item.title}</div>
+              <div class="text-xs text-slate-600 mt-0.5 leading-relaxed">${item.detail}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('checklistProgress').textContent = `已完成 ${doneCount} / ${CHECKLIST_ITEMS.length} 项`;
+    }
+
+    function toggleCheckItem(id) {
+      checkedMap[id] = !checkedMap[id];
+      try { localStorage.setItem('eu_trip_2027_checklist', JSON.stringify(checkedMap)); } catch (e) {}
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      checkedMap = {};
+      CHECKLIST_ITEMS.forEach(item => { if (item.defaultChecked) checkedMap[item.id] = true; });
+      try { localStorage.setItem('eu_trip_2027_checklist', JSON.stringify(checkedMap)); } catch (e) {}
+      renderChecklist();
+      showToast('已重置行前预约清单');
+    }
+
+    // =========================================================================
+    // 9. DINING GUIDE RENDERING
+    // =========================================================================
+    function renderDiningFilters() {
+      const cities = ['全部', '巴塞罗那', '马德里', '巴黎', '因特拉肯', '卢塞恩'];
+      document.getElementById('diningCityFilters').innerHTML = cities.map(c => `
+        <button onclick="setDiningFilter('${c}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${diningFilter === c ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+          ${c}
+        </button>
+      `).join('');
+    }
+
+    function setDiningFilter(city) {
+      diningFilter = city;
+      renderDiningFilters();
+      renderDiningGrid();
+    }
+
+    function renderDiningGrid() {
+      const list = diningFilter === '全部' ? RESTAURANTS : RESTAURANTS.filter(r => r.city === diningFilter);
+      document.getElementById('diningGrid').innerHTML = list.map(r => {
+        const meta = COUNTRY_META[r.country];
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-amber-300 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${meta.bg} ${meta.text}">${r.city}</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">${r.rating}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">${r.name}</h3>
+              <div class="text-xs text-slate-500 mt-1 flex items-center gap-2 flex-wrap">
+                <span><i class="fa-solid fa-location-crosshairs text-slate-400 mr-1"></i>${r.near}</span>
+                <span>·</span>
+                <span class="font-semibold text-slate-700">${r.price}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${r.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 truncate"><i class="fa-regular fa-clock mr-1"></i>${r.hours}</span>
+              <button onclick="focusRestaurant('${r.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">
+                <i class="fa-solid fa-map-pin mr-1"></i>定位地图
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. SWISS TRAVEL PASS VS HALF FARE CARD CALCULATOR
+    // =========================================================================
+    function setSwissAge(ageType) {
+      swissAge = ageType;
+      const btnA = document.getElementById('btnAgeAdult');
+      const btnY = document.getElementById('btnAgeYouth');
+      if (ageType === 'adult') {
+        btnA.className = 'py-2.5 px-3 rounded-xl border text-xs font-semibold transition bg-teal-600 text-white border-teal-600';
+        btnY.className = 'py-2.5 px-3 rounded-xl border text-xs font-semibold transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+      } else {
+        btnY.className = 'py-2.5 px-3 rounded-xl border text-xs font-semibold transition bg-teal-600 text-white border-teal-600';
+        btnA.className = 'py-2.5 px-3 rounded-xl border text-xs font-semibold transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+      }
+      recalcSwiss();
+    }
+
+    function recalcSwiss() {
+      const incJungfrau = document.getElementById('chkJungfrau').checked;
+      const incSchilthorn = document.getElementById('chkSchilthorn').checked;
+      const incRigi = document.getElementById('chkRigi').checked;
+      const incSupersaver = document.getElementById('chkSupersaver').checked;
+
+      const stpBase = swissAge === 'adult' ? 399 : 282; // 2026/2027 official 6-day 2nd class
+      const shfcBase = 150; // 2026/2027 official 1-month Half Fare Card
+
+      const rows = [
+        { name: '卡证本身成本（5天需购6天STP / 1个月半价卡）', full: 0, shfc: shfcBase, stp: stpBase },
+        { name: '2/17 巴塞尔中央站 → 因特拉肯西站', full: 66, shfc: 33, stp: 0 },
+        ...(incJungfrau ? [{ name: '2/18 少女峰往返（半价卡5折 / STP山顶仅75折）', full: 224, shfc: 112, stp: 164 }] : []),
+        ...(incSchilthorn ? [{ name: '2/19 雪朗峰+米伦往返（STP至米伦免+缆车5折）', full: 114, shfc: 57, stp: 46 }] : []),
+        { name: '2/20 因特拉肯东站 → 卢塞恩（含中途停留）', full: 34, shfc: 17, stp: 0 },
+        ...(incRigi ? [{ name: '2/21 瑞吉山齿轨 + 卢塞恩湖游船（STP全免）', full: 80, shfc: 40, stp: 0 }] : []),
+        { name: '2/21 卢塞恩 → 苏黎世机场', full: 30, shfc: 15, stp: 0 },
+        ...(incSupersaver ? [{ name: 'SBB 早鸟票 Supersaver 叠加优惠（仅半价卡可用）', full: 0, shfc: -25, stp: 0 }] : [])
+      ];
+
+      const totFull = rows.reduce((s, r) => s + r.full, 0);
+      const totShfc = rows.reduce((s, r) => s + r.shfc, 0);
+      const totStp = rows.reduce((s, r) => s + r.stp, 0);
+      const diff = totStp - totShfc;
+      const shfcWins = totShfc <= totStp;
+
+      // Render Verdict Card
+      document.getElementById('swissVerdictCard').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${shfcWins ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'} mb-2">
+              <i class="fa-solid fa-crown"></i> 推荐方案：${shfcWins ? '瑞士半价卡 (Swiss Half Fare Card)' : '瑞士旅行通票 (6天 STP)'}
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">
+              ${shfcWins ? `半价卡每人立省约 CHF ${diff}（约合 ¥${Math.round(diff * 8.2)}）` : `STP 通票每人省约 CHF ${Math.abs(diff)}`}
+            </h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              ${shfcWins
+                ? '核心原因：① 5 天行程买 STP 必须买 6 天票（存在 1 天浪费）；② 少女峰使用半价卡享全程 5 折（约 CHF 112），而 STP 仅山顶段 75 折（约 CHF 164），单少女峰一项半价卡就拉开 CHF 52 差距！'
+                : '青年票价优势叠加瑞吉山全免，使得 6 天通票更具性价比且全程免买票最省心。'}
+            </p>
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <div class="px-4 py-3 rounded-xl ${shfcWins ? 'bg-teal-600 text-white shadow-md' : 'bg-slate-100 text-slate-700'} text-center min-w-[105px]">
+              <div class="text-[11px] opacity-85">半价卡总计</div>
+              <div class="text-xl font-bold mt-0.5">CHF ${totShfc}</div>
+            </div>
+            <div class="px-4 py-3 rounded-xl ${!shfcWins ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-100 text-slate-700'} text-center min-w-[105px]">
+              <div class="text-[11px] opacity-85">6天STP总计</div>
+              <div class="text-xl font-bold mt-0.5">CHF ${totStp}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Render Table Body
+      document.getElementById('swissTableBody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-2.5 px-4 text-slate-700 font-medium">${r.name}</td>
+          <td class="py-2.5 px-3 text-right text-slate-400">${r.full > 0 ? r.full : '—'}</td>
+          <td class="py-2.5 px-3 text-right font-semibold ${r.shfc < 0 ? 'text-emerald-600' : 'text-teal-700'}">${r.shfc}</td>
+          <td class="py-2.5 px-3 text-right font-semibold text-indigo-700">${r.stp === 0 ? '<span class="text-emerald-600">免费</span>' : r.stp}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('swissTableFoot').innerHTML = `
+        <tr>
+          <td class="py-3 px-4 text-slate-900">合计预估（每位旅客）</td>
+          <td class="py-3 px-3 text-right text-slate-500">CHF ${totFull}</td>
+          <td class="py-3 px-3 text-right text-teal-700 text-sm">CHF ${totShfc}</td>
+          <td class="py-3 px-3 text-right text-indigo-700 text-sm">CHF ${totStp}</td>
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // 11. TOAST HELPER
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
   </script>
 </body>
 </html>
