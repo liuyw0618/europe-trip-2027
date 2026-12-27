@@ -1051,6 +1051,14 @@
         restaurants: ['r-bcn-3', 'r-bcn-1'],
         stops: [
           {
+            time: '07:30 – 08:00', name: 'Hostal Sans（出发）', type: 'hotel',
+            lat: 41.3752, lng: 2.1337,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Sans+Barcelona',
+            desc: '07:00 起床，07:30 早餐后从酒店出发前往古埃尔公园。',
+            tags: ['当日起点', 'Sants区'],
+            transitToNext: { mode: '地铁 L5 至 Verdaguer 换乘 V19 公交', duration: '08:00–09:00（约60分钟）', tight: false }
+          },
+          {
             time: '09:30 – 11:00', name: '01. 古埃尔公园 (Park Güell)', type: 'sight',
             lat: 41.4145, lng: 2.1527, img: 'Sagrada_Familia_as_seen_from_the_top_of_Park_Guell.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Park+Guell+Barcelona',
@@ -1148,7 +1156,14 @@
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Placa+Reial+Barcelona',
             desc: '棕榈树与高迪路灯环绕的古典拱廊广场，安排老城晚餐。',
             tags: ['晚餐自费'],
-            transitToNext: { mode: '地铁 L3 + L5 返回 Hostal Sans（22:30 睡）', duration: '21:00–21:30（约30分钟）', tight: false }
+            transitToNext: { mode: '地铁 L3 + L5 返回 Hostal Sans', duration: '21:00–21:30（约30分钟）', tight: false }
+          },
+          {
+            time: '21:30 – 22:30', name: 'Hostal Sans（返回休息）', type: 'hotel',
+            lat: 41.3752, lng: 2.1337,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Sans+Barcelona',
+            desc: '返回酒店休息，22:30 睡觉准备次日诺坎普与高铁赴马德里。',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1165,6 +1180,14 @@
         ],
         restaurants: ['r-mad-1', 'r-mad-2', 'r-mad-3'],
         stops: [
+          {
+            time: '08:30 – 09:10', name: 'Hostal Sans（退房寄存行李出发）', type: 'hotel',
+            lat: 41.3752, lng: 2.1337,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Sans+Barcelona',
+            desc: '07:30 起床、08:00 早餐、08:30 退房寄存行李，09:10 乘 L5 前往诺坎普。',
+            tags: ['当日起点', '退房存包'],
+            transitToNext: { mode: '地铁 L5 前往 Collblanc（诺坎普）', duration: '09:10–09:30（约20分钟）', tight: false }
+          },
           {
             time: '10:00 – 11:20', name: '06. Spotify Camp Nou（巴萨博物馆 + 官方商店）', type: 'sight',
             lat: 41.3809, lng: 2.1228, img: 'Camp_Nou.jpg',
@@ -1250,8 +1273,16 @@
             time: '20:15 – 21:30', name: '格兰大道与大都会大厦晚餐 (Gran Vía / Metrópolis)', type: 'sight',
             lat: 40.4189, lng: -3.6976, img: 'GRAN_VIA_MADRID_(ESPAÑA).JPG',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Metropolis+Building+Gran+Via+Madrid',
-            desc: '打卡大都会大厦（Metrópolis）地标夜景并在格兰大道周边晚餐，21:30 步行返回 Hostal Alfaro。',
-            tags: ['晚餐自费', '夜景地标']
+            desc: '打卡大都会大厦（Metrópolis）地标夜景并在格兰大道周边晚餐。',
+            tags: ['晚餐自费', '夜景地标'],
+            transitToNext: { mode: '步行返回 Hostal Alfaro', duration: '约10分钟', tight: false }
+          },
+          {
+            time: '21:30 – 22:30', name: 'Hostal Alfaro（返回休息）', type: 'hotel',
+            lat: 40.4153, lng: -3.7008,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Alfaro+Madrid',
+            desc: '返回酒店休息，22:30 睡觉。',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1268,6 +1299,14 @@
         ],
         restaurants: ['r-mad-1', 'r-mad-2', 'r-mad-3'],
         stops: [
+          {
+            time: '08:45', name: 'Hostal Alfaro（早餐后出发）', type: 'hotel',
+            lat: 40.4153, lng: -3.7008,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Alfaro+Madrid',
+            desc: '07:30 起床、08:00 早餐，08:45 出发步行至 Sevilla 站乘地铁 L2。',
+            tags: ['当日起点'],
+            transitToNext: { mode: '地铁 L2 (Cuatro Caminos 方向) Sevilla → Ópera（耗2次）', duration: '约15分钟', tight: false }
+          },
           {
             time: '10:00 – 12:00', name: '07. 马德里王宫（含阿穆德纳白天外观）', type: 'sight',
             lat: 40.4180, lng: -3.7143, img: 'Palacio_Real_de_Madrid.jpg',
@@ -1326,6 +1365,13 @@
             desc: '<b>方案A（优先）：皇马 vs Athletic Club 现场看球</b>（假设 20:00 开球，19:00 入场，双人预算暂 €200，以官方最终赛程为准）。<br/><b>方案B（备选）：Classic Tour 球场参观</b>（建议 17:30，€37/人，双人 €74）。请在「预算计算器」切换二选一，不可混用。',
             tags: ['Tour €74 / 看球 €200', '赛程待官方确认'],
             transitToNext: { mode: '150路公交 41号站 → Sevilla（备用：27路 / N24 / L10+L1 / 打车）', duration: '22:30–23:40 返回酒店', tight: true }
+          },
+          {
+            time: '23:40 – 23:45', name: 'Hostal Alfaro（返回休息）', type: 'hotel',
+            lat: 40.4153, lng: -3.7008,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Alfaro+Madrid',
+            desc: '返回酒店立即休息，明早 04:45 起床赶早班机飞巴黎！',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1342,6 +1388,14 @@
         ],
         restaurants: ['r-par-1', 'r-par-2'],
         stops: [
+          {
+            time: '05:10', name: 'Hostal Alfaro（凌晨退房出发）', type: 'hotel',
+            lat: 40.4153, lng: -3.7008,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Alfaro+Madrid',
+            desc: '04:45 起床，05:10 退房步行至 Cibeles 机场巴士站乘坐 N27。',
+            tags: ['当日起点', '凌晨出发'],
+            transitToNext: { mode: '步行至 Cibeles + N27 机场快线（06:00熔断打车）', duration: '约70分钟', tight: true }
+          },
           {
             time: '05:25 – 09:05', name: '马德里巴拉哈斯机场 T2 (MAD)', type: 'flight',
             lat: 40.4983, lng: -3.5676,
@@ -1461,8 +1515,16 @@
             lat: 48.8598, lng: 2.2932, img: 'Pont_Neuf_Seine_Paris.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Port+de+la+Bourdonnais+Bateaux+Parisiens+Paris',
             officialUrl: 'https://www.bateauxparisiens.com/en/cruise-tours/guided-tour.html',
-            desc: '出发码头：Port de la Bourdonnais。普通观光游船约 60 分钟，不含餐饮，结束返回原码头。21:30–22:15 从 Bir-Hakeim 乘 M6 → Étoile 换 M1 回 Bastille。',
-            tags: ['€18/人 · 双人€36', '20:30班次待确认']
+            desc: '出发码头：Port de la Bourdonnais。普通观光游船约 60 分钟，不含餐饮，结束返回原码头。',
+            tags: ['€18/人 · 双人€36', '20:30班次待确认'],
+            transitToNext: { mode: '地铁 M6 (Bir-Hakeim → Étoile) 换 M1 → Bastille', duration: '21:30–22:15（约45分钟）', tight: false }
+          },
+          {
+            time: '22:15 – 22:45', name: 'Hôtel Bastille Secret（返回休息）', type: 'hotel',
+            lat: 48.8551, lng: 2.3716,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Bastille+Secret+Paris',
+            desc: '返回酒店休息，22:45 睡觉。',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1478,6 +1540,14 @@
         ],
         restaurants: ['r-par-3', 'r-par-1'],
         stops: [
+          {
+            time: '08:10', name: 'Hôtel Bastille Secret（早餐后出发）', type: 'hotel',
+            lat: 48.8551, lng: 2.3716,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Bastille+Secret+Paris',
+            desc: '07:00 起床、07:30 早餐，08:10 出发前往卢浮宫。',
+            tags: ['当日起点'],
+            transitToNext: { mode: '地铁 M1 Bastille → Palais Royal–Musée du Louvre', duration: '08:10–08:35（约25分钟）', tight: false }
+          },
           {
             time: '09:00 – 12:15', name: '13. 卢浮宫博物馆 (Musée du Louvre)', type: 'sight',
             lat: 48.8606, lng: 2.3376, img: 'Louvre_at_dusk.JPG',
@@ -1540,8 +1610,16 @@
             time: '18:10（可选）', name: '红磨坊外观 (Moulin Rouge) [弹性打卡]', type: 'sight',
             lat: 48.8841, lng: 2.3322,
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Moulin+Rouge+Paris',
-            desc: '蒙马特山脚红色风车地标外观打卡，不增加购票项目。随后前往附近 Bouillon Pigalle 晚餐，19:30 M12+M1 返回酒店。',
-            tags: ['可选外观', '19:30 M12+M1回酒店']
+            desc: '蒙马特山脚红色风车地标外观打卡，不增加购票项目。随后前往附近 Bouillon Pigalle 晚餐。',
+            tags: ['可选外观'],
+            transitToNext: { mode: '地铁 M12 + M1 返回 Bastille', duration: '19:30–20:15（约45分钟）', tight: false }
+          },
+          {
+            time: '20:15 – 22:00', name: 'Hôtel Bastille Secret（返回休息）', type: 'hotel',
+            lat: 48.8551, lng: 2.3716,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Bastille+Secret+Paris',
+            desc: '返回酒店休息，22:00 睡觉准备次日迪士尼双园全天。',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1558,6 +1636,14 @@
         ],
         restaurants: ['r-par-2', 'r-par-1'],
         stops: [
+          {
+            time: '07:30', name: 'Hôtel Bastille Secret（出发）', type: 'hotel',
+            lat: 48.8551, lng: 2.3716,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Bastille+Secret+Paris',
+            desc: '06:30 起床、整理行李与早餐，07:30 出发前往里昂站。',
+            tags: ['当日起点'],
+            transitToNext: { mode: '步行前往 Gare de Lyon', duration: '07:30–07:50（约20分钟）', tight: false }
+          },
           {
             time: '07:50 – 08:00', name: '巴黎里昂站 (Paris Gare de Lyon)', type: 'train',
             lat: 48.8443, lng: 2.3744,
@@ -1589,7 +1675,15 @@
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Disneyland+Park+Paris',
             officialUrl: 'https://www.disneylandparis.com/en-usd/maps',
             desc: '14:40 睡美人城堡/地下巨龙 → 15:20 加勒比海盗 → 16:00 巨雷山 → 17:00 花车巡游 → 17:45 飞跃太空山 → 18:30 晚餐 → 19:10 补项 → 21:15 占位 → 22:00 暂定观看夜间演出。备选：幽灵公馆/小小世界/巴斯光年/星际旅行。',
-            tags: ['Tales of Magic 优先', '基础新增€100.40']
+            tags: ['Tales of Magic 优先', '基础新增€100.40'],
+            transitToNext: { mode: 'RER A 返回 Gare de Lyon + 步行回酒店', duration: '23:00–00:00（约60分钟）', tight: true }
+          },
+          {
+            time: '00:00 – 00:15', name: 'Hôtel Bastille Secret（返回休息）', type: 'hotel',
+            lat: 48.8551, lng: 2.3716,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Bastille+Secret+Paris',
+            desc: '返回酒店立刻休息，明早 05:50 起床赶 07:20 TGV Lyria 去瑞士！',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1606,6 +1700,14 @@
         ],
         restaurants: ['r-int-1', 'r-int-2', 'r-int-3'],
         stops: [
+          {
+            time: '06:25 – 06:45', name: 'Hôtel Bastille Secret → 巴黎里昂站 (Gare de Lyon)', type: 'hotel',
+            lat: 48.8551, lng: 2.3716,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Paris+Gare+de+Lyon',
+            desc: '05:50 起床、06:25 退房，06:45 前抵达巴黎里昂站搭乘 07:20 TGV Lyria 9203（一等座已购）。',
+            tags: ['当日起点', '已购TGV出发'],
+            transitToNext: { mode: 'TGV Lyria 9203 跨国高铁（一等座已购）', duration: '07:20–10:26（3h06m）', tight: false }
+          },
           {
             time: '07:20 – 10:26', name: 'Basel SBB 巴塞尔中央站（铁路换乘）', type: 'train',
             lat: 47.5474, lng: 7.5896,
@@ -1654,6 +1756,14 @@
         restaurants: ['r-int-2', 'r-int-1'],
         stops: [
           {
+            time: '08:10', name: 'Hotel Harder Minerva（出发）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
+            desc: '07:15 起床、07:30 早餐，08:10 出发前往 Interlaken Ost 站。',
+            tags: ['当日起点'],
+            transitToNext: { mode: '步行/公交至 Interlaken Ost + BOB 火车', duration: '约50分钟', tight: false }
+          },
+          {
             time: '08:30 – 09:00', name: 'Interlaken Ost → Grindelwald Terminal（格林德瓦终点站）', type: 'train',
             lat: 46.6249, lng: 8.0211,
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Grindelwald+Terminal+Switzerland',
@@ -1698,8 +1808,16 @@
             time: '15:15 – 16:15', name: 'Lauterbrunnen 劳特布龙嫩与施陶河瀑布', type: 'sight',
             lat: 46.5977, lng: 7.9078, img: '1_lauterbrunnen_valley_wengen_2022.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Staubbach+Falls+Lauterbrunnen+Switzerland',
-            desc: '打卡瀑布镇经典峡谷与施陶河瀑布 (Staubbach Falls)，16:30–17:15 返回因特拉肯。',
-            tags: ['免费', '18:00晚餐']
+            desc: '打卡瀑布镇经典峡谷与施陶河瀑布 (Staubbach Falls)。',
+            tags: ['免费'],
+            transitToNext: { mode: 'BOB 火车返回 Interlaken Ost / West', duration: '16:30–17:15（约45分钟）', tight: false }
+          },
+          {
+            time: '17:15 – 18:00', name: 'Hotel Harder Minerva（返回休息晚餐）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
+            desc: '返回因特拉肯酒店，18:00 晚餐，22:00 前休息。',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1716,6 +1834,14 @@
         ],
         restaurants: ['r-int-3', 'r-int-1'],
         stops: [
+          {
+            time: '06:20 – 07:04', name: 'Hotel Harder Minerva（出发 → Interlaken Ost）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Interlaken+Ost+station',
+            desc: '06:20 起床，前往 Interlaken Ost 乘 07:04 火车去 Lauterbrunnen。',
+            tags: ['当日起点'],
+            transitToNext: { mode: '火车至 Lauterbrunnen + 公交141路', duration: '07:04–07:47（约43分钟）', tight: false }
+          },
           {
             time: '07:04 – 07:47', name: 'Lauterbrunnen → 公交141 → Stechelberg LSMS 缆车站', type: 'train',
             lat: 46.5567, lng: 7.9032,
@@ -1761,8 +1887,16 @@
             time: '16:30 – 17:45', name: 'Thun 图恩老城 · 阿勒河 · 图恩城堡外观', type: 'sight',
             lat: 46.7591, lng: 7.6290,
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Thun+Castle+Switzerland',
-            desc: '漫步阿勒河与中世纪廊桥老城、图恩城堡外观。18:00 左右乘火车返回因特拉肯晚餐。',
-            tags: ['免费漫步', '备选改Spiez']
+            desc: '漫步阿勒河与中世纪廊桥老城、图恩城堡外观。',
+            tags: ['免费漫步', '备选改Spiez'],
+            transitToNext: { mode: 'SBB 火车返回 Interlaken West', duration: '18:00左右（约30分钟）', tight: false }
+          },
+          {
+            time: '18:30 – 19:00', name: 'Hotel Harder Minerva（返回休息晚餐）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
+            desc: '返回因特拉肯酒店，19:00 晚餐休息。',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1779,6 +1913,14 @@
         ],
         restaurants: ['r-luz-2', 'r-luz-1', 'r-luz-3'],
         stops: [
+          {
+            time: '06:40 – 06:50', name: 'Hotel Harder Minerva（退房 → Interlaken Ost 存包）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Interlaken+Ost+station',
+            desc: '06:10 起床退房，06:50 在 Interlaken Ost 寄存行李（CHF 24），乘 07:04 火车赴格林德瓦村庄站。',
+            tags: ['当日起点', '寄存CHF 24'],
+            transitToNext: { mode: 'BOB 火车至 Grindelwald 村庄站 + First 缆车', duration: '约1小时', tight: false }
+          },
           {
             time: '08:30 – 10:00', name: 'Grindelwald First（First View & Cliff Walk）', type: 'sight',
             lat: 46.6606, lng: 8.0537,
@@ -1834,7 +1976,15 @@
             lat: 47.0584, lng: 8.3106, img: 'Lionmonumentlucerne.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Lion+Monument+Lucerne',
             desc: '打卡砂岩雕凿的垂死狮子像与卢塞恩湖夜景（冰川公园 Glacier Garden 仅作可选不默认购票）。19:00 晚餐推荐 Old Swiss House（周六营业）。',
-            tags: ['免费', '19:00晚餐']
+            tags: ['免费', '19:00晚餐'],
+            transitToNext: { mode: '步行返回 Hotel Luzernerhof', duration: '约5分钟', tight: false }
+          },
+          {
+            time: '20:30', name: 'Hotel Luzernerhof（返回休息）', type: 'hotel',
+            lat: 47.0543, lng: 8.3103,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Luzernerhof+Lucerne',
+            desc: '返回卢塞恩酒店休息，准备次日瑞吉山、苏黎世与返程航班。',
+            tags: ['当日终点']
           }
         ]
       },
@@ -1851,6 +2001,14 @@
         ],
         restaurants: ['r-luz-1', 'r-luz-3'],
         stops: [
+          {
+            time: '08:00 – 08:30', name: 'Hotel Luzernerhof（退房 → Luzern 火车站）', type: 'hotel',
+            lat: 47.0543, lng: 8.3103,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Lucerne+railway+station',
+            desc: '07:15 起床早餐，08:00 退房，08:30 左右从卢塞恩火车站出发前往 Arth-Goldau。',
+            tags: ['当日起点', '退房出发'],
+            transitToNext: { mode: 'SBB 火车 Luzern → Arth-Goldau', duration: '约30分钟', tight: false }
+          },
           {
             time: '09:00 – 09:35', name: 'Arth-Goldau 火车站（寄存行李 · 换乘齿轨）', type: 'train',
             lat: 47.0488, lng: 8.5494,
@@ -2174,6 +2332,23 @@
         let transitHtml = '';
         if (stop.transitToNext) {
           const tr = stop.transitToNext;
+          const nextStop = dayData.stops[sIdx + 1];
+          let autoUrl = tr.gmapsUrl || '';
+          let autoLabel = tr.travelLabel || '';
+          if (!autoUrl && nextStop) {
+            const isFlight = /TO4631|EK86|EK305|EK187|航班/.test(tr.mode);
+            const isWalkOnly = /步行/.test(tr.mode) && !/地铁|公交|火车|列车|铁路|缆车|游船|L\d|M\d|RER|路|TGV|OUIGO|N27|快线|齿轨|艾格|WAB|BOB|SBB/.test(tr.mode);
+            const tMode = isFlight ? 'driving' : (isWalkOnly ? 'walking' : 'transit');
+            autoUrl = `https://www.google.com/maps/dir/?api=1&origin=${stop.lat},${stop.lng}&destination=${nextStop.lat},${nextStop.lng}&travelmode=${tMode}`;
+          }
+          if (!autoLabel) {
+            if (/游船|船/.test(tr.mode)) autoLabel = '游船路线';
+            else if (/缆车|齿轨|艾格快线/.test(tr.mode)) autoLabel = '缆车/登山车路线';
+            else if (/TGV|OUIGO|高铁|铁路|火车|景观列车|RER/.test(tr.mode)) autoLabel = '火车/铁路导航';
+            else if (/TO4631|EK86|EK305|EK187|航班/.test(tr.mode)) autoLabel = '两地航班距离';
+            else if (/步行/.test(tr.mode) && !/地铁|公交|火车|列车|L\d|M\d|路/.test(tr.mode)) autoLabel = '步行导航';
+            else autoLabel = '地铁/公交导航';
+          }
           const tightStyle = tr.tight
             ? 'bg-rose-50 border-rose-300 text-rose-800 font-semibold'
             : 'bg-slate-50 border-slate-200 text-slate-600';
@@ -2182,12 +2357,12 @@
             <span>${tr.mode}</span>
             <span class="px-1.5 py-0.5 rounded bg-white/80 border border-current/15 text-[10px]">${tr.duration}</span>
             ${tr.tight ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px]">紧张换乘</span>' : ''}
-            ${tr.gmapsUrl ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-semibold group-hover:bg-indigo-700 transition"><i class="fa-solid fa-route"></i> ${tr.travelLabel || '查看路线'} ↗</span>` : ''}
+            ${autoUrl ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-semibold group-hover:bg-indigo-700 transition"><i class="fa-solid fa-route"></i> ${autoLabel} ↗</span>` : ''}
           `;
           transitHtml = `
             <div class="ml-5 pl-6 py-2.5 border-l-2 ${tr.tight ? 'border-rose-400 border-dashed' : 'border-slate-200'}">
-              ${tr.gmapsUrl
-                ? `<a href="${tr.gmapsUrl}" target="_blank" rel="noopener" title="在 Google Maps 查看本段换乘路线"
+              ${autoUrl
+                ? `<a href="${autoUrl}" target="_blank" rel="noopener" title="在 Google Maps 查看本段路线"
                     class="group inline-flex items-center flex-wrap gap-2 px-3 py-1.5 rounded-lg border text-[11px] ${tightStyle} hover:border-indigo-400 hover:bg-indigo-50/70 hover:text-indigo-900 hover:shadow-sm cursor-pointer transition">${content}</a>`
                 : `<div class="inline-flex items-center flex-wrap gap-2 px-3 py-1.5 rounded-lg border text-[11px] ${tightStyle}">${content}</div>`
               }
