@@ -338,7 +338,7 @@
               <tr><td class="py-2.5 px-4 font-semibold">2/14（周日）</td><td class="py-2.5 px-4">马德里 → 巴黎</td><td class="py-2.5 px-4">Hôtel Bastille Secret</td><td class="py-2.5 px-4">TO4631（09:05–11:05，含25kg托运，¥1,273）</td></tr>
               <tr><td class="py-2.5 px-4 font-semibold">2/15（周一）</td><td class="py-2.5 px-4">巴黎</td><td class="py-2.5 px-4">Hôtel Bastille Secret</td><td class="py-2.5 px-4">市区（Navigo Easy）</td></tr>
               <tr><td class="py-2.5 px-4 font-semibold">2/16（周二）</td><td class="py-2.5 px-4">巴黎迪士尼双园</td><td class="py-2.5 px-4">Hôtel Bastille Secret</td><td class="py-2.5 px-4">RER A 往返（双园票已购）</td></tr>
-              <tr><td class="py-2.5 px-4 font-semibold">2/17–2/21</td><td class="py-2.5 px-4">巴塞尔 → 因特拉肯 → 卢塞恩 → 苏黎世</td><td class="py-2.5 px-4">Hotel Harder Minerva (3晚) / Hotel Luzernerhof (1晚)</td><td class="py-2.5 px-4">TGV Lyria 9203（07:20–10:26，一等座，¥742）</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold">2/17–2/21</td><td class="py-2.5 px-4">瑞士 V5.2.1：施皮茨/图恩湖 → 少女峰/文根 → 三山村 → 瑞吉山/卢塞恩 → 苏黎世</td><td class="py-2.5 px-4">Hotel Harder Minerva (3晚) / Zürich HB 附近酒店 (1晚待订；原卢塞恩酒店计划取消)</td><td class="py-2.5 px-4">TGV Lyria 9203（07:20–10:26，一等座已购，¥742）</td></tr>
             </tbody>
           </table>
         </div>
@@ -394,6 +394,9 @@
               </button>
               <button onclick="showSwissPanorama()" class="bg-teal-50 hover:bg-teal-100 text-teal-800 px-3 py-2 rounded-xl shadow-md border border-teal-200 text-xs font-semibold flex items-center gap-1.5 transition">
                 <i class="fa-solid fa-mountain text-teal-600"></i> 瑞士全景图层
+              </button>
+              <button onclick="showRigiLoopMap()" class="bg-sky-50 hover:bg-sky-100 text-sky-800 px-3 py-2 rounded-xl shadow-md border border-sky-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-ship text-sky-600"></i> D4 瑞吉山环线
               </button>
               <button onclick="toggleFoodMarkers()" id="btnToggleFood" class="bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-2 rounded-xl shadow-md border border-amber-200 text-xs font-semibold flex items-center gap-1.5 transition">
                 <i class="fa-solid fa-utensils text-amber-600"></i> <span>隐藏餐厅点位</span>
@@ -552,19 +555,19 @@
 
         <div class="bg-white rounded-2xl p-5 border border-teal-200 shadow-sm">
           <div class="flex items-center gap-2 text-teal-700 font-bold text-sm mb-2">
-            <i class="fa-solid fa-ticket"></i> 瑞士 6 日 STP 通票（计划购买 · 促销待确认）
+            <i class="fa-solid fa-ticket"></i> 瑞士 V5.2.1 · 6 日 STP 通票（待购买）
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Switzerland V3.0 主方案统一改为 <b>连续 6 日二等座 Swiss Travel Pass（非 Flex）</b>，启用日 2027/2/17（有效至 2/22）。八折促销（<b>成人 CHF 319 + 青年 CHF 225 = CHF 544</b>）源自 SBB 预发布页，<b>尚未正式上线确认</b>，若无促销则按原价 <b>CHF 681</b> 兜底。
+            最终方案：<b>连续 6 日二等座 Swiss Travel Pass</b>（启用 2/17–2/22）。八折促销参考价：<b>成人 CHF 319 + 青年 CHF 225 = CHF 544</b>（常规价 681），<b>尚未正式开售，保持待购买状态</b>；4日原价 vs 6日八折对比详见「瑞士通票」专页。
           </p>
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm">
           <div class="flex items-center gap-2 text-rose-700 font-bold text-sm mb-2">
-            <i class="fa-solid fa-suitcase-rolling"></i> 瑞士行李寄存风险（重点：Arth-Goldau）
+            <i class="fa-solid fa-suitcase-rolling"></i> 卢塞恩站寄存（全程唯一付费寄存）
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            已取消旧版巴塞尔狂欢节及卢塞恩湖游船。2/21 瑞吉山改为 <b>Arth-Goldau 上下山并寄存行李</b>，该站仅少量 L 柜（参考 <b>44.7×88×61.5 cm</b>）。出发前务必测量箱子尺寸；<b>放不下或无空柜则取消瑞吉山直赴苏黎世</b>，保住 EK86 航班！
+            D4（2/20）在 <b>卢塞恩火车站</b>寄存约 10h20m（基础计费周期 6 小时，超时追加费用）。XL 60个 / XXL 30个，<b>双人统一预算 CHF 40</b>。已删除采尔马特、布里恩茨、龙疆、Arth-Goldau 旧寄存！
           </p>
         </div>
 
@@ -710,176 +713,211 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: SWITZERLAND V3.0 (STP, BUDGET, LUGGAGE & EMERGENCY) ==================== -->
+    <!-- ==================== VIEW 4: SWITZERLAND V5.2.1 ==================== -->
     <section id="view-swiss" class="view-section hidden p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
-      <!-- Hero Banner -->
-      <div class="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-700 rounded-2xl p-6 text-white shadow-md">
+      <div class="bg-gradient-to-r from-teal-900 via-teal-700 to-sky-700 rounded-2xl p-6 text-white shadow-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">Switzerland V3.0 | 2027.02.17 – 2027.02.21 · 五座高山 · 五大湖泊</span>
-            <h2 class="text-xl sm:text-2xl font-bold">🇨🇭 瑞士 V3.0 最终执行版 · STP 通票与预算精算</h2>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">瑞士 V5.2.1「双峰六湖·阿尔卑斯冬季深度游」· 2027.02.17–02.21</span>
+            <h2 class="text-xl sm:text-2xl font-bold">🇨🇭 瑞士 V5.2.1 最终执行版 · STP 与预算精算</h2>
             <p class="text-sm text-teal-100 mt-1">
-              2 人 5 天 4 晚：戈尔内格拉特(马特洪峰) · 少女峰 · 雪朗峰 · First · 瑞吉山｜图恩湖 · 布里恩茨湖 · 龙疆湖 · 卢塞恩湖 · 苏黎世湖
+              <b>双峰：</b>少女峰 (3454m) · 瑞吉山 (1798m) ｜ <b>六湖：</b>图恩湖 · 布里恩茨湖* · 龙疆湖* · 萨尔嫩湖* · 卢塞恩湖 · 苏黎世湖
             </p>
+            <p class="text-[11px] text-teal-200 mt-0.5">*布里恩茨湖、龙疆湖、萨尔嫩湖经全景列车欣赏，不下车游览。核心路线已冻结。</p>
           </div>
-          <div class="bg-white/15 backdrop-blur rounded-xl p-3.5 text-xs space-y-1 shrink-0 min-w-[230px]">
-            <div class="font-bold text-amber-200">⚠️ 计划购买 · 促销待确认</div>
-            <div>• 成人 6日STP：原价 399 / 预期 <b>CHF 319</b></div>
-            <div>• 青年 6日STP：原价 282 / 预期 <b>CHF 225</b></div>
-            <div>• 双人合计：原价 681 / 预期 <b>CHF 544</b></div>
-            <div class="opacity-85 text-[11px]">启用：2/17–2/22（连续非 Flex）</div>
+          <div class="bg-white/15 backdrop-blur rounded-xl p-3.5 text-xs space-y-1 shrink-0 min-w-[235px]">
+            <div class="font-bold text-amber-200">⚠️ 6 日 STP · 待购买（促销待确认）</div>
+            <div>• 成人：常规 399 / 八折 <b>CHF 319</b></div>
+            <div>• 青年：常规 282 / 八折 <b>CHF 225</b></div>
+            <div>• 双人合计：常规 681 / 八折 <b>CHF 544</b></div>
+            <div class="opacity-85 text-[11px]">预计购买：2027/1/19–2/7 · 启用 2/17–2/22</div>
           </div>
         </div>
       </div>
 
-      <!-- Data Authenticity Legend -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-3">
-          <div class="font-bold mb-0.5"><i class="fa-solid fa-check-circle mr-1"></i>1. 已预订（已确认）</div>
-          <div>TGV Lyria 9203 (07:20–10:26 一等座)、Hotel Harder Minerva (3晚 ¥2,327)、Hotel Luzernerhof (1晚 ¥730)、EK86/EK304 返程航班。</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-sm">
+            <i class="fa-solid fa-bed text-teal-600 mr-2"></i>住宿与原酒店状态（V5.2.1 全局更新）
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                <tr><th class="py-2 px-4">日期</th><th class="py-2 px-3">酒店</th><th class="py-2 px-3">状态</th><th class="py-2 px-4">备注</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-4 font-semibold">2/17–2/20 (3晚)</td><td class="py-2 px-3 font-medium">Hotel Harder Minerva（因特拉肯）</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已订</span></td><td class="py-2 px-4 text-slate-500">已付参考 ¥2,326.74；D4 需 06:15 提前退房</td></tr>
+                <tr><td class="py-2 px-4 font-semibold">2/20–2/21 (1晚)</td><td class="py-2 px-3 font-medium">Zürich HB 附近酒店（距站≤500m）</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">待预订</span></td><td class="py-2 px-4 text-slate-500">双人房/免费取消/参考 ¥1,000–1,600/周日免费存两箱(待确认)</td></tr>
+                <tr class="bg-slate-50/60 text-slate-400"><td class="py-2 px-4 line-through">2/20–2/21</td><td class="py-2 px-3 line-through">Hotel Luzernerhof（卢塞恩）</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">计划取消</span></td><td class="py-2 px-4">等待苏黎世酒店确认后取消（不可标已取消）</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="bg-sky-50 border border-sky-200 text-sky-900 rounded-xl p-3">
-          <div class="font-bold mb-0.5"><i class="fa-solid fa-clock mr-1"></i>2. 冬季参考时刻</div>
-          <div>Gornergrat、少女峰、Schilthorn 缆车/141路、BLS 图恩湖游船 (14:10)、Rigi (09:55/11:48) 均为参考，出发前需 SBB 官网复核。</div>
-        </div>
-        <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3">
-          <div class="font-bold mb-0.5"><i class="fa-solid fa-bullseye mr-1"></i>3. 目标时间 / 待确认项</div>
-          <div>Brienz/Lungern 分段车次、STP 八折促销（1/19–2/7 盯上线）、寄存柜数量与价格及 Arth-Goldau 尺寸均标为<b>待确认</b>。</div>
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-sm">
+            <i class="fa-solid fa-suitcase text-sky-600 mr-2"></i>行李安排（全程仅 D4 一次付费寄存）
+          </div>
+          <div class="p-4 text-xs space-y-1.5 text-slate-700">
+            <div class="flex justify-between py-1 border-b border-slate-100"><span><b>2/17 (D1)</b></span><span>因特拉肯酒店寄存（免费·待确认）</span></div>
+            <div class="flex justify-between py-1 border-b border-slate-100"><span><b>2/18–2/19 (D2–D3)</b></span><span>因特拉肯酒店房间</span></div>
+            <div class="flex justify-between py-1 border-b border-slate-100"><span><b>2/20 (D4)</b></span><span class="font-bold text-rose-700">卢塞恩火车站寄存（CHF 40）</span></div>
+            <div class="flex justify-between py-1"><span><b>2/21 (D5)</b></span><span>苏黎世酒店寄存（免费·待确认）</span></div>
+            <div class="mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+              <b>卢塞恩储物柜参考：</b>XL 60个 (52.5×85.5×45.7cm, 12h CHF15–18) · XXL 30个 (52.5×85.5×94.5cm, 12h CHF18–23)。基础计费 <b>6 小时</b>，约 10h20m 超时追加费用；优先两箱共用 1 个 XXL。
+              <a href="https://www.sbb.ch/en/travel-information/services-at-stations/lockers.html" target="_blank" rel="noopener" class="underline font-semibold ml-1">SBB储物柜 ↗</a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Interactive Swiss V3.0 Budget Calculator -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-            <i class="fa-solid fa-sliders text-teal-600"></i> 瑞士 V3.0 动态预算参数（双人）
+            <i class="fa-solid fa-sliders text-teal-600"></i> 瑞士 V5.2.1 动态预算参数
           </h3>
 
           <label class="flex items-center justify-between p-3 rounded-xl border border-teal-200 bg-teal-50/50 cursor-pointer">
             <div class="flex items-center gap-2.5">
               <input type="checkbox" id="chkStpPromo" checked onchange="recalcSwiss()" class="w-4 h-4 accent-teal-600 rounded" />
               <div>
-                <div class="text-xs font-bold text-slate-900">STP 八折促销成功购买</div>
-                <div class="text-[11px] text-slate-500">开启 CHF 544 / 关闭原价兜底 CHF 681（待确认）</div>
+                <div class="text-xs font-bold text-slate-900">STP 八折促销价（待开售）</div>
+                <div class="text-[11px] text-slate-500">开启 319/225 · 关闭恢复常规价 399/282</div>
               </div>
             </div>
             <span id="lblStpCost" class="text-xs font-bold text-teal-700">CHF 544</span>
           </label>
 
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inpStpAdult" class="block text-xs font-semibold text-slate-600 mb-1">成人票数量</label>
+              <input type="number" id="inpStpAdult" min="0" max="4" value="1" oninput="recalcSwiss()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label for="inpStpYouth" class="block text-xs font-semibold text-slate-600 mb-1">青年票数量 (&lt;25)</label>
+              <input type="number" id="inpStpYouth" min="0" max="4" value="1" oninput="recalcSwiss()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" id="chkJungfrauSeat" onchange="recalcSwiss()" class="w-4 h-4 accent-teal-600 rounded" />
+              <div>
+                <div class="text-xs font-bold text-slate-800">少女峰可选座位预约</div>
+                <div class="text-[11px] text-slate-500">CHF 10/人，双人 CHF 20（可选）</div>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-slate-600">+CHF 20</span>
+          </label>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">瑞士莲巧克力博物馆门票（双人）</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setLindtMode('student')" class="lindt-btn py-2 rounded-xl border text-xs font-bold transition" data-mode="student">学生票 CHF 30 (15×2)</button>
+              <button onclick="setLindtMode('adult')" class="lindt-btn py-2 rounded-xl border text-xs font-bold transition" data-mode="adult">成人票 CHF 34 (17×2)</button>
+            </div>
+          </div>
+
           <div>
             <div class="flex justify-between text-xs mb-1">
-              <span class="font-semibold text-slate-700">双人每日餐饮预算（5 天）</span>
-              <b id="lblSwissDailyFood" class="text-teal-700">CHF 130 / 天（共 650）</b>
+              <span class="font-semibold text-slate-700">双人每日餐饮（5 天）</span>
+              <b id="lblSwissDailyFood" class="text-teal-700">CHF 120 / 天（共 600）</b>
             </div>
-            <input type="range" id="rngSwissFood" min="60" max="200" step="5" value="130" oninput="recalcSwiss()" class="w-full accent-teal-600" />
-            <div class="text-[11px] text-slate-400 mt-0.5">参考：早20 + 午35 + 晚60 + 咖啡零食15 = 130 CHF/天</div>
+            <input type="range" id="rngSwissFood" min="60" max="200" step="5" value="120" oninput="recalcSwiss()" class="w-full accent-teal-600" />
           </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">行李寄存预算档位（双人 5 天合计）</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="setSwissLocker(80)" class="swiss-locker-btn py-2 rounded-xl border text-xs font-bold transition" data-val="80">CHF 80</button>
-              <button onclick="setSwissLocker(120)" class="swiss-locker-btn py-2 rounded-xl border text-xs font-bold transition" data-val="120">CHF 120</button>
-              <button onclick="setSwissLocker(160)" class="swiss-locker-btn py-2 rounded-xl border text-xs font-bold transition" data-val="160">CHF 160</button>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="inpSwissLocker" class="block text-[11px] font-semibold text-slate-600 mb-1">卢塞恩寄存(CHF)</label>
+              <input type="number" id="inpSwissLocker" min="0" max="80" step="2" value="40" oninput="recalcSwiss()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-right" />
             </div>
-            <div class="text-[11px] text-slate-400 mt-1">默认保守档 160（含采尔马特26 / 东站24 / 布里恩茨28 / 龙疆24 / Arth-Goldau 29 / 苏黎世29）</div>
-          </div>
-
-          <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" id="chkJungfrauSeat" checked onchange="recalcSwiss()" class="w-4 h-4 accent-teal-600 rounded" />
-              <div>
-                <div class="text-xs font-bold text-slate-800">预留少女峰可选座位预约费</div>
-                <div class="text-[11px] text-slate-500">2 月不强制预约（不预约 432.4 / 预约 452.4）</div>
-              </div>
+            <div>
+              <label for="inpZurichHotel" class="block text-[11px] font-semibold text-slate-600 mb-1">苏黎世酒店(CNY)</label>
+              <input type="number" id="inpZurichHotel" min="800" max="2500" step="50" value="1300" oninput="recalcSwiss()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-right" />
             </div>
-            <span class="text-xs font-semibold text-slate-600">CHF 20</span>
-          </label>
-
-          <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" id="chkLucerneSeat" onchange="recalcSwiss()" class="w-4 h-4 accent-teal-600 rounded" />
-              <div>
-                <div class="text-xs font-bold text-slate-800">Luzern–Interlaken Express 冬季可选座位预约</div>
-                <div class="text-[11px] text-slate-500">Zentralbahn 官网 CHF 12/人，双人 CHF 24（可选）</div>
-              </div>
+            <div>
+              <label for="inpChfRate" class="block text-[11px] font-semibold text-slate-600 mb-1">CHF/CNY 汇率</label>
+              <input type="number" id="inpChfRate" min="5" max="12" step="0.1" value="7.8" oninput="recalcSwiss()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-right" />
             </div>
-            <span class="text-xs font-semibold text-slate-600">CHF 24</span>
-          </label>
-
-          <div class="flex items-center justify-between gap-3 pt-1">
-            <label for="inpChfRate" class="text-xs font-semibold text-slate-700">CHF 兑 CNY 预算汇率</label>
-            <input type="number" id="inpChfRate" step="0.1" min="5" max="12" value="7.8" oninput="recalcSwiss()"
-              class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-right focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
-
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
-            <b>简短对比：</b>本次因新增采尔马特(戈尔内格拉特)、图恩湖游船、布里恩茨/龙疆景观列车及瑞吉山，不再以半价卡 (SHFC) 作主方案；<b>已改用连续 6 日 STP</b>。若促销未上线，按原价 CHF 681 兜底。
-          </div>
+          <div class="text-[11px] text-slate-400">注：7.8 为旅行预算参数，非实时汇率。建议保留 ¥14,000–15,000 双人剩余预算含应急余量。</div>
         </div>
 
-        <!-- Results & Breakdown -->
         <div class="lg:col-span-7 space-y-4">
           <div id="swissVerdictCard" class="rounded-2xl p-5 border-2 border-teal-200 shadow-sm bg-white"></div>
-
-          <!-- Europe Grand Total Strip -->
           <div id="europeGrandCard" class="rounded-2xl p-4 bg-slate-900 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <h3 class="font-bold text-slate-800 text-sm">瑞士 V3.0 费用明细（双人合计）</h3>
-              <span class="text-[11px] text-slate-500">建议准备新增资金 ¥18,000 · 总上限 ¥21,000</span>
-            </div>
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-sm">瑞士 V5.2.1 费用明细（双人合计）</div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
                 <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                  <tr>
-                    <th class="py-2.5 px-4 font-semibold">项目</th>
-                    <th class="py-2.5 px-3 font-semibold">状态 / 备注</th>
-                    <th class="py-2.5 px-4 font-semibold text-right">双人金额</th>
-                  </tr>
+                  <tr><th class="py-2 px-4">项目</th><th class="py-2 px-3">状态 / 备注</th><th class="py-2 px-4 text-right">双人金额</th></tr>
                 </thead>
                 <tbody id="swissTableBody" class="divide-y divide-slate-100"></tbody>
                 <tfoot id="swissTableFoot" class="bg-slate-50 font-bold border-t-2 border-slate-200"></tfoot>
               </table>
             </div>
           </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-xs">STP 4 日原价 vs 6 日八折对比（仅在促销兑现时成立）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                  <tr><th class="py-2 px-4">项目</th><th class="py-2 px-3 text-right">4日原价 STP</th><th class="py-2 px-4 text-right text-teal-700">6日八折 STP</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="py-2 px-4">成人票</td><td class="py-2 px-3 text-right">CHF 309</td><td class="py-2 px-4 text-right font-semibold">CHF 319</td></tr>
+                  <tr><td class="py-2 px-4">青年票</td><td class="py-2 px-3 text-right">CHF 218</td><td class="py-2 px-4 text-right font-semibold">CHF 225</td></tr>
+                  <tr><td class="py-2 px-4">苏黎世公共交通参考费用</td><td class="py-2 px-3 text-right">CHF 38.40</td><td class="py-2 px-4 text-right font-semibold text-emerald-600">CHF 0</td></tr>
+                  <tr class="bg-slate-50 font-bold"><td class="py-2 px-4">双人合计</td><td class="py-2 px-3 text-right">CHF 565.40</td><td class="py-2 px-4 text-right text-teal-700">CHF 544.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Canceled items + Priority + Official Links -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-shield-halved text-rose-600 mr-2"></i>天气弹性、优先级与正式取消项目</h3>
-          <div class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
-            <div><b class="text-slate-800">第一优先级：</b>国际航班 (EK86)、已订酒店、铁路安全衔接</div>
-            <div><b class="text-slate-800">第二优先级：</b>戈尔内格拉特、少女峰、雪朗峰</div>
-            <div><b class="text-slate-800">第三优先级：</b>图恩湖、布里恩茨、龙疆、苏黎世</div>
-            <div><b class="text-slate-800">第四优先级：</b>First、瑞吉山及可选城市景点</div>
+          <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-globe text-teal-600 mr-2"></i>瑞士官方信息与核验入口</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <a href="https://www.sbb.ch/en" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">SBB 铁路查询 ↗</a>
+            <a href="https://int-www.sbb.ch/de/angebote/swiss-travel-pass" target="_blank" rel="noopener" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 font-semibold text-amber-900">STP 促销预发布 ↗</a>
+            <a href="https://www.jungfrau.ch/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">少女峰官网 & 摄像头 ↗</a>
+            <a href="https://www.bls-schiff.ch/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">BLS 图恩湖游船 ↗</a>
+            <a href="https://www.rigi.ch/en/inform/timetables" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">瑞吉山时刻表 ↗</a>
+            <a href="https://www.lakelucerne.ch/en/information/timetable/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">SGV 卢塞恩湖游船 ↗</a>
+            <a href="https://www.zentralbahn.ch/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">Zentralbahn 全景车 ↗</a>
+            <a href="https://www.lindt-home-of-chocolate.com/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">瑞士莲博物馆购票 ↗</a>
+            <a href="https://harderminerva.com/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">因特拉肯酒店官网 ↗</a>
+            <a href="https://www.meteoswiss.admin.ch/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">MeteoSwiss 天气 ↗</a>
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-            <b class="text-slate-800">已正式取消（不再出现于主线）：</b>巴塞尔狂欢节、伯尔尼老城、Harder Kulm、Schynige Platte、Bachalpsee 长徒步、卢塞恩湖游船、Vitznau 上瑞吉山旧线、瑞吉山下山回卢塞恩取行李旧线。
-          </div>
-          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
-            <b>⚠️ 2/18 与 2/19 可按天气互换</b>（互换后须重核 14:10 图恩湖游船衔接）；2/20 受卢塞恩住宿约束不整体互换，仅调整 First 山地部分；2/21 受 EK86 约束，瑞吉山可取消。
-          </div>
+          <div class="text-[11px] text-slate-500 pt-1">最近更新：2026-12-27；标注“待确认”班次须于 2027-02-10 前后按官方冬季时刻复核。</div>
         </div>
 
-        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-globe text-teal-600 mr-2"></i>瑞士官方查询与实时摄像头中心</h3>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <a href="https://www.sbb.ch/en/offers/swiss-travel-pass" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">STP 官方购买 ↗</a>
-            <a href="https://int-www.sbb.ch/de/angebote/swiss-travel-pass" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 font-semibold text-amber-900 transition">SBB 促销预发布参考 ↗</a>
-            <a href="https://www.sbb.ch/en" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">SBB 铁路查询 ↗</a>
-            <a href="https://gornergrat.roundshot.com/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">马特洪峰摄像头 ↗</a>
-            <a href="https://www.gornergrat.ch/en/pages/timetable-gornergrat-bahn" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">戈尔内格拉特时刻 ↗</a>
-            <a href="https://www.jungfrau.ch/en-gb/live/operating-info/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">少女峰 & First 运营 ↗</a>
-            <a href="https://schilthorn.ch/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">雪朗峰官网 ↗</a>
-            <a href="https://www.bls-schiff.ch/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">BLS 图恩湖游船 ↗</a>
-            <a href="https://www.zentralbahn.ch/en/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">Zentralbahn 景观车 ↗</a>
-            <a href="https://www.rigi.ch/en/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition">瑞吉山官网 ↗</a>
-            <a href="https://harderminerva.com/" target="_blank" rel="noopener" class="col-span-2 p-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700 hover:text-teal-800 transition text-center">因特拉肯 Hotel Harder Minerva 官网（确认 21:00 后晚到入住）↗</a>
-          </div>
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <details class="group">
+            <summary class="cursor-pointer font-bold text-slate-900 text-sm flex items-center justify-between list-none">
+              <span><i class="fa-solid fa-bookmark text-indigo-500 mr-2"></i>下一次瑞士旅行（已移出本次行程与预算）</span>
+              <span class="text-xs text-slate-400 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 leading-relaxed">
+              <p>以下景点<b>已从本次 V5.2.1 主线彻底移除，不计入本次任何交通、门票、行李或预算</b>：</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">采尔马特 Zermatt</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">马特洪峰 / Gornergrat</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">雪朗峰 Schilthorn</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Grindelwald First</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">巴赫阿尔普湖 Bachalpsee</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">龙疆湖（下车游览）</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">布里恩茨湖（下车游览）</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">厄希嫩湖 Oeschinensee</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">日内瓦湖 Lake Geneva</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">伯尔尼纳快车 Bernina Express</span>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -982,7 +1020,7 @@
       },
       // Lucerne
       {
-        id: 'r-luz-1', city: '卢塞恩', country: 'CH', near: '酒店 Hotel Luzernerhof / 老城',
+        id: 'r-luz-1', city: '卢塞恩', country: 'CH', near: '卢塞恩老城 / 廊桥北岸',
         name: 'Restaurant Bündnerland', rating: '4.6 ★ (1.7K)', price: 'CHF 28–45',
         desc: '卡佩尔廊桥北岸步行 3 分钟，地道瑞士格劳宾登风味，奶酪火锅与牛肉炖菜好评如潮，且周六周日均正常营业。',
         hours: '每日 12:00–22:30', lat: 47.0528, lng: 8.3075
@@ -996,7 +1034,7 @@
       {
         id: 'r-luz-3', city: '卢塞恩', country: 'CH', near: '狮子纪念碑附近',
         name: 'Restaurant Wey', rating: '4.9 ★ (570)', price: 'CHF 25–42',
-        desc: '4.9 分超高口碑社区宝藏餐厅，距 Hotel Luzernerhof 步行约 6 分钟，瑞士菜与意式料理兼具，氛围轻松。',
+        desc: '4.9 分超高口碑社区宝藏餐厅，卢塞恩老城狮子纪念碑旁，瑞士菜与意式料理兼具，氛围轻松。',
         hours: '每日 11:00–23:00', lat: 47.0566, lng: 8.3132
       }
     ];
@@ -1688,366 +1726,273 @@
         ]
       },
       {
-        day: 8, date: '2/17', weekday: '周三', country: 'CH', city: '巴黎 → 巴塞尔 → 采尔马特 → 因特拉肯', version: 'Switzerland V3.0',
-        title: 'TGV 抵瑞士 · 采尔马特戈尔内格拉特看马特洪峰 · 入住因特拉肯',
-        hotel: 'Hotel Harder Minerva（Harderstrasse 15 · 晚到须提前确认 21:00 后入住）',
-        dailyBudget: '新增 CHF 258（Gornergrat 102 + 寄存 26 + 餐饮 130）',
-        routeUrl: 'https://www.google.com/maps/dir/Basel+SBB,+Switzerland/Visp,+Switzerland/Zermatt,+Switzerland/Gornergrat,+Switzerland/Spiez,+Switzerland/Interlaken+West,+Switzerland/',
-        summary: '<b>Switzerland V3.0 DAY 1</b>：已取消巴塞尔狂欢节！巴塞尔仅作铁路换乘节点，经 Visp 赴采尔马特寄存行李，乘戈尔内格拉特登山铁路欣赏马特洪峰，晚间经 Visp、Spiez 赴 Interlaken West 入住。',
+        day: 8, date: '2/17', weekday: '周三', country: 'CH', city: '巴黎 → 巴塞尔 → 施皮茨 → 图恩湖', version: '瑞士 V5.2.1',
+        title: 'D1：TGV 抵瑞士 · 施皮茨湾与城堡外观 · 图恩湖游船 · 图恩老城',
+        hotel: 'Hotel Harder Minerva（因特拉肯第 1 晚 · 已订）',
+        dailyBudget: '图恩湖游船与普通铁路 STP 覆盖（新增 CHF 0 + 餐饮）',
+        routeUrl: 'https://www.google.com/maps/dir/Basel+SBB,+Switzerland/Interlaken+West,+Switzerland/Spiez,+Switzerland/Spiez+Schiffstation,+Switzerland/Thun,+Switzerland/Interlaken+West,+Switzerland/',
+        summary: '<b>瑞士 V5.2.1 D1</b>：TGV Lyria 9203（已购）抵巴塞尔，经铁路直赴因特拉肯存包简餐；下午赴施皮茨漫步湖湾与城堡外观（冬季内部关闭），<b>15:34–16:20 乘 BLS 图恩湖游船（STP 覆盖，待核）</b>抵图恩老城，傍晚回因特拉肯。',
         alerts: [
-          { type: 'tight', title: '🚨 21:00 酒店入住截止 & 采尔马特应急预案', text: 'Hotel Harder Minerva 正常入住截止 <b>21:00</b>，必须提前联系官网确认晚到/自助入住！如 TGV 严重延误或马特洪峰能见度极差，<b>果断取消采尔马特</b>，改为 Basel SBB 经 Spiez 游览施皮茨湖岸与城堡外观。' },
-          { type: 'info', title: '数据说明 & 行李安排', text: 'TGV Lyria 9203 (07:20–10:26 一等座) 为<b>已购</b>；巴塞尔→采尔马特、采尔马特→因特拉肯及 14:48/16:38 登山火车为<b>目标/参考时刻</b>。采尔马特寄存两箱预算 CHF 26。' }
+          { type: 'info', title: '施皮茨城堡冬季关闭 & 游船待核', text: '施皮茨城堡冬季内部关闭，仅外观参观。重点核实 2/17 <b>15:34–16:20 图恩湖游船</b>是否运营；若 TGV 晚点错过游船，改乘铁路游览图恩。' }
         ],
         restaurants: ['r-int-1', 'r-int-2', 'r-int-3'],
         stops: [
           {
-            time: '06:25 – 06:45', name: 'Hôtel Bastille Secret → 巴黎里昂站 (Gare de Lyon)', type: 'hotel',
-            lat: 48.8551, lng: 2.3716,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Paris+Gare+de+Lyon',
-            desc: '05:50 起床、06:25 退房，06:45 前抵达巴黎里昂站搭乘 07:20 TGV Lyria 9203（一等座已购）。',
-            tags: ['当日起点', '已购TGV出发'],
-            transitToNext: { mode: 'TGV Lyria 9203 跨国高铁（一等座已购）', duration: '07:20–10:26（3h06m）', tight: false }
+            time: '06:30 – 10:26', name: '巴黎里昂站 → Basel SBB（TGV Lyria 9203 已购）', type: 'train',
+            lat: 47.5474, lng: 7.5896, gmaps: 'https://www.google.com/maps/search/?api=1&query=Basel+SBB+railway+station',
+            desc: '06:30 抵巴黎里昂站，07:20 TGV Lyria 9203（一等座已购）→ 10:26 抵巴塞尔中央站。STP 今日正式启用。',
+            tags: ['已购TGV', 'STP启用'],
+            transitToNext: { mode: '瑞士铁路 Basel SBB → Interlaken West（STP 覆盖）', duration: '10:40–13:00（约2h20m）', tight: false }
           },
           {
-            time: '07:20 – 10:26', name: 'Basel SBB 巴塞尔中央站（铁路换乘）', type: 'train',
-            lat: 47.5474, lng: 7.5896,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Basel+SBB+railway+station',
-            desc: '05:50 巴黎起床 → 06:45 抵里昂站 → TGV Lyria 9203（一等座已购）10:26 抵巴塞尔。<b>仅作换乘节点</b>，STP 今日正式启用。',
-            tags: ['已购 TGV', 'STP启用'],
-            transitToNext: { mode: '瑞士铁路经 Visp 前往 Zermatt（示意线 · 核查SBB）', duration: '约 11:00–14:15（~3h15m）', tight: false }
-          },
-          {
-            time: '约 14:15 – 14:40', name: 'Zermatt 采尔马特火车站（寄存行李）', type: 'train',
-            lat: 46.0244, lng: 7.7481,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Zermatt+Switzerland',
-            desc: '采尔马特无车小镇，出站即达戈尔内格拉特登山火车站。寄存两个行李箱（预算 CHF 26）。',
-            tags: ['行李寄存 CHF 26', 'STP覆盖普通铁路'],
-            transitToNext: { mode: 'Gornergrat 齿轨登山铁路', duration: '14:48–15:21（33分钟）', tight: false }
-          },
-          {
-            time: '15:21 – 16:30', name: 'Gornergrat 戈尔内格拉特 & 马特洪峰观景台', type: 'sight',
-            lat: 45.9835, lng: 7.7847,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Gornergrat+Switzerland',
-            officialUrl: 'https://gornergrat.roundshot.com/',
-            desc: '近距离欣赏 <b>马特洪峰 (Matterhorn)</b>、戈尔内冰川与阿尔卑斯群峰！16:38 优先乘登山火车下山，17:20 返回采尔马特。',
-            tags: ['往返 CHF 102/双人', '参考时刻'],
-            transitToNext: { mode: '登山火车下山 + 18:00 经 Visp / Spiez 赴因特拉肯', duration: '约 2.5–3 小时', tight: true }
-          },
-          {
-            time: '约 20:30 – 21:00', name: 'Hotel Harder Minerva（因特拉肯西站旁）', type: 'hotel',
-            lat: 46.6852, lng: 7.8525,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
+            time: '13:00 – 13:30', name: 'Hotel Harder Minerva（寄存行李 · 简餐）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525, gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
             officialUrl: 'https://harderminerva.com/',
-            desc: '地址：Harderstrasse 15, Interlaken（距 Interlaken West 最近）。已付 3 晚房费参考 ¥2,326.74。务必提前确认 21:00 后入住方式！',
-            tags: ['已付3晚 ¥2,327', '晚到确认']
+            desc: '因特拉肯第 1 晚（已订），寄存行李并简餐（免费寄存政策待酒店确认）。',
+            tags: ['已订第1晚', '寄存待确认'],
+            transitToNext: { mode: '火车前往 Spiez Bahnhof（STP 覆盖）', duration: '13:30–14:00（约20–30m）', tight: false }
+          },
+          {
+            time: '14:00 – 15:20', name: '施皮茨湾 · 施皮茨城堡外观 · 湖边漫步', type: 'sight',
+            lat: 46.6894, lng: 7.6873, gmaps: 'https://www.google.com/maps/search/?api=1&query=Spiez+Castle+Switzerland',
+            desc: '路线：Spiez Bahnhof → 施皮茨湾观景位置 → 施皮茨城堡外观（冬季内部关闭）→ 湖边 → Spiez Schiffstation 码头。',
+            tags: ['STP覆盖', '城堡仅外观'],
+            transitToNext: { mode: '步行至 Spiez Schiffstation 码头', duration: '约5–10分钟', tight: false }
+          },
+          {
+            time: '15:34 – 16:20', name: 'BLS 图恩湖游船（Spiez → Thun）', type: 'sight',
+            lat: 46.6889, lng: 7.7372, gmaps: 'https://www.google.com/maps/search/?api=1&query=Lake+Thun+Switzerland',
+            officialUrl: 'https://www.bls-schiff.ch/',
+            desc: 'STP 覆盖二等座；<b>2/17 15:34–16:20 冬季班次待确认</b>。若错过则改乘铁路赴图恩。',
+            tags: ['STP覆盖', '班次待确认'],
+            transitToNext: { mode: '步行进入图恩老城', duration: '约10分钟', tight: false }
+          },
+          {
+            time: '16:20 – 17:45', name: '图恩老城 · 阿勒河 · 图恩城堡外观', type: 'sight',
+            lat: 46.7591, lng: 7.6290, gmaps: 'https://www.google.com/maps/search/?api=1&query=Thun+Castle+Switzerland',
+            desc: '漫步阿勒河畔、中世纪老城与图恩城堡外观。',
+            tags: ['免费漫步'],
+            transitToNext: { mode: '火车返回 Interlaken West（STP 覆盖）', duration: '18:00左右（约30分钟）', tight: false }
+          },
+          {
+            time: '19:00', name: 'Hotel Harder Minerva（晚餐 · 酒店入住）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525, gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
+            desc: '返回因特拉肯晚餐并正式入住第 1 晚。',
+            tags: ['当日终点']
           }
         ]
       },
       {
-        day: 9, date: '2/18', weekday: '周四', country: 'CH', city: '少女峰经典环线', version: 'Switzerland V3.0',
-        title: '少女峰 · 斯芬克斯观景台 · 小沙伊德克 · 文根 · 劳特布龙嫩',
-        hotel: 'Hotel Harder Minerva',
-        dailyBudget: '不预约座位 CHF 432.4（折扣票302.4+餐饮130）｜预约座位 CHF 452.4（+CHF 20）',
-        routeUrl: 'https://www.google.com/maps/dir/Grindelwald+Terminal,+Switzerland/Eigergletscher,+Switzerland/Jungfraujoch,+Switzerland/Kleine+Scheidegg,+Switzerland/Wengen,+Switzerland/Lauterbrunnen,+Switzerland/',
-        summary: '<b>Switzerland V3.0 DAY 2</b>：照顾前日长途交通，07:15 起床、08:10 出发。Eiger Express 缆车经 Eigergletscher 登顶 Jungfraujoch（<b>官方从 Grindelwald Terminal 至少女峰含换乘最快约 50 分钟</b>），下山走 Kleine Scheidegg → Wengen → Lauterbrunnen（施陶河瀑布）环线。',
+        day: 9, date: '2/18', weekday: '周四', country: 'CH', city: '少女峰 · 文根', version: '瑞士 V5.2.1',
+        title: 'D2：少女峰经典环线 (3454m) · 文根无车山村深度游',
+        hotel: 'Hotel Harder Minerva（因特拉肯第 2 晚）',
+        dailyBudget: '少女峰 STP 补票双人 CHF 302.40（可选座 CHF 20）',
+        routeUrl: 'https://www.google.com/maps/dir/Interlaken+Ost,+Switzerland/Grindelwald+Terminal,+Switzerland/Eigergletscher,+Switzerland/Jungfraujoch,+Switzerland/Kleine+Scheidegg,+Switzerland/Wengen,+Switzerland/Lauterbrunnen,+Switzerland/Interlaken+Ost,+Switzerland/',
+        summary: '<b>瑞士 V5.2.1 D2</b>：Interlaken Ost → Grindelwald Terminal → Eiger Express (09:00) → Eigergletscher → Jungfraujoch (10:15–13:00) → Kleine Scheidegg → <b>Wengen 文根深度游 (14:30–16:30)</b> → Lauterbrunnen → 返回因特拉肯。',
         alerts: [
-          { type: 'info', title: '高海拔安全、STP 折扣前提 & 天气互换机制', text: '<b>折扣前提：</b>CHF 302.4 成立前提是从 <b>Interlaken Ost</b> 出发（2027 冬季 CHF 225.60/人，持 STP 享 <b>33% 折扣</b>；若从 Grindelwald 或 Wengen 出发折扣为 <b>25%</b>）。少女峰海拔 3,454 米，山顶停留约 2 小时、不安排长徒步；若天气不佳可与 2/19 互换（<b>须重核图恩湖游船班次</b>）。CHF 20 座位预约 2 月不强制。' }
+          { type: 'info', title: 'D2 与 D3 天气互换机制 & 购票建议', text: '出发前 1–2 天按天气买票，<b>D2 与 D3 允许整体互换</b>，将能见度最好的一天留给少女峰！双人补票暂按 CHF 302.40 估算（须核验实际环线报价），可选座位预约 CHF 20。' }
         ],
         restaurants: ['r-int-2', 'r-int-1'],
         stops: [
           {
-            time: '08:10', name: 'Hotel Harder Minerva（出发）', type: 'hotel',
-            lat: 46.6852, lng: 7.8525,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
-            desc: '07:15 起床、07:30 早餐，08:10 出发前往 Interlaken Ost 站。',
+            time: '07:40', name: 'Hotel Harder Minerva（早餐后出发）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525, gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
+            desc: '07:00 早餐，07:40 前往 Interlaken Ost 站。',
             tags: ['当日起点'],
-            transitToNext: { mode: '步行/公交至 Interlaken Ost + BOB 火车', duration: '约50分钟', tight: false }
+            transitToNext: { mode: '火车前往 Grindelwald Terminal（STP 覆盖）', duration: '08:00–08:40', tight: false }
           },
           {
-            time: '08:30 – 09:00', name: 'Interlaken Ost → Grindelwald Terminal（格林德瓦终点站）', type: 'train',
-            lat: 46.6249, lng: 8.0211,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Grindelwald+Terminal+Switzerland',
-            desc: '搭乘 STP 覆盖的 BOB 列车前往格林德瓦终点站（注意：这里去少女峰，去 First 须在村庄终点站下）。',
-            tags: ['STP覆盖', '参考时刻'],
-            transitToNext: { mode: 'Eiger Express 艾格快线缆车（乘车15分钟 + 换乘等待约10–15分钟）', duration: '实际乘车 15m / 含换乘最快约 50m 抵山顶', tight: false }
+            time: '08:40 – 09:20', name: 'Grindelwald Terminal → Eiger Express → Eigergletscher', type: 'train',
+            lat: 46.6249, lng: 8.0211, gmaps: 'https://www.google.com/maps/search/?api=1&query=Grindelwald+Terminal+Switzerland',
+            desc: '09:00 乘 Eiger Express 三索缆车上山（约 15–20 分钟），抵 Eigergletscher 换乘齿轨铁路。',
+            tags: ['参考时刻'],
+            transitToNext: { mode: '齿轨铁路前往 Jungfraujoch', duration: '09:30–10:15', tight: false }
           },
           {
-            time: '09:30 – 10:10', name: 'Eigergletscher 艾格冰川站（换乘齿轨）', type: 'train',
-            lat: 46.5781, lng: 7.9741,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Eigergletscher+Switzerland',
-            desc: '换乘少女峰登山齿轨列车穿隧道登顶。',
-            tags: ['折扣套票'],
-            transitToNext: { mode: '少女峰登山铁路（实际乘车约26–30分钟）', duration: '约26–30分钟', tight: false }
-          },
-          {
-            time: '10:10 – 12:00', name: 'Jungfraujoch 少女峰 · 斯芬克斯观景台 · 冰宫 · 阿莱奇冰川', type: 'sight',
+            time: '10:15 – 13:00', name: 'Jungfraujoch 少女峰（Sphinx · 冰川 · 冰宫 · Alpine Sensation）', type: 'sight',
             lat: 46.5475, lng: 7.9854, img: '5113_-_Jungfraujoch_-_Sphinx_Observatory.JPG',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Jungfraujoch+Switzerland',
-            officialUrl: 'https://www.jungfrau.ch/en-gb/live/operating-info/',
-            desc: '必打卡：斯芬克斯观景台 (Sphinx Observatory)、阿莱奇冰川 (Aletsch Glacier)、冰宫 (Ice Palace)、Snow Plateau（视开放）、Top of Europe 标志。',
-            tags: ['折扣票 CHF 302.4/双人', '可选座CHF 20'],
-            transitToNext: { mode: '少女峰登山铁路下山', duration: '12:00–12:50', tight: false }
+            officialUrl: 'https://www.jungfrau.ch/',
+            desc: '打卡斯芬克斯观景台、阿莱奇冰川、冰宫、Alpine Sensation 与雪地观景区（视开放），并在山顶午餐。',
+            tags: ['补票约CHF 302.40', '可选座CHF 20'],
+            transitToNext: { mode: '经 Eigergletscher / Kleine Scheidegg 齿轨下山', duration: '13:00–14:30', tight: false }
           },
           {
-            time: '12:50 – 13:30', name: 'Kleine Scheidegg 小沙伊德克（午餐观景）', type: 'sight',
-            lat: 46.5852, lng: 7.9609,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Kleine+Scheidegg+Switzerland',
-            desc: '在艾格、僧侣、少女三峰脚下午餐观景。',
-            tags: ['午餐'],
-            transitToNext: { mode: 'WAB 登山列车下山', duration: '13:30–14:15', tight: false }
+            time: '14:30 – 16:30', name: 'Wengen 文根无汽车山村深度游', type: 'sight',
+            lat: 46.6054, lng: 7.9219, gmaps: 'https://www.google.com/maps/search/?api=1&query=Wengen+Switzerland',
+            desc: '深度漫步阳光露台无汽车山村，欣赏劳特布龙嫩峡谷俯瞰景观。',
+            tags: ['STP覆盖下山常规段'],
+            transitToNext: { mode: '火车经 Lauterbrunnen 返回 Interlaken Ost', duration: '16:30–17:30', tight: false }
           },
           {
-            time: '14:15 – 14:50', name: 'Wengen 文根村庄', type: 'sight',
-            lat: 46.6054, lng: 7.9219,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Wengen+Switzerland',
-            desc: '无车阳光露台山村短暂停留拍照。',
-            tags: ['免费漫步'],
-            transitToNext: { mode: '火车下山', duration: '约15分钟', tight: false }
-          },
-          {
-            time: '15:15 – 16:15', name: 'Lauterbrunnen 劳特布龙嫩与施陶河瀑布', type: 'sight',
-            lat: 46.5977, lng: 7.9078, img: '1_lauterbrunnen_valley_wengen_2022.jpg',
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Staubbach+Falls+Lauterbrunnen+Switzerland',
-            desc: '打卡瀑布镇经典峡谷与施陶河瀑布 (Staubbach Falls)。',
-            tags: ['免费'],
-            transitToNext: { mode: 'BOB 火车返回 Interlaken Ost / West', duration: '16:30–17:15（约45分钟）', tight: false }
-          },
-          {
-            time: '17:15 – 18:00', name: 'Hotel Harder Minerva（返回休息晚餐）', type: 'hotel',
-            lat: 46.6852, lng: 7.8525,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
-            desc: '返回因特拉肯酒店，18:00 晚餐，22:00 前休息。',
+            time: '18:00', name: 'Hotel Harder Minerva（晚餐休息）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525, gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
+            desc: '返回因特拉肯晚餐休息。',
             tags: ['当日终点']
           }
         ]
       },
       {
-        day: 10, date: '2/19', weekday: '周五', country: 'CH', city: '雪朗峰 · 米伦 · 图恩湖 · 图恩', version: 'Switzerland V3.0',
-        title: '雪朗峰 · Birg 悬崖步道 · 米伦 · 图恩湖游船 · 图恩老城',
-        hotel: 'Hotel Harder Minerva',
-        dailyBudget: 'CHF 221.4（雪朗峰 91.4 + 餐饮 130；游船 STP 免费）',
-        routeUrl: 'https://www.google.com/maps/dir/Lauterbrunnen,+Switzerland/Stechelberg,+Switzerland/Murren,+Switzerland/Birg,+Switzerland/Schilthorn,+Switzerland/Interlaken+West+See,+Switzerland/Thun,+Switzerland/',
-        summary: '<b>Switzerland V3.0 DAY 3</b>：上午走劳特布龙嫩 → 141路 → Stechelberg → 雪朗峰 / Birg（留足 40–45m）→ 米伦；<b>下午新增 14:10 BLS 图恩湖全程定期游船（STP 覆盖）→ 16:20 抵图恩老城与城堡外观！</b>',
+        day: 10, date: '2/19', weekday: '周五', country: 'CH', city: '米伦 · 劳特布龙嫩 · 格林德瓦', version: '瑞士 V5.2.1',
+        title: 'D3：三大阿尔卑斯山村深度游（不登雪朗峰 / First）',
+        hotel: 'Hotel Harder Minerva（因特拉肯第 3 晚）',
+        dailyBudget: '常规山村交通全部由 STP 覆盖（CHF 0 + 餐饮）',
+        routeUrl: 'https://www.google.com/maps/dir/Interlaken+Ost,+Switzerland/Lauterbrunnen,+Switzerland/Grutschalp,+Switzerland/Murren,+Switzerland/Stechelberg,+Switzerland/Lauterbrunnen,+Switzerland/Grindelwald,+Switzerland/Interlaken+Ost,+Switzerland/',
+        summary: '<b>瑞士 V5.2.1 D3</b>：米伦 (经 Grütschalp 上、Stechelberg 141路下) → 劳特布龙嫩 (施陶巴赫瀑布、山谷、教堂) → Zweilütschinen 换乘 → <b>格林德瓦小镇车站 / Dorfstrasse / 梦幻山坡 / 艾格峰北壁</b>！常规交通全由 STP 覆盖。',
         alerts: [
-          { type: 'tight', title: '关键节点：14:10 图恩湖定期游船（参考时刻）', text: '上午普通铁路、141路及缆车分钟级衔接均需复核 2027/2/19 时刻表。<b>若下山延误错过 14:10 游船，取消游船改乘火车去 Spiez 或 Thun</b>，不强行追赶。' },
-          { type: 'tip', title: '施皮茨不下船为主方案', text: '主方案：全程乘船欣赏 15:32 Spiez 湖湾与城堡，16:20 抵 Thun 逛老城。备选：在 Spiez 下船逛城堡后直接火车回因特拉肯（不兼顾两者）。' }
+          { type: 'tight', title: '🚨 当晚必做：D4 提前退房准备提醒！', text: '① 提前结清住宿税及其他费用；② 确认次日 <b>06:15 左右提前退房</b>与钥匙归还方式；③ 询问能否提供打包早餐（不行则今晚先买面包/三明治）；④ 提前整理行李早点睡！' },
+          { type: 'info', title: '季节 & 车站区分提示', text: '冬季施陶巴赫瀑布可能结冰。前往格林德瓦小镇须在 <b>Grindelwald 小镇车站</b>下车（注意区分 Grindelwald Terminal）。当天不安排雪朗峰与 First 登顶。' }
         ],
         restaurants: ['r-int-3', 'r-int-1'],
         stops: [
           {
-            time: '06:20 – 07:04', name: 'Hotel Harder Minerva（出发 → Interlaken Ost）', type: 'hotel',
-            lat: 46.6852, lng: 7.8525,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Interlaken+Ost+station',
-            desc: '06:20 起床，前往 Interlaken Ost 乘 07:04 火车去 Lauterbrunnen。',
-            tags: ['当日起点'],
-            transitToNext: { mode: '火车至 Lauterbrunnen + 公交141路', duration: '07:04–07:47（约43分钟）', tight: false }
+            time: '08:00', name: 'Hotel Harder Minerva → Interlaken Ost 出发', type: 'hotel',
+            lat: 46.6852, lng: 7.8525, gmaps: 'https://www.google.com/maps/search/?api=1&query=Interlaken+Ost+station',
+            desc: '07:00 早餐，08:00 左右出发赴劳特布龙嫩。',
+            tags: ['当日起点', 'STP覆盖'],
+            transitToNext: { mode: '火车 → Lauterbrunnen → Grütschalp 缆车/高山铁路', duration: '08:00–09:15', tight: false }
           },
           {
-            time: '07:04 – 07:47', name: 'Lauterbrunnen → 公交141 → Stechelberg LSMS 缆车站', type: 'train',
-            lat: 46.5567, lng: 7.9032,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Stechelberg+Schilthornbahn',
-            desc: '06:20 起床，07:04 Interlaken Ost → 07:26 Lauterbrunnen → 07:35 乘 141 路 → 07:47 抵 Stechelberg。',
-            tags: ['STP覆盖', '参考时刻'],
-            transitToNext: { mode: '08:21 缆车经米伦、Birg 登顶', duration: '约40分钟', tight: false }
-          },
-          {
-            time: '09:00 – 09:45', name: 'Schilthorn 雪朗峰 & Piz Gloria 旋转餐厅', type: 'sight',
-            lat: 46.5572, lng: 7.8352, img: 'Schilthorn_-_Piz_Gloria.jpg',
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Schilthorn+Piz+Gloria+Switzerland',
-            officialUrl: 'https://schilthorn.ch/',
-            desc: '007 取景地与 360° 旋转餐厅视角，平视艾格、僧侣、少女三巨头。',
-            tags: ['折扣票 CHF 91.4/双人'],
-            transitToNext: { mode: '09:50 缆车下至 Birg', duration: '约10分钟', tight: false }
-          },
-          {
-            time: '10:00 – 10:45', name: 'Birg（Skyline Walk & Thrill Walk）', type: 'sight',
-            lat: 46.5564, lng: 7.8576,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Birg+Schilthorn+Switzerland',
-            desc: '尽量留足 40–45 分钟从容体验悬崖步道（免费，视雪况开放）。',
-            tags: ['免费/视开放', '留足40–45m'],
-            transitToNext: { mode: '缆车下至米伦', duration: '约10分钟', tight: false }
-          },
-          {
-            time: '11:00 – 11:40', name: 'Mürren 米伦无车悬崖村庄', type: 'sight',
+            time: '09:15 – 11:30', name: 'Mürren 米伦无汽车山村深度游', type: 'sight',
             lat: 46.5594, lng: 7.8927, img: 'Murren_and_the_Launterbrunnen_Valley_120622_2.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Murren+Switzerland',
-            desc: '悬崖木屋村简餐与拍照，11:51 乘缆车下山经公交/火车 12:54 返 Interlaken Ost。',
-            tags: ['简餐休整'],
-            transitToNext: { mode: '返程至 Interlaken West See 码头', duration: '13:30前抵达', tight: true }
+            desc: '传统瑞士木屋，远眺艾格峰、僧侣峰、少女峰三峰。',
+            tags: ['STP全免'],
+            transitToNext: { mode: 'Stechelberg 缆车下山 + 141路公交', duration: '11:30–12:15', tight: false }
           },
           {
-            time: '14:10 – 16:20', name: 'Interlaken West See → BLS 图恩湖定期游船（经 Spiez 不下船）', type: 'sight',
-            lat: 46.6889, lng: 7.7372,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Lake+Thun+Switzerland',
-            officialUrl: 'https://www.bls-schiff.ch/',
-            desc: 'STP 免费覆盖二等座！15:32 经过施皮茨 (Spiez) 湖湾与城堡，欣赏冬日湖山全景。',
-            tags: ['STP全免', '14:10目标班次']
+            time: '12:15 – 14:15', name: 'Lauterbrunnen 劳特布龙嫩午餐 · 施陶巴赫瀑布', type: 'sight',
+            lat: 46.5898, lng: 7.9056, img: '1_lauterbrunnen_valley_wengen_2022.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Staubbach+Falls+Lauterbrunnen+Switzerland',
+            desc: '午餐后逛 Staubbachfall 施陶巴赫瀑布（冬季可能结冰）、瀑布山谷、小镇教堂及传统木屋。',
+            tags: ['STP全免', '冬季结冰提示'],
+            transitToNext: { mode: '经 Zweilütschinen 换乘火车至 Grindelwald 小镇站', duration: '14:15–15:15', tight: false }
           },
           {
-            time: '16:30 – 17:45', name: 'Thun 图恩老城 · 阿勒河 · 图恩城堡外观', type: 'sight',
-            lat: 46.7591, lng: 7.6290,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Thun+Castle+Switzerland',
-            desc: '漫步阿勒河与中世纪廊桥老城、图恩城堡外观。',
-            tags: ['免费漫步', '备选改Spiez'],
-            transitToNext: { mode: 'SBB 火车返回 Interlaken West', duration: '18:00左右（约30分钟）', tight: false }
+            time: '15:15 – 17:30', name: 'Grindelwald 格林德瓦小镇 · 主街 · 梦幻山坡 · 艾格北壁', type: 'sight',
+            lat: 46.6244, lng: 8.0338, gmaps: 'https://www.google.com/maps/search/?api=1&query=Grindelwald+village+Switzerland',
+            desc: 'Grindelwald 小镇车站 → Dorfstrasse 主街 → 梦幻山坡 → 艾格峰北壁公共观景位与开放冬季步道。',
+            tags: ['STP全免', '区分Terminal站'],
+            transitToNext: { mode: '火车返回因特拉肯', duration: '17:30–18:30', tight: false }
           },
           {
-            time: '18:30 – 19:00', name: 'Hotel Harder Minerva（返回休息晚餐）', type: 'hotel',
-            lat: 46.6852, lng: 7.8525,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
-            desc: '返回因特拉肯酒店，19:00 晚餐休息。',
-            tags: ['当日终点']
+            time: '19:00', name: 'Hotel Harder Minerva（晚餐 · 提前结账退房准备）', type: 'hotel',
+            lat: 46.6852, lng: 7.8525, gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
+            desc: '提前结清住宿税，确认明早 06:15 退房及早餐打包！',
+            tags: ['当日终点', '提前退房确认']
           }
         ]
       },
       {
-        day: 11, date: '2/20', weekday: '周六', country: 'CH', city: 'First · 布里恩茨 · 龙疆 · 卢塞恩', version: 'Switzerland V3.0',
-        title: 'Grindelwald First · 布里恩茨湖 · 龙疆湖 · 卢塞恩老城',
-        hotel: 'Hotel Luzernerhof（Alpenstrasse 3, Luzern · 已付 ¥729.57）',
-        dailyBudget: 'CHF 282（First 76 + 三次寄存 76 + 餐饮 130）',
-        routeUrl: 'https://www.google.com/maps/dir/Interlaken+Ost,+Switzerland/Grindelwald,+Switzerland/Brienz,+Switzerland/Lungern,+Switzerland/Luzern,+Switzerland/',
-        summary: '<b>Switzerland V3.0 DAY 4</b>：上午去 Grindelwald <b>村庄终点站</b>乘 First 缆车 & Cliff Walk；下午乘 Luzern–Interlaken Express <b>完整保留布里恩茨与龙疆两站下车游览</b>！傍晚抵卢塞恩逛老城。',
+        day: 11, date: '2/20', weekday: '周六', country: 'CH', city: '全景列车 · 瑞吉山 · 卢塞恩 · 苏黎世', version: '瑞士 V5.2.1',
+        title: 'D4：PE82 全景列车 · 瑞吉山蓝上红下 · 卢塞恩湖游船 · 老城 → 苏黎世',
+        hotel: 'Zürich HB 附近酒店（待预订 · 预算 ¥1,000–1,600）',
+        dailyBudget: '卢塞恩站寄存 CHF 40（铁路/齿轨/游船均 STP 全免）',
+        routeUrl: 'https://www.google.com/maps/dir/Interlaken+Ost,+Switzerland/Luzern,+Switzerland/Arth-Goldau,+Switzerland/Rigi+Kulm,+Switzerland/Vitznau,+Switzerland/Luzern,+Switzerland/Zurich+HB,+Switzerland/',
+        summary: '<b>瑞士 V5.2.1 D4 核心日</b>：07:04 PE82 全景列车（右窗看布里恩茨/龙疆/萨尔嫩湖，不下车）→ 卢塞恩存包 → Arth-Goldau → <b>10:55 蓝线 R81 上山 → Rigi Kulm → 14:00 红线 R82 下山 → Vitznau → 14:49–15:47 卢塞恩湖游船</b> → 老城 → 晚赴苏黎世入住！',
         alerts: [
-          { type: 'tip', title: '⚠️ 行李寄存与减压预案', text: '寄存预算：Interlaken Ost CHF 24 + Brienz CHF 28 + Lungern CHF 24 = <b>CHF 76</b>（参考：Brienz 3个XL柜、Lungern 6个XL柜，<b>不保证当天有空柜</b>，无柜则一人照看轮换）。体力不足或 First 天气差时取消 First，优先保住布里恩茨与龙疆！' },
-          { type: 'info', title: '车站区别 & 分段班次待核', text: '去 First 须在 <b>Grindelwald 村庄站</b>下（非 Terminal 站）。12:04/13:25/15:04 为目标班次，须按 Zentralbahn / SBB 官方时刻核实。' }
+          { type: 'tight', title: '班次待核：卢塞恩→Arth-Goldau & 14:49 游船', text: '须按 2/20 官方时刻核验卢塞恩→Arth-Goldau（修正旧版 10:06/10:13 冲突）以衔接 10:55 R81；并核验 <b>SGV 14:49–15:47 游船</b>及 Vitznau 换乘。<b>08:04 全景列车为备用班次</b>。' },
+          { type: 'tip', title: '卢塞恩站行李寄存（全程唯一付费寄存）', text: '寄存约 10h20m（基础计费 6h，超时追加费用）。优先两箱共用 1 个 XXL（30个），不够则用两个 XL（60个），双人预算 <b>CHF 40</b>。' }
         ],
-        restaurants: ['r-luz-2', 'r-luz-1', 'r-luz-3'],
+        restaurants: ['r-luz-1', 'r-luz-2', 'r-luz-3'],
         stops: [
           {
-            time: '06:40 – 06:50', name: 'Hotel Harder Minerva（退房 → Interlaken Ost 存包）', type: 'hotel',
-            lat: 46.6852, lng: 7.8525,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Interlaken+Ost+station',
-            desc: '06:10 起床退房，06:50 在 Interlaken Ost 寄存行李（CHF 24），乘 07:04 火车赴格林德瓦村庄站。',
-            tags: ['当日起点', '寄存CHF 24'],
-            transitToNext: { mode: 'BOB 火车至 Grindelwald 村庄站 + First 缆车', duration: '约1小时', tight: false }
+            time: '06:15 – 07:04', name: 'Hotel Harder Minerva 退房 → Interlaken Ost（PE82）', type: 'hotel',
+            lat: 46.6906, lng: 7.8689, gmaps: 'https://www.google.com/maps/search/?api=1&query=Interlaken+Ost+station',
+            officialUrl: 'https://www.zentralbahn.ch/',
+            desc: '05:45 起床，06:15 提前退房，06:40 抵东站乘 <b>07:04 PE82 全景列车</b>（08:04 备用）。右窗欣赏布里恩茨湖、布吕尼希山口、龙疆湖、萨尔嫩湖，不下车。',
+            tags: ['STP全免', '右窗座位'],
+            transitToNext: { mode: 'PE82 全景列车直达卢塞恩（约1h51m）', duration: '07:04–08:55', tight: false }
           },
           {
-            time: '08:30 – 10:00', name: 'Grindelwald First（First View & Cliff Walk）', type: 'sight',
-            lat: 46.6606, lng: 8.0537,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Grindelwald+First+Switzerland',
-            officialUrl: 'https://www.jungfrau.ch/en-gb/live/operating-info/',
-            desc: '06:50 Interlaken Ost 存包 (CHF 24)，07:04 出发至格林德瓦村庄站，08:00 后缆车上山体验悬崖步道 Cliff Walk 与 First View（分别核实开放时间）。',
-            tags: ['缆车 CHF 76/双人', '11:45前取包'],
-            transitToNext: { mode: '12:04 Luzern–Interlaken Express 景观列车', duration: '约21分钟', tight: false }
+            time: '09:00 – 10:00', name: 'Luzern 火车站（寄存行李 · 咖啡湖边休息）', type: 'train',
+            lat: 47.0502, lng: 8.3102, gmaps: 'https://www.google.com/maps/search/?api=1&query=Lucerne+railway+station',
+            officialUrl: 'https://www.sbb.ch/en/travel-information/services-at-stations/lockers.html',
+            desc: '09:00–09:20 寄存行李（统一预算 <b>CHF 40</b>），09:20–10:00 湖边咖啡小憩。',
+            tags: ['寄存CHF 40', '唯一付费寄存'],
+            transitToNext: { mode: '普通铁路前往 Arth-Goldau（核查10:06/10:13）', duration: '10:00–10:40', tight: true }
           },
           {
-            time: '12:25 – 13:25', name: 'Brienz 布里恩茨湖 & Brunngasse 木屋街', type: 'sight',
-            lat: 46.7544, lng: 8.0376, img: '5551-5553_-_Brienz_-_Brienzersee.jpg',
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Brunngasse+Brienz+Switzerland',
-            officialUrl: 'https://www.zentralbahn.ch/en/',
-            desc: '寄存行李（预算 CHF 28），漫步松石绿布里恩茨湖岸与最美木屋街 Brunngasse，13:15 取包赶下一班景观列车。',
-            tags: ['STP覆盖列车', '目标时刻待核'],
-            transitToNext: { mode: '约13:25 景观列车续乘', duration: '约39分钟', tight: false }
+            time: '10:55 – 13:45', name: 'Arth-Goldau RB → 蓝线 R81 → Rigi Kulm 瑞吉山顶', type: 'sight',
+            lat: 47.0567, lng: 8.4853, img: 'Panorama_of_Swiss_Alps_from_Rigi_Kulm.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Rigi+Kulm+Switzerland',
+            officialUrl: 'https://www.rigi.ch/en/inform/timetables',
+            desc: '10:55 蓝色齿轨 R81 → 11:34 抵 Rigi Kulm（1798m）。山顶约 2h26m（观景、午餐、雪地漫步）。天气恶劣则取消登顶转逛卢塞恩。',
+            tags: ['STP全免', '目标班次待核'],
+            transitToNext: { mode: '14:00 红色齿轨 R82 经 Staffel/Kaltbad → Vitznau', duration: '14:00–14:40（40m）', tight: false }
           },
           {
-            time: '14:04 – 15:04', name: 'Lungern 龙疆湖与村庄', type: 'sight',
-            lat: 46.7875, lng: 8.1592, img: 'Lungerersee_on_a_sunny_afternoon.jpg',
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Lungern+Switzerland',
-            desc: '寄存行李（预算 CHF 24），游览翡翠色龙疆湖岸与村庄教堂视角，15:04 左右继续乘景观列车赴卢塞恩。',
-            tags: ['STP覆盖列车', '目标时刻待核'],
-            transitToNext: { mode: '景观列车直达卢塞恩', duration: '约51分钟', tight: false }
+            time: '14:49 – 15:47', name: 'Vitznau → SGV 卢塞恩湖游船 → Luzern', type: 'sight',
+            lat: 47.0094, lng: 8.4832, gmaps: 'https://www.google.com/maps/search/?api=1&query=Vitznau+ferry+pier+Switzerland',
+            officialUrl: 'https://www.lakelucerne.ch/en/information/timetable/',
+            desc: '14:40 抵 Vitznau，换乘 <b>14:49 游船</b>（约 58m，<b>班次待确认</b>）抵卢塞恩。错过优先乘下一班或改常规公交。',
+            tags: ['STP全免', '游船待确认'],
+            transitToNext: { mode: '步行进入卢塞恩老城', duration: '约3分钟', tight: false }
           },
           {
-            time: '16:15 – 16:30', name: 'Hotel Luzernerhof 入住', type: 'hotel',
-            lat: 47.0543, lng: 8.3103,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Luzernerhof+Lucerne',
-            desc: '地址：Alpenstrasse 3, Luzern。已付 1 晚房费参考 ¥729.57。',
-            tags: ['已付1晚 ¥730'],
-            transitToNext: { mode: '步行', duration: '约5分钟', tight: false }
-          },
-          {
-            time: '16:30 – 17:10', name: '卡佩尔廊桥 · 水塔 · 罗伊斯河 · 耶稣会教堂', type: 'sight',
+            time: '15:50 – 19:15', name: '卢塞恩老城（廊桥/水塔/Weinmarkt/狮子像/霍夫教堂/施普罗伊尔桥）', type: 'sight',
             lat: 47.0516, lng: 8.3075, img: 'Luzern_Kapellbruecke.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Chapel+Bridge+Lucerne',
-            desc: '欧洲最古老木质廊桥、八角水塔、罗伊斯河与巴洛克风格耶稣会教堂 (Jesuit Church)。',
-            tags: ['免费漫步'],
-            transitToNext: { mode: '步行', duration: '约6分钟', tight: false }
+            desc: '傍晚与夜景漫步，18:30–19:15 晚餐，19:15–19:30 回卢塞恩站取行李。',
+            tags: ['免费漫步', '19:15取包'],
+            transitToNext: { mode: '火车 Luzern → Zürich HB（STP 覆盖）', duration: '19:35–20:25', tight: false }
           },
           {
-            time: '17:10 – 18:00', name: '施普洛伊尔桥 (Spreuer Bridge) & 卢塞恩老城广场', type: 'sight',
-            lat: 47.0522, lng: 8.3018,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Spreuer+Bridge+Lucerne',
-            desc: '廊桥木板绘制“死亡之舞”，随后逛老城彩绘壁画广场。',
-            tags: ['免费'],
+            time: '20:45', name: 'Zürich HB 附近酒店入住（待预订）', type: 'hotel',
+            lat: 47.3779, lng: 8.5402, gmaps: 'https://www.google.com/maps/search/?api=1&query=Zurich+HB+railway+station',
+            desc: '筛选要求：距 HB ≤500m、双人房、优先免费取消、支持周日免费存包（参考 ¥1,000–1,600）。',
+            tags: ['待预订', '预算¥1,300']
+          }
+        ]
+      },
+      {
+        day: 12, date: '2/21', weekday: '周日', country: 'CH', city: '苏黎世 · 瑞士莲博物馆 · 机场', version: '瑞士 V5.2.1',
+        title: 'D5：ETH 联邦理工 · 老城 · 瑞士莲巧克力博物馆 · 苏黎世湖 · 返程',
+        hotel: '阿联酋航空 EK86（21:50 起飞 → 2/22 EK304 返沪）',
+        dailyBudget: '瑞士莲学生 CHF 30（或成人 34）· 市内/机场 STP 覆盖',
+        routeUrl: 'https://www.google.com/maps/dir/Zurich+HB/ETH+Zurich/Grossmunster+Zurich/Lindenhof+Zurich/Bahnhofstrasse+Zurich/Lindt+Home+of+Chocolate+Kilchberg/Zurich+Airport/',
+        summary: '<b>瑞士 V5.2.1 D5</b>：不再安排任何雪山！上午 Polybahn → ETH / Polyterrasse / 苏黎世大学外观 → 老城/大教堂/林登霍夫/班霍夫大街与苏黎世湖；<b>14:00 预约瑞士莲巧克力博物馆</b>，17:45–18:15 抵机场！',
+        alerts: [
+          { type: 'info', title: '周日开放 & 瑞士莲预约提醒', text: '当天为周日，大部分普通商业门店关闭，不安排大规模购物；ETH 以公共区域及外观为主。<b>Lindt Home of Chocolate 建议尽早预约 2/21 14:00</b>（学生 CHF 15/人，成人 17/人）。' }
+        ],
+        restaurants: [],
+        stops: [
+          {
+            time: '09:00', name: '苏黎世酒店退房寄存行李', type: 'hotel',
+            lat: 47.3779, lng: 8.5402, gmaps: 'https://www.google.com/maps/search/?api=1&query=Zurich+HB+railway+station',
+            desc: '08:00 早餐，09:00 退房并将两箱寄存酒店（免费政策待确认）。',
+            tags: ['待确认免费存包'],
+            transitToNext: { mode: 'Polybahn 缆车（STP 覆盖）', duration: '09:15', tight: false }
+          },
+          {
+            time: '09:30 – 10:30', name: 'ETH 苏黎世联邦理工 · Polyterrasse · 苏黎世大学外观', type: 'sight',
+            lat: 47.3764, lng: 8.5479, img: 'ETH_Zurich_from_Polyterrace.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Polyterrasse+ETH+Zurich',
+            desc: '学术地标专题：历史主楼、Polyterrasse 免费观景台、Polybahn 与苏黎世大学外观（周日不保证教学楼内部开放）。',
+            tags: ['STP覆盖Polybahn'],
             transitToNext: { mode: '步行', duration: '约10分钟', tight: false }
           },
           {
-            time: '18:00+', name: '狮子纪念碑 & 卢塞恩湖夜景（冰川公园可选）', type: 'sight',
-            lat: 47.0584, lng: 8.3106, img: 'Lionmonumentlucerne.jpg',
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Lion+Monument+Lucerne',
-            desc: '打卡砂岩雕凿的垂死狮子像与卢塞恩湖夜景（冰川公园 Glacier Garden 仅作可选不默认购票）。19:00 晚餐推荐 Old Swiss House（周六营业）。',
-            tags: ['免费', '19:00晚餐'],
-            transitToNext: { mode: '步行返回 Hotel Luzernerhof', duration: '约5分钟', tight: false }
-          },
-          {
-            time: '20:30', name: 'Hotel Luzernerhof（返回休息）', type: 'hotel',
-            lat: 47.0543, lng: 8.3103,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Luzernerhof+Lucerne',
-            desc: '返回卢塞恩酒店休息，准备次日瑞吉山、苏黎世与返程航班。',
-            tags: ['当日终点']
-          }
-        ]
-      },
-      {
-        day: 12, date: '2/21', weekday: '周日', country: 'CH', city: '瑞吉山 · 苏黎世 · 机场', version: 'Switzerland V3.0',
-        title: '瑞吉山 (Arth-Goldau 往返) · 苏黎世老城 & ETH · 返程回国',
-        hotel: '阿联酋航空 EK86（21:50 起飞 → 2/22 21:05 抵沪）',
-        dailyBudget: 'CHF 188（寄存 Arth-Goldau+Zürich HB 58 + 餐饮 130；铁路/瑞吉 STP 全免）',
-        routeUrl: 'https://www.google.com/maps/dir/Luzern,+Switzerland/Arth-Goldau,+Switzerland/Rigi+Kulm,+Switzerland/Zurich+HB,+Switzerland/Zurich+Airport,+Switzerland/',
-        summary: '<b>Switzerland V3.0 DAY 5</b>：<b>取消旧版卢塞恩湖游船及 Vitznau 路线！</b>正式改为 <b>Arth-Goldau 寄存并上下瑞吉山</b>，随后直赴苏黎世 HB 寄存逛 ETH/老城/苏黎世湖，<b>18:45 前（最晚不晚于 18:50）抵苏黎世机场</b>！',
-        alerts: [
-          { type: 'tight', title: '🚨 Arth-Goldau 行李柜尺寸风险 & 回国航班优先', text: 'Arth-Goldau 仅少量 <b>L 型行李柜（参考 44.7×88×61.5 cm）</b>！出发前实测行李箱尺寸；<b>若放不下或无空柜，严禁强行上瑞吉山</b>，直接赴苏黎世增加市区游览，确保 18:45 抵机场！' },
-          { type: 'info', title: '周日提醒', text: '当天为周日，班霍夫大街多数商店休业，以观光为主；ETH 以校园外观及 Polyterrasse 露台为主。' }
-        ],
-        restaurants: ['r-luz-1', 'r-luz-3'],
-        stops: [
-          {
-            time: '08:00 – 08:30', name: 'Hotel Luzernerhof（退房 → Luzern 火车站）', type: 'hotel',
-            lat: 47.0543, lng: 8.3103,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Lucerne+railway+station',
-            desc: '07:15 起床早餐，08:00 退房，08:30 左右从卢塞恩火车站出发前往 Arth-Goldau。',
-            tags: ['当日起点', '退房出发'],
-            transitToNext: { mode: 'SBB 火车 Luzern → Arth-Goldau', duration: '约30分钟', tight: false }
-          },
-          {
-            time: '09:00 – 09:35', name: 'Arth-Goldau 火车站（寄存行李 · 换乘齿轨）', type: 'train',
-            lat: 47.0488, lng: 8.5494,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Arth-Goldau+railway+station',
-            desc: '08:00 退房，08:30 Luzern 出发约 09:00 抵站寄存（预留 CHF 29，确认 L 柜尺寸！）。',
-            tags: ['STP全免', 'L柜尺寸必测'],
-            transitToNext: { mode: '09:55 齿轨登山火车（参考）', duration: '约39分钟', tight: false }
-          },
-          {
-            time: '10:34 – 11:40', name: 'Rigi Kulm 瑞吉山顶（晴天方案）', type: 'sight',
-            lat: 47.0567, lng: 8.4853, img: 'Panorama_of_Swiss_Alps_from_Rigi_Kulm.jpg',
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Rigi+Kulm+Switzerland',
-            officialUrl: 'https://www.rigi.ch/en/',
-            desc: 'STP 免费覆盖齿轨往返！11:48 齿轨下山 → 12:35 抵 Arth-Goldau 取包 → 13:00+ 直奔 Zürich HB（约 14:00 抵）。',
-            tags: ['STP全免', '天气差/无柜可取消'],
-            transitToNext: { mode: '火车赴 Zürich HB', duration: '约1小时', tight: false }
-          },
-          {
-            time: '14:00 – 15:15', name: 'Zürich HB 寄存 → ETH Zentrum → Polyterrasse 观景台', type: 'sight',
-            lat: 47.3764, lng: 8.5479, img: 'ETH_Zurich_from_Polyterrace.jpg',
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Polyterrasse+ETH+Zurich',
-            desc: 'Zürich HB 寄存（预留 CHF 29），外观 ETH 苏黎世联邦理工主楼，免费露台俯瞰红顶老城。',
-            tags: ['寄存 CHF 29', '免费露台'],
-            transitToNext: { mode: '步行下坡', duration: '约10分钟', tight: false }
-          },
-          {
-            time: '15:15 – 17:40', name: '苏黎世老城 · 大教堂 · Bürkliplatz(苏黎世湖) · Lindenhof · 班霍夫大街', type: 'sight',
-            lat: 47.3717, lng: 8.5422, img: 'Zurich_Old_Town.jpg',
+            time: '10:30 – 13:30', name: 'Niederdorf 老城 · 苏黎世大教堂 · 林登霍夫 · 班霍夫大街 · 苏黎世湖', type: 'sight',
+            lat: 47.3701, lng: 8.5441, img: 'Zurich_Old_Town.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Grossmunster+Zurich',
-            desc: '15:15 老城 → 15:45 Grossmünster 双塔教堂 → 16:10 Bürkliplatz 与苏黎世湖 → 16:40 Lindenhof 山顶公园 → 17:10 班霍夫大街（周日观光为主）。17:40 简餐返回车站取包。',
+            desc: '10:30 Niederdorf/大教堂 → 11:15 林登霍夫山/利马特河 → 12:00 午餐 → 13:00 班霍夫大街与苏黎世湖。',
             tags: ['周日观光为主'],
-            transitToNext: { mode: '18:30 机场快线火车（STP 覆盖）', duration: '约15分钟', tight: true }
+            transitToNext: { mode: '前往 Kilchberg（市郊铁路/公交，STP 覆盖）', duration: '13:30–14:00', tight: false }
           },
           {
-            time: '18:45 抵达 · 21:50 起飞', name: 'Zürich Airport 苏黎世国际机场（EK86 → EK304）', type: 'flight',
-            lat: 47.4582, lng: 8.5555,
-            gmaps: 'https://www.google.com/maps/search/?api=1&query=Zurich+Airport',
-            desc: '目标 <b>18:45 左右抵达（原则上不晚于 18:50）</b>！EK86 21:50 起飞 → 次日 07:05 迪拜 → EK304 09:15 → <b>2/22 21:05 抵上海浦东</b>。',
-            tags: ['最晚18:50到机场', 'STP覆盖机场线']
+            time: '14:00 – 15:45', name: 'Lindt Home of Chocolate 瑞士莲巧克力博物馆', type: 'sight',
+            lat: 47.3220, lng: 8.5477, gmaps: 'https://www.google.com/maps/search/?api=1&query=Lindt+Home+of+Chocolate+Kilchberg',
+            officialUrl: 'https://www.lindt-home-of-chocolate.com/',
+            desc: '地址：Schokoladenplatz 1, 8802 Kilchberg。推荐预约 <b>14:00 入场</b>，游览约 1h45m。学生票参考 CHF 15/人，成人 CHF 17/人。',
+            tags: ['建议尽早预约', '学生CHF 30/成人34'],
+            transitToNext: { mode: '返回苏黎世市区 + 酒店取行李', duration: '15:45–17:30', tight: false }
+          },
+          {
+            time: '17:45 – 21:50', name: 'Zürich Airport 苏黎世机场（EK86 → EK304）', type: 'flight',
+            lat: 47.4582, lng: 8.5555, gmaps: 'https://www.google.com/maps/search/?api=1&query=Zurich+Airport',
+            desc: '17:45–18:15 抵机场，18:15–21:00 值机托运、退税、安检与晚餐，21:50 EK86 飞往迪拜，2/22 换乘 EK304 抵沪。',
+            tags: ['STP覆盖机场线', '已购返程航班']
           }
         ]
       }
@@ -2069,13 +2014,14 @@
       { id: 'c10', urgency: '高优先级 · 确认20:30班次', city: '巴黎', title: 'Bateaux Parisiens 塞纳河游船 (2/14 20:30)', detail: '单人 €18 / 双人 €36 · Port de la Bourdonnais 码头出发（铁塔已取消登顶）。', status: '待购买', url: 'https://www.bateauxparisiens.com/en/cruise-tours/guided-tour.html' },
       { id: 'c11', urgency: '高优先级 · 提前1个月+', city: '巴黎', title: '卢浮宫 (2/15 09:00) + 巴黎歌剧院 (2/15 13:30)', detail: '卢浮宫非欧盟按成人票 €32/人（双人 €64）；歌剧院青年票 €20/人（双人 €40）。', status: '待购买', url: 'https://www.louvre.fr/en/visit/hours-admission' },
       { id: 'c12', urgency: '出发前 · 查营业与末班车', city: '巴黎迪士尼', title: '核查 2/16 营业时间、烟花与末班 RER A', detail: '双园门票已购！核实 Tales of Magic 时间与 23:00 返回 Gare de Lyon 的末班车。', status: '已购', url: 'https://www.disneylandparis.com/en-int/calendars/park-hours', defaultChecked: true },
-      { id: 'c13', urgency: '高优先级 · 2027/1/19盯', city: '瑞士', title: '检查 SBB 八折促销并购买成人+青年连续6日 STP', detail: '促销预期 2027/1/19–2/7 上线（CHF 544 / 原价 681），启用日 2/17；核对青年票启用时未满 25 周岁。', status: '待核实', url: 'https://www.sbb.ch/en/offers/swiss-travel-pass' },
-      { id: 'c15', urgency: '高优先级 · 提前联系', city: '瑞士住宿', title: '联系 Hotel Harder Minerva 确认 21:00 后晚到入住', detail: 'Harderstrasse 15, Interlaken（正常入住截止 21:00）。', status: '待确认', url: 'https://harderminerva.com/' },
-      { id: 'c16', urgency: '高优先级 · 实测尺寸', city: '瑞士行李', title: '测量两箱实际长宽高 & 核实采尔马特/布里恩茨/龙疆/Arth-Goldau 寄存柜', detail: 'Arth-Goldau 仅少量 L 柜（参考 44.7×88×61.5 cm），放不下则取消瑞吉山直赴苏黎世。', status: '待核实', url: 'https://www.sbb.ch/en' },
-      { id: 'c17', urgency: '中优先级 · 时刻核查', city: '瑞士交通', title: '核实 2/17 巴塞尔→采尔马特、采尔马特→因特拉肯及 Gornergrat 班次', detail: '以 SBB 与 Gornergrat 官网冬季时刻为准，避免影响 21:00 入住。', status: '待核实', url: 'https://www.gornergrat.ch/en/pages/timetable-gornergrat-bahn' },
-      { id: 'c18', urgency: '中优先级 · 时刻核查', city: '瑞士山地', title: '核实少女峰冬季折扣票价、雪朗峰缆车与 Birg 步道、2/19 14:10 图恩湖游船', detail: '如遇天气不佳可互换 2/18 与 2/19 并重核游船班次。', status: '待核实', url: 'https://www.bls-schiff.ch/' },
-      { id: 'c19', urgency: '中优先级 · 时刻核查', city: '瑞士交通', title: '核实 2/20 Brienz/Lungern 分段景观车 & 2/21 瑞吉山 09:55/11:48 班次', detail: '以 Zentralbahn 与 Rigi 官网冬季时刻为准。', status: '待核实', url: 'https://www.zentralbahn.ch/en/' },
-      { id: 'c20', urgency: '出发前准备', city: '瑞士装备', title: '收藏五山摄像头、离线票证与防风保暖/防滑鞋/手套/墨镜/防晒霜', detail: '离线保存电子机票、酒店订单与 STP 电子票。', status: '待准备', url: 'https://gornergrat.roundshot.com/' },
+      { id: 'c13', urgency: '高优先级 · 尽早', city: '瑞士住宿', title: '预订苏黎世 HB 附近酒店（2/20–2/21，1晚）', detail: '距站≤500m、双人房、免费取消、确认周日免费存两箱（参考 ¥1,000–1,600）。', status: '待预订' },
+      { id: 'c15', urgency: '高优先级 · 新酒店定后', city: '瑞士住宿', title: '确认原卢塞恩 Hotel Luzernerhof 取消政策', detail: '当前状态：计划取消，等待苏黎世酒店确认。', status: '计划取消' },
+      { id: 'c16', urgency: '高优先级 · 尽早预约', city: '瑞士景点', title: '购买瑞士莲巧克力博物馆门票（2/21 14:00）', detail: '学生 CHF 15/人（双人 30）或成人 17/人（双人 34），核实学生证资格。', status: '待购买', url: 'https://www.lindt-home-of-chocolate.com/' },
+      { id: 'c17', urgency: '高优先级 · 2027/1/19–2/7', city: '瑞士通票', title: '检查 SBB 八折促销并购买连续 6 日 STP（1成人+1青年）', detail: '预期促销 CHF 544（原价 681），启用 2/17–2/22。', status: '待购买', url: 'https://int-www.sbb.ch/de/angebote/swiss-travel-pass' },
+      { id: 'c18', urgency: '中优先级 · 2/10前后', city: '瑞士交通', title: '核验两段游船（2/17 图恩湖、2/20 卢塞恩湖）及 2/20 普通铁路班次', detail: '重点核对 2/17 15:34、2/20 07:04 PE82、卢塞恩→Arth-Goldau、R81/R82 及 14:49 游船。', status: '待核实', url: 'https://www.sbb.ch/en' },
+      { id: 'c19', urgency: '中优先级 · 2/16–2/18', city: '瑞士山地', title: '查看少女峰天气及山顶摄像头，决定 D2/D3 是否互换并购补票', detail: '补票参考 CHF 302.40/双人，可选座 CHF 20。', status: '待购买', url: 'https://www.jungfrau.ch/' },
+      { id: 'c20', urgency: '高优先级 · 2/19 晚', city: '瑞士住宿', title: '确认因特拉肯酒店 D4 06:15 提前退房、结账与打包早餐', detail: '提前结清住宿税、确认钥匙归还，无法打包则提前买面包。', status: '待确认', url: 'https://harderminerva.com/' },
+      { id: 'c21', urgency: '出发前', city: '全程准备', title: '离线保存所有电子票据与酒店订单', detail: '含 TGV、STP、少女峰、瑞士莲及返程航班 EK86/EK304。', status: '待准备' },
       { id: 'c14', urgency: '已落实 ✓', city: '全程跨城交通', title: '国际机票、OUIGO(¥619)、TO4631(¥1,273)、TGV Lyria一等座(¥742)', detail: '已购跨城交通双人合计 ¥2,634，不计入三城预算；请将所有电子票离线保存。', status: '已购', defaultChecked: true }
     ];
 
@@ -2588,64 +2534,60 @@
     }
 
     const SWISS_ALL_MARKERS = [
-      // Stations & Hotels
-      { name: 'Basel SBB', type: 'station', lat: 47.5474, lng: 7.5896, time: '2/17 10:26', note: '铁路换乘节点', q: 'Basel SBB railway station' },
-      { name: 'Visp Bahnhof', type: 'station', lat: 46.2940, lng: 7.8815, time: '2/17', note: '采尔马特换乘站', q: 'Visp railway station' },
-      { name: 'Spiez Bahnhof', type: 'station', lat: 46.6864, lng: 7.6806, time: '2/17 & 2/19', note: '湖岸与换乘节点', q: 'Spiez railway station' },
+      { name: 'Basel SBB', type: 'station', lat: 47.5474, lng: 7.5896, time: '2/17 10:26', note: 'TGV 抵达换乘', q: 'Basel SBB railway station' },
       { name: 'Interlaken West', type: 'station', lat: 46.6824, lng: 7.8505, time: '2/17–2/19', note: '近酒店车站', q: 'Interlaken West station' },
-      { name: 'Interlaken Ost', type: 'station', lat: 46.6906, lng: 7.8689, time: '2/18–2/20', note: '少女峰/景观车起点（寄存 CHF 24）', q: 'Interlaken Ost station' },
-      { name: 'Hotel Harder Minerva', type: 'hotel', lat: 46.6852, lng: 7.8525, time: '2/17–2/20 (3晚)', note: '已付 ¥2,326.74 · 晚到确认', q: 'Hotel Harder Minerva Interlaken' },
-      { name: 'Luzern Bahnhof', type: 'station', lat: 47.0502, lng: 8.3102, time: '2/20–2/21', note: '卢塞恩枢纽站', q: 'Lucerne railway station' },
-      { name: 'Hotel Luzernerhof', type: 'hotel', lat: 47.0543, lng: 8.3103, time: '2/20–2/21 (1晚)', note: '已付 ¥729.57', q: 'Hotel Luzernerhof Lucerne' },
-      { name: 'Arth-Goldau Bahnhof', type: 'station', lat: 47.0488, lng: 8.5494, time: '2/21 09:00', note: '瑞吉山换乘（L柜尺寸风险）', q: 'Arth-Goldau railway station' },
-      { name: 'Zürich HB', type: 'station', lat: 47.3779, lng: 8.5402, time: '2/21 14:00', note: '苏黎世枢纽（寄存预留 CHF 29）', q: 'Zurich HB railway station' },
-      { name: 'Zürich Airport (ZRH)', type: 'station', lat: 47.4582, lng: 8.5555, time: '2/21 18:45', note: 'EK86 21:50 起飞返沪', q: 'Zurich Airport' },
-      // Zermatt
-      { name: 'Zermatt 采尔马特', type: 'mountain', lat: 46.0207, lng: 7.7491, time: '2/17 14:15', note: '行李寄存 CHF 26', q: 'Zermatt Switzerland' },
-      { name: 'Gornergrat 戈尔内格拉特', type: 'mountain', lat: 45.9835, lng: 7.7847, time: '2/17 15:21', note: '马特洪峰/冰川 · 往返 CHF 102', q: 'Gornergrat Switzerland' },
-      // Jungfrau Region
-      { name: 'Grindelwald Terminal', type: 'station', lat: 46.6249, lng: 8.0211, time: '2/18 09:00', note: '艾格快线起点', q: 'Grindelwald Terminal Switzerland' },
-      { name: 'Eigergletscher', type: 'station', lat: 46.5781, lng: 7.9741, time: '2/18 09:30', note: '艾格冰川换乘齿轨', q: 'Eigergletscher Switzerland' },
-      { name: 'Jungfraujoch 少女峰山口', type: 'mountain', lat: 46.5475, lng: 7.9854, time: '2/18 10:10', note: '3454m · 折扣票 CHF 302.4', q: 'Jungfraujoch Switzerland' },
-      { name: 'Sphinx Observatory 斯芬克斯观景台', type: 'mountain', lat: 46.5476, lng: 7.9849, time: '2/18 上午', note: '360° 全景露台', q: 'Sphinx Observatory Jungfraujoch' },
-      { name: 'Ice Palace 冰宫', type: 'mountain', lat: 46.5469, lng: 7.9828, time: '2/18 上午', note: '万年冰川冰宫', q: 'Ice Palace Jungfraujoch' },
-      { name: 'Kleine Scheidegg', type: 'station', lat: 46.5852, lng: 7.9609, time: '2/18 12:50', note: '午餐观景与换乘', q: 'Kleine Scheidegg Switzerland' },
-      { name: 'Wengen 文根', type: 'city', lat: 46.6054, lng: 7.9219, time: '2/18 14:15', note: '无车阳光露台山村', q: 'Wengen Switzerland' },
-      { name: 'Lauterbrunnen 劳特布龙嫩', type: 'city', lat: 46.5977, lng: 7.9078, time: '2/18 15:15 & 2/19', note: '瀑布镇枢纽', q: 'Lauterbrunnen Switzerland' },
-      { name: 'Staubbach Falls 施陶河瀑布', type: 'lake', lat: 46.5898, lng: 7.9056, time: '2/18 15:30', note: '免费打卡', q: 'Staubbach Falls Lauterbrunnen' },
-      // Schilthorn & Lake Thun
-      { name: 'Stechelberg LSMS', type: 'station', lat: 46.5567, lng: 7.9032, time: '2/19 07:47', note: '雪朗峰缆车起点', q: 'Stechelberg Schilthornbahn' },
-      { name: 'Mürren 米伦', type: 'city', lat: 46.5594, lng: 7.8927, time: '2/19 11:00', note: '悬崖木屋村', q: 'Murren Switzerland' },
-      { name: 'Birg（Skyline/Thrill Walk）', type: 'mountain', lat: 46.5564, lng: 7.8576, time: '2/19 10:00', note: '留足 40–45 分钟 · 免费', q: 'Birg Schilthorn Switzerland' },
-      { name: 'Schilthorn 雪朗峰 / Piz Gloria', type: 'mountain', lat: 46.5572, lng: 7.8352, time: '2/19 09:00', note: '007 旋转餐厅 · CHF 91.4', q: 'Schilthorn Piz Gloria Switzerland' },
-      { name: 'Interlaken West See 码头', type: 'lake', lat: 46.6828, lng: 7.8482, time: '2/19 13:30', note: '14:10 图恩湖游船（STP免费）', q: 'Interlaken West See ferry' },
-      { name: 'Lake Thun 图恩湖', type: 'lake', lat: 46.6889, lng: 7.7372, time: '2/19 14:10–16:20', note: 'BLS 定期游船 STP 免费', q: 'Lake Thun Switzerland' },
-      { name: 'Spiez Castle 施皮茨城堡', type: 'city', lat: 46.6894, lng: 7.6873, time: '2/19 15:32', note: '船上远眺 / 备选下船', q: 'Spiez Castle Switzerland' },
-      { name: 'Thun Castle & Old Town 图恩', type: 'city', lat: 46.7591, lng: 7.6290, time: '2/19 16:30', note: '老城、阿勒河、城堡外观', q: 'Thun Castle Switzerland' },
-      // First, Brienz, Lungern
-      { name: 'Grindelwald 村庄站', type: 'station', lat: 46.6244, lng: 8.0338, time: '2/20 07:40', note: 'First 缆车方向下车站', q: 'Grindelwald railway station' },
-      { name: 'Grindelwald First View', type: 'mountain', lat: 46.6606, lng: 8.0537, time: '2/20 08:30', note: '缆车 CHF 76/双人', q: 'Grindelwald First Switzerland' },
-      { name: 'First Cliff Walk 悬崖步道', type: 'mountain', lat: 46.6598, lng: 8.0518, time: '2/20 09:00', note: '核实冬季开放时间', q: 'First Cliff Walk Grindelwald' },
-      { name: 'Lake Brienz 布里恩茨湖', type: 'lake', lat: 46.7544, lng: 8.0376, time: '2/20 12:25', note: '寄存预留 CHF 28', q: 'Lake Brienz Switzerland' },
-      { name: 'Brunngasse 木屋街', type: 'city', lat: 46.7548, lng: 8.0342, time: '2/20 12:40', note: '欧洲最美街道之一', q: 'Brunngasse Brienz Switzerland' },
-      { name: 'Lungern / Lake Lungern 龙疆湖', type: 'lake', lat: 46.7875, lng: 8.1592, time: '2/20 14:04', note: '寄存预留 CHF 24', q: 'Lake Lungern Switzerland' },
-      // Lucerne
-      { name: 'Lake Lucerne 卢塞恩湖', type: 'lake', lat: 47.0505, lng: 8.3160, time: '2/20 晚', note: '湖畔夜景（已取消游船）', q: 'Lake Lucerne Switzerland' },
-      { name: 'Chapel Bridge 卡佩尔廊桥', type: 'city', lat: 47.0516, lng: 8.3075, time: '2/20 16:30', note: '欧洲最古老木桥', q: 'Chapel Bridge Lucerne' },
-      { name: 'Water Tower 水塔', type: 'city', lat: 47.0512, lng: 8.3073, time: '2/20 16:35', note: '廊桥八角水塔', q: 'Water Tower Lucerne' },
-      { name: 'Jesuit Church 耶稣会教堂', type: 'city', lat: 47.0506, lng: 8.3052, time: '2/20 16:55', note: '罗伊斯河畔巴洛克教堂', q: 'Jesuit Church Lucerne' },
-      { name: 'Spreuer Bridge 施普洛伊尔桥', type: 'city', lat: 47.0522, lng: 8.3018, time: '2/20 17:10', note: '死亡之舞木板画', q: 'Spreuer Bridge Lucerne' },
-      { name: 'Lion Monument 狮子纪念碑', type: 'city', lat: 47.0584, lng: 8.3106, time: '2/20 18:00', note: '免费参观', q: 'Lion Monument Lucerne' },
-      { name: 'Glacier Garden 冰川公园（可选）', type: 'city', lat: 47.0593, lng: 8.3104, time: '2/20 可选', note: '可选不默认购票', q: 'Glacier Garden Lucerne' },
-      // Rigi & Zurich
-      { name: 'Rigi Kulm 瑞吉山顶', type: 'mountain', lat: 47.0567, lng: 8.4853, time: '2/21 10:34', note: 'STP 免费覆盖齿轨', q: 'Rigi Kulm Switzerland' },
-      { name: 'ETH Zürich Zentrum', type: 'city', lat: 47.3763, lng: 8.5477, time: '2/21 14:20', note: '主楼外观为主', q: 'ETH Zurich Zentrum' },
-      { name: 'Polyterrasse 观景台', type: 'city', lat: 47.3764, lng: 8.5484, time: '2/21 14:50', note: '免费俯瞰老城', q: 'Polyterrasse ETH Zurich' },
-      { name: 'Grossmünster 大教堂', type: 'city', lat: 47.3701, lng: 8.5441, time: '2/21 15:45', note: '双塔地标', q: 'Grossmunster Zurich' },
-      { name: 'Bürkliplatz & Lake Zurich', type: 'lake', lat: 47.3666, lng: 8.5414, time: '2/21 16:10', note: '苏黎世湖畔广场', q: 'Burkliplatz Zurich' },
-      { name: 'Lindenhof 山顶公园', type: 'city', lat: 47.3730, lng: 8.5409, time: '2/21 16:40', note: '老城观景点', q: 'Lindenhof Zurich' },
-      { name: 'Bahnhofstrasse 班霍夫大街', type: 'city', lat: 47.3718, lng: 8.5385, time: '2/21 17:10', note: '周日以观光为主', q: 'Bahnhofstrasse Zurich' }
+      { name: 'Interlaken Ost', type: 'station', lat: 46.6906, lng: 7.8689, time: '2/18–2/20', note: '少女峰/PE82起点', q: 'Interlaken Ost station' },
+      { name: 'Hotel Harder Minerva', type: 'hotel', lat: 46.6852, lng: 7.8525, time: '2/17–2/20 (3晚)', note: '已订（¥2,326.74）', q: 'Hotel Harder Minerva Interlaken' },
+      { name: 'Spiez 施皮茨城堡与湖湾', type: 'lake', lat: 46.6894, lng: 7.6873, time: '2/17 14:00', note: '冬季仅外观', q: 'Spiez Castle Switzerland' },
+      { name: 'Lake Thun 图恩湖游船', type: 'lake', lat: 46.6889, lng: 7.7372, time: '2/17 15:34', note: 'STP覆盖（班次待核）', q: 'Lake Thun Switzerland' },
+      { name: 'Thun 图恩老城与城堡', type: 'city', lat: 46.7591, lng: 7.6290, time: '2/17 16:20', note: '阿勒河与城堡外观', q: 'Thun Castle Switzerland' },
+      { name: 'Grindelwald Terminal', type: 'station', lat: 46.6249, lng: 8.0211, time: '2/18 08:40', note: 'Eiger Express 起点', q: 'Grindelwald Terminal Switzerland' },
+      { name: 'Eigergletscher', type: 'station', lat: 46.5781, lng: 7.9741, time: '2/18 09:20', note: '换乘齿轨', q: 'Eigergletscher Switzerland' },
+      { name: 'Jungfraujoch 少女峰', type: 'mountain', lat: 46.5475, lng: 7.9854, time: '2/18 10:15', note: '3454m · 补票约302.40', q: 'Jungfraujoch Switzerland' },
+      { name: 'Kleine Scheidegg', type: 'station', lat: 46.5852, lng: 7.9609, time: '2/18 13:30', note: '下山换乘', q: 'Kleine Scheidegg Switzerland' },
+      { name: 'Wengen 文根', type: 'city', lat: 46.6054, lng: 7.9219, time: '2/18 14:30', note: '无汽车山村深度游', q: 'Wengen Switzerland' },
+      { name: 'Grütschalp 高山铁路', type: 'station', lat: 46.5972, lng: 7.8980, time: '2/19 08:50', note: 'STP全免', q: 'Grutschalp Switzerland' },
+      { name: 'Mürren 米伦', type: 'city', lat: 46.5594, lng: 7.8927, time: '2/19 09:15', note: '无汽车山村深度游', q: 'Murren Switzerland' },
+      { name: 'Stechelberg', type: 'station', lat: 46.5567, lng: 7.9032, time: '2/19 11:45', note: '141路公交衔接', q: 'Stechelberg Switzerland' },
+      { name: 'Staubbachfall 施陶巴赫瀑布', type: 'lake', lat: 46.5898, lng: 7.9056, time: '2/19 13:00', note: '冬季可能结冰', q: 'Staubbach Falls Lauterbrunnen' },
+      { name: 'Grindelwald 小镇车站 & 梦幻山坡', type: 'city', lat: 46.6244, lng: 8.0338, time: '2/19 15:15', note: '区分 Terminal 站', q: 'Grindelwald village Switzerland' },
+      { name: 'Lake Brienz 布里恩茨湖(列车远眺)', type: 'lake', lat: 46.7260, lng: 7.9680, time: '2/20 PE82', note: '不下车欣赏', q: 'Lake Brienz Switzerland' },
+      { name: 'Lake Lungern 龙疆湖(列车远眺)', type: 'lake', lat: 46.7875, lng: 8.1592, time: '2/20 PE82', note: '不下车欣赏', q: 'Lake Lungern Switzerland' },
+      { name: 'Lake Sarnen 萨尔嫩湖(列车远眺)', type: 'lake', lat: 46.8630, lng: 8.2100, time: '2/20 PE82', note: '不下车欣赏', q: 'Lake Sarnen Switzerland' },
+      { name: 'Luzern Bahnhof（寄存 CHF 40）', type: 'station', lat: 47.0502, lng: 8.3102, time: '2/20 08:55', note: '全程唯一付费寄存', q: 'Lucerne railway station' },
+      { name: 'Arth-Goldau RB', type: 'station', lat: 47.0488, lng: 8.5494, time: '2/20 10:55', note: '蓝色齿轨 R81 上山', q: 'Arth-Goldau RB station' },
+      { name: 'Rigi Kulm 瑞吉山顶', type: 'mountain', lat: 47.0567, lng: 8.4853, time: '2/20 11:34', note: '1798m · STP全免', q: 'Rigi Kulm Switzerland' },
+      { name: 'Vitznau（R82下山→游船）', type: 'station', lat: 47.0094, lng: 8.4832, time: '2/20 14:40', note: '14:49 卢塞恩湖游船', q: 'Vitznau ferry pier Switzerland' },
+      { name: 'Lake Lucerne 卢塞恩湖游船', type: 'lake', lat: 47.0220, lng: 8.3950, time: '2/20 14:49', note: 'STP全免（班次待核）', q: 'Lake Lucerne Switzerland' },
+      { name: '卡佩尔廊桥 / 狮子碑 / 老城', type: 'city', lat: 47.0516, lng: 8.3075, time: '2/20 15:50', note: '卢塞恩老城傍晚与夜景', q: 'Chapel Bridge Lucerne' },
+      { name: 'Zürich HB & 待订酒店', type: 'hotel', lat: 47.3779, lng: 8.5402, time: '2/20晚–2/21', note: '距HB≤500m · 预算¥1,300', q: 'Zurich HB railway station' },
+      { name: 'ETH 苏黎世联邦理工 & Polyterrasse', type: 'city', lat: 47.3764, lng: 8.5479, time: '2/21 09:30', note: 'Polybahn 上山', q: 'ETH Zurich Polyterrasse' },
+      { name: 'Grossmünster / Niederdorf / 林登霍夫', type: 'city', lat: 47.3701, lng: 8.5441, time: '2/21 10:30', note: '老城步行线', q: 'Grossmunster Zurich' },
+      { name: 'Lindt 瑞士莲巧克力博物馆', type: 'city', lat: 47.3220, lng: 8.5477, time: '2/21 14:00', note: '建议预约 · 学生CHF 30', q: 'Lindt Home of Chocolate Kilchberg' },
+      { name: 'Zürich Airport (ZRH)', type: 'station', lat: 47.4582, lng: 8.5555, time: '2/21 17:45', note: 'EK86 21:50 起飞', q: 'Zurich Airport' }
     ];
+
+    function showRigiLoopMap() {
+      if (!map) return;
+      dayLayerGroup.clearLayers();
+      const loop = [
+        { name: '1. Luzern 站（存包 CHF 40）', lat: 47.0502, lng: 8.3102, c: '#4F46E5', t: '08:55 抵 / 10:00 发' },
+        { name: '2. Arth-Goldau RB（蓝线 R81）', lat: 47.0488, lng: 8.5494, c: '#2563EB', t: '10:55 上山' },
+        { name: '3. Rigi Kulm 瑞吉山顶', lat: 47.0567, lng: 8.4853, c: '#0F766E', t: '11:34–13:45 / 14:00 红线 R82 下山' },
+        { name: '4. Vitznau 码头（游船）', lat: 47.0094, lng: 8.4832, c: '#DC2626', t: '14:40 抵 / 14:49 开船' },
+        { name: '5. Luzern 码头与老城', lat: 47.0516, lng: 8.3075, c: '#0284C7', t: '15:47 抵 / 15:50–19:15' }
+      ];
+      loop.forEach(p => {
+        const icon = L.divIcon({ className: '', html: `<div class="custom-pin" style="background:${p.c};width:26px;height:26px;font-size:11px;border-width:2px;">${p.name[0]}</div>`, iconSize: [26,26], iconAnchor: [13,13] });
+        L.marker([p.lat, p.lng], { icon }).bindPopup(`<b>${p.name}</b><br/><span style="font-size:11px;color:#475569;">${p.t}</span>`).addTo(dayLayerGroup);
+      });
+      L.polyline([[47.0502,8.3102],[47.0488,8.5494]], { color: '#4F46E5', weight: 3.5, dashArray: '6,6' }).addTo(dayLayerGroup);
+      L.polyline([[47.0488,8.5494],[47.0567,8.4853]], { color: '#2563EB', weight: 4 }).addTo(dayLayerGroup);
+      L.polyline([[47.0567,8.4853],[47.0094,8.4832]], { color: '#DC2626', weight: 4 }).addTo(dayLayerGroup);
+      L.polyline([[47.0094,8.4832],[47.0220,8.3950],[47.0502,8.3102]], { color: '#0284C7', weight: 3.5, dashArray: '8,6' }).addTo(dayLayerGroup);
+      map.fitBounds(L.latLngBounds(loop.map(x => [x.lat, x.lng])), { padding: [50,50] });
+      showToast('已显示 D4 瑞吉山经典环线专题图（蓝上 R81 / 红下 R82 / 游船返程 · 示意线路）');
+    }
 
     function fitAllTripBounds() {
       if (!map) return;
@@ -2971,105 +2913,89 @@
       recalcSwiss();
     }
 
-    let swissLocker = 160;
+    let lindtMode = 'student';
 
-    function setSwissLocker(val) {
-      swissLocker = val;
+    function setLindtMode(mode) {
+      lindtMode = mode;
       recalcSwiss();
-    }
-
-    function getThreeCityTotalEUR() {
-      const fBcn = Number(document.getElementById('rngFoodBcn')?.value ?? 150);
-      const fMad = Number(document.getElementById('rngFoodMad')?.value ?? 150);
-      const fPar = Number(document.getElementById('rngFoodPar')?.value ?? 240);
-      const fast = document.getElementById('chkDisneyFast')?.checked ? 40 : 0;
-      const shop = document.getElementById('chkDisneyShop')?.checked ? 50 : 0;
-      const madTickets = madridMode === 'match' ? 235 : 109;
-      return (177 + 33.66 + fBcn) + (madTickets + 19.80 + fMad) + (186 + 60.40 + fPar + fast + shop);
     }
 
     function recalcSwiss() {
       const promo = document.getElementById('chkStpPromo').checked;
-      const dailyFood = Number(document.getElementById('rngSwissFood').value);
+      const adults = Math.max(0, Number(document.getElementById('inpStpAdult').value) || 0);
+      const youths = Math.max(0, Number(document.getElementById('inpStpYouth').value) || 0);
       const reserveSeat = document.getElementById('chkJungfrauSeat').checked;
-      const lucerneSeat = document.getElementById('chkLucerneSeat')?.checked ? 24 : 0;
+      const dailyFood = Number(document.getElementById('rngSwissFood').value) || 120;
+      const lockerCost = Number(document.getElementById('inpSwissLocker').value) || 0;
+      const zurichHotelCNY = Number(document.getElementById('inpZurichHotel').value) || 0;
       const exchangeRate = Number(document.getElementById('inpChfRate').value) || 7.8;
 
-      const passCost = promo ? 544 : 681;
-      const mountainCost = 571.8; // Gornergrat 102 + Jungfraujoch 302.4 + Schilthorn 91.4 + First 76
+      const adultPrice = promo ? 319 : 399;
+      const youthPrice = promo ? 225 : 282;
+      const passCost = adults * adultPrice + youths * youthPrice;
+      const jungfrauCost = 302.40;
+      const seatCost = reserveSeat ? 20 : 0;
+      const lindtCost = lindtMode === 'student' ? 30 : 34;
       const foodCost = dailyFood * 5;
-      const cityTax = 35;
-      const miscellaneous = 70;
-      const reservationCost = (reserveSeat ? 20 : 0) + lucerneSeat;
-      const hotelPaidCNY = 3056; // Interlaken 2326.74 + Lucerne 729.57
 
-      const additionalCHF = passCost + mountainCost + foodCost + swissLocker + cityTax + miscellaneous + reservationCost;
-      const additionalCNY = additionalCHF * exchangeRate;
-      const totalCNY = additionalCNY + hotelPaidCNY;
+      const totalCHF = passCost + jungfrauCost + seatCost + lindtCost + lockerCost + foodCost;
+      const totalCNY = totalCHF * exchangeRate + zurichHotelCNY;
       const perPersonCNY = totalCNY / 2;
 
       document.getElementById('lblStpCost').textContent = `CHF ${passCost}`;
       document.getElementById('lblSwissDailyFood').textContent = `CHF ${dailyFood} / 天（共 ${foodCost}）`;
 
-      document.querySelectorAll('.swiss-locker-btn').forEach(btn => {
-        const active = Number(btn.dataset.val) === swissLocker;
+      document.querySelectorAll('.lindt-btn').forEach(btn => {
+        const active = btn.dataset.mode === lindtMode;
         btn.className = active
-          ? 'swiss-locker-btn py-2 rounded-xl border text-xs font-bold transition bg-teal-600 text-white border-teal-600 shadow-sm'
-          : 'swiss-locker-btn py-2 rounded-xl border text-xs font-bold transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+          ? 'lindt-btn py-2 rounded-xl border text-xs font-bold transition bg-teal-600 text-white border-teal-600 shadow-sm'
+          : 'lindt-btn py-2 rounded-xl border text-xs font-bold transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
       });
 
       document.getElementById('swissVerdictCard').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${promo ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'} mb-2">
-              <i class="fa-solid fa-ticket"></i> ${promo ? 'STP 八折促销模式（待确认上线）' : 'STP 原价兜底模式（CHF 681）'}
+              <i class="fa-solid fa-ticket"></i> ${promo ? '6日 STP 八折促销（待购买确认）' : '6日 STP 常规原价兜底'}
             </div>
             <h3 class="text-lg font-bold text-slate-900">
-              瑞士双人总预算约 ¥${Math.round(totalCNY).toLocaleString('en-US')}（人均约 ¥${Math.round(perPersonCNY).toLocaleString('en-US')}）
+              瑞士双人新增预算：CHF ${totalCHF.toFixed(2)} ＋ 苏黎世酒店 ¥${zurichHotelCNY.toLocaleString('en-US')}
             </h3>
             <p class="text-xs text-slate-600 mt-1">
-              后续新增消费 <b>CHF ${additionalCHF.toFixed(1)}</b> ≈ <b>¥${Math.round(additionalCNY).toLocaleString('en-US')}</b> ＋ 已付酒店参考 <b>¥3,056</b>（不含国际机票与已购 TGV）。
+              折合人民币总计 <b>¥${totalCNY.toFixed(2)}</b>（人均 <b>¥${perPersonCNY.toFixed(2)}</b>）。不含已购国际机票、TGV 与已付因特拉肯酒店。
             </p>
           </div>
           <div class="flex gap-2.5 shrink-0">
             <div class="px-3.5 py-2.5 rounded-xl bg-teal-600 text-white text-center min-w-[104px]">
-              <div class="text-[10px] opacity-85">后续新增</div>
-              <div class="text-lg font-bold">¥${Math.round(additionalCNY).toLocaleString('en-US')}</div>
+              <div class="text-[10px] opacity-85">CHF 境内</div>
+              <div class="text-lg font-bold">${totalCHF.toFixed(1)}</div>
             </div>
-            <div class="px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-center min-w-[104px]">
-              <div class="text-[10px] opacity-85">含酒店总计</div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-center min-w-[110px]">
+              <div class="text-[10px] opacity-85">人民币总计</div>
               <div class="text-lg font-bold">¥${Math.round(totalCNY).toLocaleString('en-US')}</div>
             </div>
           </div>
         </div>
       `;
 
-      // Europe Grand Total (dynamically reads live 3-city budget!)
       const threeCityEUR = getThreeCityTotalEUR();
-      const threeCityCNY = threeCityEUR * 8;
-      const intercityCNY = 2634; // OUIGO 619 + TO4631 1273 + TGV 742
-      const grandEuropeCNY = threeCityCNY + totalCNY + intercityCNY;
+      const grandEuropeCNY = threeCityEUR * 8 + totalCNY + 2634;
       document.getElementById('europeGrandCard').innerHTML = `
         <div>
-          <div class="text-[11px] text-slate-300">欧洲全程双人参考总计（前三城实时 €${threeCityEUR.toFixed(2)} + 瑞士 V3.0 + 已购跨城 ¥2,634）</div>
-          <div class="text-xl font-bold mt-0.5">≈ ¥${Math.round(grandEuropeCNY).toLocaleString('en-US')} <span class="text-xs font-normal text-slate-300">（不含国际机票、西法酒店与已购迪士尼票）</span></div>
+          <div class="text-[11px] text-slate-300">欧洲全程双人参考（前三城实时 €${threeCityEUR.toFixed(2)} + 瑞士 V5.2.1 + 已购跨城 ¥2,634）</div>
+          <div class="text-xl font-bold mt-0.5">≈ ¥${Math.round(grandEuropeCNY).toLocaleString('en-US')} <span class="text-xs font-normal text-slate-300">（不含国际机票、已付西法及因特拉肯酒店、迪士尼票）</span></div>
         </div>
         <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold shrink-0">实时全联动</span>
       `;
 
       const rows = [
-        { name: promo ? 'STP 连续6日二等座（成人319 + 青年225）' : 'STP 连续6日二等座（原价 成人399 + 青年282）', note: promo ? '计划购买 · 促销待确认' : '原价兜底', val: `CHF ${passCost}` },
-        { name: 'Gornergrat 戈尔内格拉特往返', note: 'STP 折扣 · 待核实', val: 'CHF 102.0' },
-        { name: 'Jungfraujoch 少女峰折扣票（Interlaken Ost 出发 33% 折）', note: 'STP 折扣 · 2027冬季价', val: 'CHF 302.4' },
-        { name: 'Schilthorn 雪朗峰折扣票', note: 'STP 折扣 · 待核实', val: 'CHF 91.4' },
-        { name: 'Grindelwald First 缆车', note: 'STP 折扣 · 待核实', val: 'CHF 76.0' },
-        { name: 'Rigi 瑞吉山 + 图恩湖游船 + 普通铁路公交', note: 'STP 覆盖', val: 'CHF 0' },
-        { name: `五天餐饮（CHF ${dailyFood}/天 × 5）`, note: 'Coop/Migros + 餐厅', val: `CHF ${foodCost}` },
-        { name: '行李寄存预留（6 站保守档）', note: '单站费用浮动', val: `CHF ${swissLocker}` },
-        { name: '住宿税预估 + 其他杂费', note: '35 + 70', val: 'CHF 105' },
-        { name: '少女峰可选座位预约', note: reserveSeat ? '已预留（2月不强制）' : '未预留', val: `CHF ${reserveSeat ? 20 : 0}` },
-        { name: 'Luzern–Interlaken Express 冬季可选座位预约', note: lucerneSeat ? '已预留（CHF 12/人）' : '未预留（可选）', val: `CHF ${lucerneSeat}` },
-        { name: '已付酒店房费参考（因特拉肯3晚 + 卢塞恩1晚）', note: '已支付 · 不入新增', val: '¥3,056' }
+        { name: `6日 STP（${adults}成人×${adultPrice} + ${youths}青年×${youthPrice}）`, note: promo ? '待购买 · 八折促销' : '常规原价', val: `CHF ${passCost.toFixed(2)}` },
+        { name: '少女峰往返补票（D2）', note: 'STP 折扣估算 · 待核实', val: 'CHF 302.40' },
+        { name: '少女峰可选座位预约', note: reserveSeat ? 'CHF 10/人 · 已计入' : '未预约（可选）', val: `CHF ${seatCost.toFixed(2)}` },
+        { name: `瑞士莲巧克力博物馆（${lindtMode === 'student' ? '学生票' : '成人票'}）`, note: 'D5 建议约 14:00', val: `CHF ${lindtCost.toFixed(2)}` },
+        { name: '卢塞恩火车站行李寄存（D4 唯一付费）', note: '约 10h20m 保守估算', val: `CHF ${lockerCost.toFixed(2)}` },
+        { name: `5 天双人餐饮（CHF ${dailyFood}/天）`, note: '默认 120×5=600', val: `CHF ${foodCost.toFixed(2)}` },
+        { name: '苏黎世 HB 附近酒店（1晚待订）', note: '参考 ¥1,000–1,600', val: `¥${zurichHotelCNY.toLocaleString('en-US')}` }
       ];
 
       document.getElementById('swissTableBody').innerHTML = rows.map(r => `
@@ -3082,9 +3008,9 @@
 
       document.getElementById('swissTableFoot').innerHTML = `
         <tr>
-          <td class="py-3 px-4 text-slate-900">后续新增：CHF ${additionalCHF.toFixed(1)} (≈¥${Math.round(additionalCNY).toLocaleString('en-US')})</td>
-          <td class="py-3 px-3 text-slate-500">人均 ¥${Math.round(perPersonCNY).toLocaleString('en-US')}</td>
-          <td class="py-3 px-4 text-right text-teal-800 text-sm">总计 ¥${Math.round(totalCNY).toLocaleString('en-US')}</td>
+          <td class="py-3 px-4 text-slate-900">瑞士境内合计：CHF ${totalCHF.toFixed(2)}（汇率 ${exchangeRate}）</td>
+          <td class="py-3 px-3 text-slate-500">人均 ¥${perPersonCNY.toFixed(2)}</td>
+          <td class="py-3 px-4 text-right text-teal-800 text-sm">¥${totalCNY.toFixed(2)}</td>
         </tr>
       `;
     }
