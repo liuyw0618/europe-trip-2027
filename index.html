@@ -1038,11 +1038,59 @@
             transitToNext: { mode: '步行前往加泰罗尼亚广场', duration: '约15分钟', tight: false }
           },
           {
-            time: '18:00 – 21:00', name: '加泰罗尼亚广场 → 巴塞罗那凯旋门 → 大教堂外观 → 哥特区/叹息桥 → 兰布拉大道 → 桂尔宫外观 → 皇家广场晚餐', type: 'sight',
+            time: '18:00 – 18:15', name: '加泰罗尼亚广场 (Plaça de Catalunya)', type: 'sight',
+            lat: 41.3870, lng: 2.1700, img: 'Barcelona_Plaza_Catalunya.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Placa+de+Catalunya+Barcelona',
+            desc: '巴塞罗那新老城枢纽广场，连接格拉西亚大道、兰布拉大道与老城区。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约10分钟', tight: false }
+          },
+          {
+            time: '18:20 – 18:40', name: '巴塞罗那凯旋门 (Arc de Triomf)', type: 'sight',
+            lat: 41.3910, lng: 2.1806,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Arc+de+Triomf+Barcelona',
+            desc: '为 1888 年世界博览会建造的红砖摩尔风格纪念门，傍晚亮灯极具特色。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约12分钟', tight: false }
+          },
+          {
+            time: '19:00 – 19:12', name: '巴塞罗那大教堂外观 (Barcelona Cathedral)', type: 'sight',
             lat: 41.3840, lng: 2.1762, img: 'Barcelona_Cathedral_Saint_Eulalia.jpg',
-            gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Casa+Batllo+Barcelona&destination=Placa+Reial+Barcelona&waypoints=Placa+de+Catalunya|Arc+de+Triomf+Barcelona|Barcelona+Cathedral|Pont+del+Bisbe|Palau+Guell&travelmode=walking',
-            desc: '18:00 加泰罗尼亚广场 → 18:20 凯旋门 → 19:00 大教堂外观 → 19:15 哥特区/叹息桥 → 19:35 兰布拉大道 → 19:50 <b>桂尔宫外观（免费不入内）</b> → 20:00 皇家广场晚餐。老城区注意手机与背包安全！',
-            tags: ['全线免费步行', '防扒注意'],
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Barcelona+Cathedral',
+            desc: '哥特式主教座堂正立面夜景，仅参观外观。',
+            tags: ['外观免费'],
+            transitToNext: { mode: '步行', duration: '约3分钟', tight: false }
+          },
+          {
+            time: '19:15 – 19:30', name: '哥特区与叹息桥 (Pont del Bisbe)', type: 'sight',
+            lat: 41.3834, lng: 2.1767,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Pont+del+Bisbe+Barcelona',
+            desc: '穿梭中世纪窄巷，打卡著名新哥特式天桥“叹息桥”。注意随身手机与背包安全！',
+            tags: ['免费', '防扒注意'],
+            transitToNext: { mode: '步行', duration: '约6分钟', tight: false }
+          },
+          {
+            time: '19:35 – 19:48', name: '兰布拉大道 (La Rambla)', type: 'sight',
+            lat: 41.3809, lng: 2.1734, img: 'La_Rambla,_Barcelona.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=La+Rambla+Barcelona',
+            desc: '巴塞罗那最具代表性的林荫步行街，人流密集注意随身财物。',
+            tags: ['免费', '防扒注意'],
+            transitToNext: { mode: '步行', duration: '约3分钟', tight: false }
+          },
+          {
+            time: '19:50 – 19:58', name: '桂尔宫外观 (Palau Güell)', type: 'sight',
+            lat: 41.3789, lng: 2.1743, img: 'Palau_Güell,_Barcelona.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Palau+Guell+Barcelona',
+            desc: '高迪早期世界遗产作品，本次仅看外观，不购买内部门票。',
+            tags: ['外观免费'],
+            transitToNext: { mode: '步行', duration: '约3分钟', tight: false }
+          },
+          {
+            time: '20:00 – 21:00', name: '皇家广场与晚餐 (Plaça Reial)', type: 'sight',
+            lat: 41.3800, lng: 2.1753,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Placa+Reial+Barcelona',
+            desc: '棕榈树与高迪路灯环绕的古典拱廊广场，安排老城晚餐。',
+            tags: ['晚餐自费'],
             transitToNext: { mode: '地铁 L3 + L5 返回 Hostal Sans（22:30 睡）', duration: '21:00–21:30（约30分钟）', tight: false }
           }
         ]
@@ -1070,11 +1118,19 @@
             transitToNext: { mode: '地铁 L5 回酒店拿行李 (11:45–12:00) → L5 至 Sants 站', duration: '11:20–12:20（共60分钟）', tight: true }
           },
           {
-            time: '13:24 – 16:26', name: 'OUIGO 06530：Barcelona Sants → Madrid Atocha', type: 'train',
+            time: '12:20 – 13:24', name: '巴塞罗那圣徒火车站 (Barcelona Sants)', type: 'train',
             lat: 41.3792, lng: 2.1401,
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Barcelona+Sants+railway+station',
-            desc: '12:20–12:45 午餐候车，12:54 办理登车，13:24 发车（Plus 票已购，¥619/双人，不计入三城预算）。16:26 抵 Madrid Atocha。',
+            desc: '12:20–12:45 午餐候车，12:54 办理登车，13:24 乘坐已购 OUIGO 06530（Plus，¥619/双人，不计入三城预算）出发。',
             tags: ['已购高铁 Plus', '12:54登车'],
+            transitToNext: { mode: 'OUIGO 06530 高铁直达马德里', duration: '13:24–16:26（3h02m）', tight: false }
+          },
+          {
+            time: '16:26 – 16:50', name: '马德里阿托查火车站 (Madrid Atocha)', type: 'train',
+            lat: 40.4065, lng: -3.6908,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Madrid+Atocha+railway+station',
+            desc: '16:26 抵达马德里高铁总站，16:40–16:50 在站内购买 Tarjeta Multi (€2.50) + Metrobús 十次票 (€7.30)。',
+            tags: ['购交通卡 €9.80'],
             transitToNext: { mode: '地铁 L1 (Pinar de Chamartín) Atocha → Antón Martín (消耗2次)', duration: '16:50–17:10 + 步行5分钟', tight: false }
           },
           {
@@ -1086,11 +1142,59 @@
             transitToNext: { mode: '步行', duration: '约10分钟', tight: false }
           },
           {
-            time: '17:40 – 21:30', name: '太阳门 → 马约尔广场 → 圣米格尔市场 → 阿穆德纳主教座堂/王宫外观 → 东方广场 → 格兰大道晚餐', type: 'sight',
+            time: '17:40 – 18:00', name: '太阳门广场 (Puerta del Sol)', type: 'sight',
             lat: 40.4169, lng: -3.7035, img: 'Puerta_del_Sol_(Madrid)_10.jpg',
-            gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Hostal+Alfaro+Madrid&destination=Hostal+Alfaro+Madrid&waypoints=Puerta+del+Sol+Madrid|Plaza+Mayor+Madrid|Mercado+de+San+Miguel+Madrid|Catedral+de+la+Almudena|Royal+Palace+of+Madrid|Plaza+de+Oriente+Madrid|Metropolis+Building+Madrid&travelmode=walking',
-            desc: '17:40 太阳门 → 18:10 马约尔广场 → 18:35 圣米格尔市场 → 19:10 阿穆德纳主教座堂外观 → 19:25 王宫外观 → 19:40 东方广场 → 20:15 格兰大道/大都会大厦晚餐 → 21:30 步行回酒店。',
-            tags: ['免费步行闭环', '大都会大厦夜景']
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Puerta+del+Sol+Madrid',
+            desc: '马德里城市心脏与西班牙公路“零公里”起点，打卡熊与草莓树雕像。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约10分钟', tight: false }
+          },
+          {
+            time: '18:10 – 18:30', name: '马约尔广场 (Plaza Mayor)', type: 'sight',
+            lat: 40.4155, lng: -3.7074, img: 'Madrid,_Plaza_Mayor,_2016,_(02).jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Plaza+Mayor+Madrid',
+            desc: '17 世纪宏伟矩形拱廊广场，四周红砖立面围绕，晚间亮灯氛围古朴典雅。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约3分钟', tight: false }
+          },
+          {
+            time: '18:35 – 19:00', name: '圣米格尔市场 (Mercado de San Miguel)', type: 'sight',
+            lat: 40.4154, lng: -3.7090, img: 'Mercado_de_San_Miguel_2025.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Mercado+de+San+Miguel+Madrid',
+            desc: '百年铁艺玻璃美食市场，免费进入，可品尝火腿、海鲜 Tapas 小吃。',
+            tags: ['免费进入'],
+            transitToNext: { mode: '步行', duration: '约10分钟', tight: false }
+          },
+          {
+            time: '19:10 – 19:25', name: '阿穆德纳主教座堂外观 (Catedral de la Almudena)', type: 'sight',
+            lat: 40.4156, lng: -3.7145,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Catedral+de+la+Almudena+Madrid',
+            desc: '位于马德里王宫正南侧的主教座堂，傍晚拍摄外观。',
+            tags: ['外观免费'],
+            transitToNext: { mode: '步行', duration: '约2分钟', tight: false }
+          },
+          {
+            time: '19:25 – 19:40', name: '马德里王宫外观 (Royal Palace)', type: 'sight',
+            lat: 40.4180, lng: -3.7143, img: 'Palacio_Real_de_Madrid.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Royal+Palace+of+Madrid',
+            desc: '先欣赏王宫夜间灯光外观（内部参观安排在次日 2/13 上午）。',
+            tags: ['外观免费'],
+            transitToNext: { mode: '步行', duration: '约3分钟', tight: false }
+          },
+          {
+            time: '19:40 – 20:00', name: '东方广场 (Plaza de Oriente)', type: 'sight',
+            lat: 40.4181, lng: -3.7121,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Plaza+de+Oriente+Madrid',
+            desc: '正对马德里王宫东立面的对称雕塑广场，夜景全景极佳。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约15分钟', tight: false }
+          },
+          {
+            time: '20:15 – 21:30', name: '格兰大道与大都会大厦晚餐 (Gran Vía / Metrópolis)', type: 'sight',
+            lat: 40.4189, lng: -3.6976, img: 'GRAN_VIA_MADRID_(ESPAÑA).JPG',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Metropolis+Building+Gran+Via+Madrid',
+            desc: '打卡大都会大厦（Metrópolis）地标夜景并在格兰大道周边晚餐，21:30 步行返回 Hostal Alfaro。',
+            tags: ['晚餐自费', '夜景地标']
           }
         ]
       },
@@ -1126,11 +1230,35 @@
             transitToNext: { mode: '步行进入丽池公园', duration: '约15分钟', tight: false }
           },
           {
-            time: '16:00 – 17:15', name: '水晶宫外观 → 丽池大湖 → 阿尔卡拉门 → 西贝莱斯广场', type: 'sight',
+            time: '16:00 – 16:15', name: '水晶宫外观 (Palacio de Cristal)', type: 'sight',
+            lat: 40.4136, lng: -3.6820,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Palacio+de+Cristal+Madrid',
+            desc: '丽池公园内标志性玻璃铁艺建筑（维修情况出发前待核实，仅看外观）。',
+            tags: ['外观免费', '维修待核'],
+            transitToNext: { mode: '步行', duration: '约5分钟', tight: false }
+          },
+          {
+            time: '16:20 – 16:40', name: '丽池公园大湖 (Estanque Grande del Retiro)', type: 'sight',
+            lat: 40.4173, lng: -3.6844,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Estanque+Grande+del+Retiro+Madrid',
+            desc: '阿方索十二世纪念碑倒映湖中，马德里最经典的午后散步机位。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约5分钟', tight: false }
+          },
+          {
+            time: '16:45 – 16:55', name: '阿尔卡拉门 (Puerta de Alcalá)', type: 'sight',
             lat: 40.4200, lng: -3.6887, img: 'Puerta_de_Alcalá_y_Parque_del_Retiro.jpg',
-            gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Museo+del+Prado&destination=Plaza+de+Cibeles&waypoints=Palacio+de+Cristal+Madrid|Estanque+Grande+del+Retiro|Puerta+de+Alcala&travelmode=walking',
-            desc: '16:00 水晶宫外观（维修情况出发前待核实）→ 16:20 丽池公园大湖 → 16:45 阿尔卡拉门 → 17:00 西贝莱斯广场。',
-            tags: ['免费步行', '水晶宫维修待核'],
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Puerta+de+Alcala+Madrid',
+            desc: '丽池公园西北角的新古典主义凯旋门地标。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约5分钟', tight: false }
+          },
+          {
+            time: '17:00 – 17:15', name: '西贝莱斯广场 (Plaza de Cibeles)', type: 'sight',
+            lat: 40.4193, lng: -3.6931,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Plaza+de+Cibeles+Madrid',
+            desc: '宏伟的西贝莱斯宫与喷泉广场，也是皇马传统夺冠庆典地。',
+            tags: ['免费'],
             transitToNext: { mode: '27路公交 Cibeles 72号站 → Lima-Bernabéu 42号站 (消耗2次)', duration: '17:15–17:50（25–35分钟）', tight: false }
           },
           {
@@ -1158,11 +1286,19 @@
         restaurants: ['r-par-1', 'r-par-2'],
         stops: [
           {
-            time: '05:10 – 11:05', name: 'N27 机场快线 → TO4631：MAD T2 → 巴黎奥利 ORY', type: 'flight',
+            time: '05:25 – 09:05', name: '马德里巴拉哈斯机场 T2 (MAD)', type: 'flight',
+            lat: 40.4983, lng: -3.5676,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Adolfo+Suarez+Madrid-Barajas+Airport+Terminal+2',
+            desc: '04:45 起床，05:10 酒店退房步行至 Cibeles 乘 <b>N27 机场快线</b>（€10/双人，<b>06:00 熔断直接打车</b>）。06:15–06:30 抵 T2 值机托运 25kg 行李，09:05 起飞。',
+            tags: ['已购航班 TO4631', '含25kg托运', 'N27 €10/双人'],
+            transitToNext: { mode: 'Transavia TO4631 航班', duration: '09:05–11:05（2小时）', tight: false }
+          },
+          {
+            time: '11:05 – 12:10', name: '巴黎奥利机场 (ORY)', type: 'flight',
             lat: 48.7262, lng: 2.3652,
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Paris+Orly+Airport',
-            desc: '04:45 起床，05:25 抵 Cibeles 乘 N27（双人 €10，非接触支付，06:00 熔断打车），06:15–06:30 抵 T2 值机托运 25kg 行李，09:05 起飞 → 11:05 抵奥利。',
-            tags: ['已购航班 TO4631', '含25kg托运', 'N27 €10/双人'],
+            desc: '11:05–11:55 入境与领取行李，11:55–12:10 购买 Navigo Easy 实体卡与车票。',
+            tags: ['购 Navigo Easy 卡'],
             transitToNext: { mode: '183路 → Thiais-Orly 换 M14 → Gare de Lyon 换 M1 → Bastille', duration: '12:10–13:20（约70分钟）', tight: false }
           },
           {
@@ -1183,20 +1319,84 @@
             transitToNext: { mode: '步行（西岱岛）', duration: '约10分钟', tight: false }
           },
           {
-            time: '15:50 – 17:55', name: '11. 巴黎圣母院 → 新桥 → 卢浮宫金字塔 → 杜乐丽花园 → 协和广场', type: 'sight',
+            time: '15:50 – 16:35', name: '11. 巴黎圣母院 (Notre-Dame de Paris)', type: 'sight',
             lat: 48.8530, lng: 2.3499, img: 'Notre-Dame_de_Paris_2013-07-24.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Notre-Dame+Cathedral+Paris',
             officialUrl: 'https://resa.notredamedeparis.fr/en/reservationindividuelle/tickets',
-            desc: '15:50–16:35 巴黎圣母院（免费，需关注官方提前预约名额）→ 16:45 新桥 → 17:10 卢浮宫玻璃金字塔外观 → 17:15 杜乐丽花园 → 17:40 协和广场。',
-            tags: ['圣母院免费需关注预约', '体力不足可跳过后半'],
-            transitToNext: { mode: '地铁 M1 / 步行', duration: '约15分钟', tight: false }
+            desc: '免费参观，需提前关注官方免费预约名额。',
+            tags: ['免费需关注预约'],
+            transitToNext: { mode: '步行', duration: '约10分钟', tight: false }
           },
           {
-            time: '18:10 – 19:30', name: '凯旋门外观 → 香街 → 特罗卡德罗 (19:00 闪灯) → 耶拿桥 → 铁塔外观', type: 'sight',
+            time: '16:45 – 16:55', name: '新桥 (Pont Neuf)', type: 'sight',
+            lat: 48.8571, lng: 2.3414, img: 'Pont_Neuf_Seine_Paris.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Pont+Neuf+Paris',
+            desc: '巴黎现存最古老的石拱桥，横跨西岱岛西端。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行沿塞纳河右岸', duration: '约10分钟', tight: false }
+          },
+          {
+            time: '17:10 – 17:15', name: '卢浮宫玻璃金字塔外观 (Louvre Pyramid)', type: 'sight',
+            lat: 48.8606, lng: 2.3376, img: 'Louvre_at_dusk.JPG',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Louvre+Pyramid+Paris',
+            desc: '蓝调时刻拍摄庭院倒影（入内参观安排在次日 2/15 上午；低体力可跳过）。',
+            tags: ['外观免费', '低体力可跳过'],
+            transitToNext: { mode: '步行', duration: '约5分钟', tight: false }
+          },
+          {
+            time: '17:15 – 17:35', name: '杜乐丽花园 (Jardin des Tuileries)', type: 'sight',
+            lat: 48.8635, lng: 2.3275,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Tuileries+Garden+Paris',
+            desc: '连接卢浮宫与协和广场的皇家古典花园（低体力可跳过）。',
+            tags: ['免费', '低体力可跳过'],
+            transitToNext: { mode: '步行', duration: '约5分钟', tight: false }
+          },
+          {
+            time: '17:40 – 17:55', name: '协和广场 (Place de la Concorde)', type: 'sight',
+            lat: 48.8656, lng: 2.3212,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Place+de+la+Concorde+Paris',
+            desc: '巴黎最大广场，矗立卢克索方尖碑（低体力可跳过）。',
+            tags: ['免费', '低体力可跳过'],
+            transitToNext: { mode: '地铁 M1', duration: '约15分钟', tight: false }
+          },
+          {
+            time: '18:10 – 18:25', name: '凯旋门外观 (Arc de Triomphe)', type: 'sight',
+            lat: 48.8738, lng: 2.2950, img: 'Arc_Triomphe.jpg',
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Arc+de+Triomphe+Paris',
+            desc: '戴高乐广场中央的宏伟纪念碑，仅外观打卡（低体力可跳过）。',
+            tags: ['外观免费', '低体力可跳过'],
+            transitToNext: { mode: '步行', duration: '约2分钟', tight: false }
+          },
+          {
+            time: '18:25 – 18:30', name: '香榭丽舍大街 (Champs-Élysées)', type: 'sight',
+            lat: 48.8712, lng: 2.3036,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Champs-Elysees+Paris',
+            desc: '巴黎最具象征意义的林荫大道（低体力可跳过）。',
+            tags: ['免费', '低体力可跳过'],
+            transitToNext: { mode: '地铁 M6 前往特罗卡德罗', duration: '18:30–18:50（约20分钟）', tight: false }
+          },
+          {
+            time: '18:50 – 19:10', name: '特罗卡德罗广场（19:00 铁塔闪灯）', type: 'sight',
             lat: 48.8620, lng: 2.2886, img: 'Paris_Eiffel_Tower_from_Trocadero.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Trocadero+Eiffel+Tower+Viewpoint+Paris',
-            desc: '18:10 凯旋门/香街外观 → 18:30 乘 M6 前往特罗卡德罗 → <b>19:00 埃菲尔铁塔整点闪灯</b> → 耶拿桥 → 铁塔外观（<b>不登顶、不购票</b>）。19:30–19:50 简餐。',
-            tags: ['取消铁塔登顶', '19:00整点闪灯'],
+            desc: '正对埃菲尔铁塔的最佳全景平台，锁定 <b>19:00 整点 5 分钟闪灯</b>！',
+            tags: ['免费', '19:00整点闪灯'],
+            transitToNext: { mode: '步行下阶梯', duration: '约5分钟', tight: false }
+          },
+          {
+            time: '19:10 – 19:20', name: '耶拿桥 (Pont d\'Iéna)', type: 'sight',
+            lat: 48.8599, lng: 2.2922,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Pont+d+Iena+Paris',
+            desc: '横跨塞纳河直抵埃菲尔铁塔脚下的石拱桥。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约2分钟', tight: false }
+          },
+          {
+            time: '19:20 – 19:30', name: '埃菲尔铁塔外观（取消登顶）', type: 'sight',
+            lat: 48.8584, lng: 2.2945,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Eiffel+Tower+Paris',
+            desc: '铁塔脚下近距离仰望夜景外观；<b>不安排登顶，不购二层/顶层门票</b>。19:30–19:50 附近简餐。',
+            tags: ['取消铁塔登顶', '外观免费'],
             transitToNext: { mode: '步行前往 Port de la Bourdonnais 码头', duration: '19:50–20:15（排队登船）', tight: false }
           },
           {
@@ -1231,6 +1431,14 @@
             transitToNext: { mode: '13:00–13:30 步行经皇家宫殿花园（免费衔接）', duration: '约30分钟', tight: false }
           },
           {
+            time: '13:00 – 13:25', name: '皇家宫殿花园 (Jardin du Palais-Royal)', type: 'sight',
+            lat: 48.8648, lng: 2.3376,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Palais-Royal+Garden+Paris',
+            desc: '卢浮宫北侧紧邻的静谧古典拱廊花园，作为前往歌剧院的优雅步行衔接。',
+            tags: ['免费衔接'],
+            transitToNext: { mode: '步行', duration: '约10分钟', tight: false }
+          },
+          {
             time: '13:30 – 14:30', name: '14. 巴黎加尼叶歌剧院 (Palais Garnier)', type: 'sight',
             lat: 48.8720, lng: 2.3316, img: 'Facade_opera_Garnier.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Palais+Garnier+Paris',
@@ -1248,11 +1456,35 @@
             transitToNext: { mode: '步行至 Trinité 乘 M12 → Abbesses', duration: '15:40–16:00（约20分钟）', tight: false }
           },
           {
-            time: '16:00 – 18:00', name: '16. 爱墙 → 17. 小丘广场 → 18. 圣心大教堂（红磨坊可选）', type: 'sight',
+            time: '16:00 – 16:15', name: '16. 爱墙 (Le Mur des Je t\'aime)', type: 'sight',
+            lat: 48.8848, lng: 2.3385, img: "Le_mur_des_je_t'aime,_Place_des_Abbesses,_Montmartre,_Paris_(the_plaque_with_the_je_t'aime_in_311_languages).jpg",
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Wall+of+Love+Montmartre+Paris',
+            desc: '位于阿贝斯广场街心花园，用 250 多种语言写满“我爱你”，寻找中文“我爱你”。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行上山坡道', duration: '约10分钟', tight: false }
+          },
+          {
+            time: '16:35 – 17:00', name: '17. 小丘广场 (Place du Tertre)', type: 'sight',
+            lat: 48.8865, lng: 2.3408,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Place+du+Tertre+Montmartre+Paris',
+            desc: '蒙马特山顶著名的画家聚集地与复古咖啡街区。',
+            tags: ['免费'],
+            transitToNext: { mode: '步行', duration: '约4分钟', tight: false }
+          },
+          {
+            time: '17:05 – 18:00', name: '18. 圣心大教堂 (Sacré-Cœur)', type: 'sight',
             lat: 48.8867, lng: 2.3431, img: 'Sacré_Coeur_Façade_1.jpg',
-            gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Wall+of+Love+Paris&destination=Sacre+Coeur+Paris&waypoints=Place+du+Tertre+Paris&travelmode=walking',
-            desc: '16:00 爱墙（寻找中文“我爱你”）→ 16:35 小丘广场 → 17:05 圣心大教堂免费参观内部（<b>不登穹顶</b>）。红磨坊外观为可选弹性点。18:15–19:30 晚餐（推荐山脚 Bouillon Pigalle）。',
-            tags: ['全程免费', '19:30 M12+M1回酒店']
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Sacre-Coeur+Basilica+Paris',
+            desc: '免费参观教堂内部（<b>不购买穹顶登高票</b>），台阶前俯瞰巴黎黄昏全景。',
+            tags: ['免费不登穹顶', '防手绳党'],
+            transitToNext: { mode: '步行下山（可选绕行红磨坊外观）', duration: '约12分钟', tight: false }
+          },
+          {
+            time: '18:10（可选）', name: '红磨坊外观 (Moulin Rouge) [弹性打卡]', type: 'sight',
+            lat: 48.8841, lng: 2.3322,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Moulin+Rouge+Paris',
+            desc: '蒙马特山脚红色风车地标外观打卡，不增加购票项目。随后前往附近 Bouillon Pigalle 晚餐，19:30 M12+M1 返回酒店。',
+            tags: ['可选外观', '19:30 M12+M1回酒店']
           }
         ]
       },
@@ -1270,11 +1502,19 @@
         restaurants: ['r-par-2', 'r-par-1'],
         stops: [
           {
-            time: '07:50 – 09:15', name: 'Gare de Lyon → RER A 往返迪士尼站', type: 'train',
+            time: '07:50 – 08:00', name: '巴黎里昂站 (Paris Gare de Lyon)', type: 'train',
             lat: 48.8443, lng: 2.3744,
-            gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Paris+Gare+de+Lyon&destination=Marne-la-Vallee+Chessy&travelmode=transit',
-            desc: '07:30 酒店出发，07:50 抵里昂站，乘 RER A（Marne-la-Vallée–Chessy 方向，双人单程 €5.20 / 往返 €10.40）。08:40–08:50 抵园安检，暂定 09:30 入园。',
-            tags: ['往返 €10.40/双人', '核查末班RER A'],
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Paris+Gare+de+Lyon',
+            desc: '07:30 酒店出发，07:50 抵里昂站乘坐 RER A（往 Marne-la-Vallée–Chessy 方向，双人单程 €5.20 / 往返 €10.40）。',
+            tags: ['往返 €10.40/双人'],
+            transitToNext: { mode: 'RER A 直达终点站', duration: '08:00–08:45（约45分钟）', tight: false }
+          },
+          {
+            time: '08:45 – 09:15', name: 'Marne-la-Vallée–Chessy 迪士尼车站', type: 'train',
+            lat: 48.8698, lng: 2.7825,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=Marne-la-Vallee+Chessy+station',
+            desc: '出站即达迪士尼双园安检口。23:00 左右在此乘 RER A 返回里昂站（注意核查末班车时间）。',
+            tags: ['核查末班RER A'],
             transitToNext: { mode: '出站步行入园', duration: '约5分钟', tight: false }
           },
           {
