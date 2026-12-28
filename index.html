@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 欧洲三国互动行程表 · 西班牙 · 法国 · 瑞士</title>
+  <title>2027 欧洲三国互动行程表 V5.4 · 西班牙 · 法国 · 瑞士</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -113,7 +113,9 @@
           <div>
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">2027 欧洲三国冬日之旅</h1>
             <p class="text-xs text-slate-500 flex items-center flex-wrap gap-x-2 gap-y-0.5">
-              <span><i class="fa-regular fa-calendar mr-1"></i>2027/02/10 – 02/21（2/22 抵沪）</span>
+              <span><i class="fa-regular fa-calendar mr-1"></i>2027/02/10 – 02/22（2/23 回青）</span>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold">V5.4 · 2026-12-28</span>
               <span class="hidden sm:inline text-slate-300">|</span>
               <span class="text-rose-600 font-medium">西</span>·<span class="text-indigo-600 font-medium">法</span>·<span class="text-teal-600 font-medium">瑞</span>
               <span class="hidden sm:inline text-slate-300">|</span>
@@ -158,187 +160,226 @@
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto">
 
-    <!-- ==================== VIEW 0: OVERVIEW ==================== -->
+    <!-- ==================== VIEW 0: OVERVIEW (V5.4) ==================== -->
     <section id="view-overview" class="view-section hidden p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
       <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-900 rounded-2xl p-6 text-white shadow-md">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
-              <span>前三城最终执行版</span>
+              <span>V5.4 最新版 · 2026-12-28</span>
               <span class="opacity-60">·</span>
-              <span>Barcelona V3.0 · Madrid V3.1 · Paris V2.1</span>
+              <span>双人 11 晚 · 统一人民币预算</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">2027 欧洲三国旅行总览</h2>
             <p class="text-sm text-slate-200 mt-2 max-w-2xl leading-relaxed">
-              2027/02/10 – 02/21（2/22 抵沪），所有时间均为当地时间，所有预算均按<b>两位旅行者双人消费</b>计算（汇率参考 1 EUR = 8 RMB）。瑞士段（2/17–2/21）完整保留。
+              2027/02/10 – 02/21（2/22 抵沪，2/23 高铁回青岛）。所有时间均为当地时间，所有金额均按<b>两位旅行者双人合计</b>。严格区分<span class="px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-100 text-[11px] font-bold mx-0.5">已预订</span><span class="px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-100 text-[11px] font-bold mx-0.5">待购票</span><span class="px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-100 text-[11px] font-bold mx-0.5">待确认</span><span class="px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-100 text-[11px] font-bold mx-0.5">可选</span>。
             </p>
           </div>
-          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4 min-w-[230px] shrink-0">
-            <div class="text-xs text-slate-200">三城双人基础预算（实时联动）</div>
-            <div id="ovTotalEur" class="text-3xl font-bold mt-1">€1,125.86</div>
+          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4 min-w-[250px] shrink-0">
+            <div class="text-xs text-slate-200">两人全程总预算（不含购物/奢侈品）</div>
+            <div id="ovTotalRmbMain" class="text-3xl font-bold mt-1">¥44,500–46,800</div>
             <div class="flex items-center justify-between text-xs text-slate-200 mt-1.5 pt-1.5 border-t border-white/15">
-              <span id="ovTotalRmb">≈ ¥9,007</span>
-              <span id="ovModeLabel">Classic Tour 方案</span>
+              <span>建议准备 <b class="text-amber-300">¥48,000</b></span>
+              <span id="ovModeLabel">已定 ¥23,962</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3-City Version Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">🇪🇸 巴塞罗那 V3.0</span>
-              <span class="text-xs text-slate-500 font-medium">2.10–2.12</span>
-            </div>
-            <h3 class="font-bold text-slate-900">高迪五件套 · 焦糖山 · 诺坎普</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">住宿：<b>Hostal Sans</b>（Carrer d'Antoni de Capmany 82）。交通卡主推 <b>Hola Barcelona 48h</b>（旧版 T-familiar 不再作为主方案）。</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <div>
-              <div class="text-[11px] text-slate-500">双人预算</div>
-              <div class="text-lg font-bold text-rose-600">€360.66</div>
-            </div>
-            <button onclick="switchMainTab('itinerary'); selectDay(1);" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">看 2/11 行程 →</button>
-          </div>
+      <!-- 4 Key KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-emerald-700">已定订单与预计到店</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">¥23,962</div>
+          <div class="text-[11px] text-slate-500 mt-1">交通 ¥12,508 · 住宿 ¥8,513 · 签证 ¥1,712 · 迪士尼 ¥1,229</div>
         </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">🇪🇸 马德里 V3.1</span>
-              <span class="text-xs text-slate-500 font-medium">2.12–2.14</span>
-            </div>
-            <h3 class="font-bold text-slate-900">王宫 · 普拉多 · 丽池 · 伯纳乌</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">住宿：<b>Hostal Alfaro</b>（Calle Ventura de la Vega 16）。区分 <b>Classic Tour (€74)</b> 与 <b>皇马看球 (€200)</b> 两种预算，严禁混用。</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <div>
-              <div class="text-[11px] text-slate-500">双人预算</div>
-              <div id="ovMadridEur" class="text-lg font-bold text-amber-700">€278.80</div>
-            </div>
-            <button onclick="switchMainTab('itinerary'); selectDay(3);" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">看 2/13 行程 →</button>
-          </div>
+        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-amber-700">未来门票及交通预算</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">¥14,000</div>
+          <div class="text-[11px] text-slate-500 mt-1">含西法九景点 · STP · 少女峰 · 伯纳乌 · 国内高铁 · 市内公交</div>
         </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-indigo-200 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">🇫🇷 巴黎 V2.1</span>
-              <span class="text-xs text-slate-500 font-medium">2.14–2.17</span>
-            </div>
-            <h3 class="font-bold text-slate-900">卢浮宫 · 塞纳河游船 · 蒙马特 · 迪士尼</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">住宿：<b>Hôtel Bastille Secret</b>（24 Rue de la Roquette）。2/14 新增 <b>20:30 塞纳河游船</b>，<b>取消埃菲尔铁塔登顶</b>。</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <div>
-              <div class="text-[11px] text-slate-500">双人基础预算</div>
-              <div class="text-lg font-bold text-indigo-600">€486.40</div>
-            </div>
-            <button onclick="switchMainTab('itinerary'); selectDay(4);" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">看 2/14 行程 →</button>
-          </div>
+        <div class="bg-white rounded-2xl p-4 border border-indigo-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-indigo-700">餐饮预算（双人）</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">¥5,500–7,000</div>
+          <div class="text-[11px] text-slate-500 mt-1">巴黎/因特拉肯酒店已含双早</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-600">其他费用预算</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">¥1,000–1,800</div>
+          <div class="text-[11px] text-slate-500 mt-1">国内住宿 · 接驳 · 保险 · 必要寄存（卢塞恩 CHF 40）</div>
         </div>
       </div>
 
-      <!-- Travelers & Conflict Resolutions -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <h3 class="font-bold text-slate-900 text-sm mb-3"><i class="fa-solid fa-user-group text-indigo-600 mr-2"></i>旅行者信息（仅展示年龄及学生身份）</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left">
-              <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                <tr>
-                  <th class="py-2 px-3">项目</th>
-                  <th class="py-2 px-3">YAPING ZHAO</th>
-                  <th class="py-2 px-3">YUWEI LIU</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr><td class="py-2 px-3 text-slate-500">旅行时年龄</td><td class="py-2 px-3 font-semibold">25 岁</td><td class="py-2 px-3 font-semibold">24 岁</td></tr>
-                <tr><td class="py-2 px-3 text-slate-500">学历</td><td class="py-2 px-3">硕士研究生</td><td class="py-2 px-3">博士研究生</td></tr>
-                <tr><td class="py-2 px-3 text-slate-500">学生身份</td><td class="py-2 px-3">中国高校在读</td><td class="py-2 px-3">中国高校在读</td></tr>
-                <tr><td class="py-2 px-3 text-slate-500">主要优惠</td><td class="py-2 px-3 text-emerald-700 font-semibold">学生票/青年票</td><td class="py-2 px-3 text-emerald-700 font-semibold">学生票/普拉多免票</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-            <div class="font-bold text-slate-800 mb-1">已购跨城交通（不计入三城预算）</div>
-            <ul class="space-y-1">
-              <li>• 2/12 OUIGO 06530（Plus）：<b>¥619</b></li>
-              <li>• 2/14 TO4631（含 25kg 托运）：<b>¥1,273</b></li>
-              <li>• 2/17 TGV Lyria 9203（一等座）：<b>¥742</b></li>
-              <li class="pt-1 border-t border-slate-200 text-slate-900">• 跨城交通双人合计：<b>¥2,634</b>（另有国际往返机票及迪士尼双园票已购）</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <h3 class="font-bold text-slate-900 text-sm mb-3"><i class="fa-solid fa-code-compare text-amber-600 mr-2"></i>版本冲突已统一处理</h3>
-          <div class="space-y-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-              <b>1. 巴塞罗那交通卡：</b>采用 <b>Hola Barcelona 48 小时卡</b>（€16.83/人，双人 €33.66），旧版 T-familiar + 机场票（€38.70）不再作为主方案，避免重复计算。
-            </div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div><b>2. 马德里伯纳乌预算：</b>提供 <b>Classic Tour (€74)</b> 与 <b>皇马看球 (€200)</b> 切换，全站同步且禁止混用。</div>
-              <div class="flex gap-1 shrink-0">
-                <button onclick="setMadridMode('tour')" class="madrid-mode-btn px-2.5 py-1 rounded-lg border text-[11px] font-bold transition" data-mode="tour">Classic Tour</button>
-                <button onclick="setMadridMode('match')" class="madrid-mode-btn px-2.5 py-1 rounded-lg border text-[11px] font-bold transition" data-mode="match">皇马看球</button>
-              </div>
-            </div>
-            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900">
-              <b>3. 巴黎 2/14 晚间安排：</b>已增加 <b>20:30 Bateaux Parisiens 塞纳河夜间游船</b>（€36/双人），并已彻底移除埃菲尔铁塔登顶门票与行程。
-            </div>
-          </div>
-
-          <h4 class="font-bold text-slate-900 text-xs mt-4 mb-2">官方预约与查询入口</h4>
-          <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <a href="https://parkguell.barcelona/en" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-800 transition">古埃尔公园 ↗</a>
-            <a href="https://sagradafamilia.org/en" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-800 transition">圣家堂 ↗</a>
-            <a href="https://www.casabatllo.es/en/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-800 transition">巴特罗之家 ↗</a>
-            <a href="https://www.fcbarcelona.com/en/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-800 transition">诺坎普 ↗</a>
-            <a href="https://www.holabarcelona.com/en/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-800 transition">Hola BCN ↗</a>
-            <a href="https://www.tmb.cat/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-800 transition">TMB ↗</a>
-            <a href="https://tickets.patrimonionacional.es/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 transition">马德里王宫 ↗</a>
-            <a href="https://entradas.museodelprado.es/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 transition">普拉多 ↗</a>
-            <a href="https://www.realmadrid.com/en-US" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 transition">皇马官网 ↗</a>
-            <a href="https://www.emtmadrid.es/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 transition">EMT 公交 ↗</a>
-            <a href="https://www.crtm.es/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 transition">CRTM ↗</a>
-            <a href="https://www.sainte-chapelle.fr/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">圣礼拜堂 ↗</a>
-            <a href="https://resa.notredamedeparis.fr/en/reservationindividuelle/tickets" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">巴黎圣母院 ↗</a>
-            <a href="https://www.louvre.fr/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">卢浮宫 ↗</a>
-            <a href="https://www.operadeparis.fr/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">巴黎歌剧院 ↗</a>
-            <a href="https://www.bateauxparisiens.com/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">塞纳河游船 ↗</a>
-            <a href="https://www.disneylandparis.com/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">巴黎迪士尼 ↗</a>
-            <a href="https://www.iledefrance-mobilites.fr/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">IDFM 交通 ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full Accommodation & Intercity Table -->
+      <!-- 5 Hotels Table (Exact V5.4) -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-sm">
-          <i class="fa-solid fa-bed text-indigo-600 mr-2"></i>整体行程住宿与跨城衔接总表
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-hotel text-indigo-600 mr-2"></i>五家酒店与费用总表（共 11 晚 · 人民币 · 两人合计）</div>
+          <span class="text-xs text-emerald-700 font-semibold">线上 ¥7,925.81 + 到店 ¥587.47 = <b>¥8,513.28</b></span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left">
             <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
               <tr>
                 <th class="py-2.5 px-4">日期</th>
-                <th class="py-2.5 px-4">城市</th>
-                <th class="py-2.5 px-4">住宿 / 航班</th>
-                <th class="py-2.5 px-4">关键跨城交通（已购）</th>
+                <th class="py-2.5 px-3">城市</th>
+                <th class="py-2.5 px-3">酒店与房型</th>
+                <th class="py-2.5 px-3 text-right">线上房费</th>
+                <th class="py-2.5 px-3 text-right">到店费用</th>
+                <th class="py-2.5 px-3 text-right">合计</th>
+                <th class="py-2.5 px-4">回信/操作状态</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              <tr><td class="py-2.5 px-4 font-semibold">2/10（周三）</td><td class="py-2.5 px-4">上海 → 迪拜 → 巴塞罗那</td><td class="py-2.5 px-4">Hostal Sans</td><td class="py-2.5 px-4">EK305 06:15–12:05；EK187 14:20–18:55</td></tr>
-              <tr><td class="py-2.5 px-4 font-semibold">2/11（周四）</td><td class="py-2.5 px-4">巴塞罗那</td><td class="py-2.5 px-4">Hostal Sans</td><td class="py-2.5 px-4">市区（Hola BCN 48h）</td></tr>
-              <tr><td class="py-2.5 px-4 font-semibold">2/12（周五）</td><td class="py-2.5 px-4">巴塞罗那 → 马德里</td><td class="py-2.5 px-4">Hostal Alfaro</td><td class="py-2.5 px-4">OUIGO 06530（13:24–16:26，Plus，¥619）</td></tr>
-              <tr><td class="py-2.5 px-4 font-semibold">2/13（周六）</td><td class="py-2.5 px-4">马德里</td><td class="py-2.5 px-4">Hostal Alfaro</td><td class="py-2.5 px-4">市区（Metrobús 十次票）</td></tr>
-              <tr><td class="py-2.5 px-4 font-semibold">2/14（周日）</td><td class="py-2.5 px-4">马德里 → 巴黎</td><td class="py-2.5 px-4">Hôtel Bastille Secret</td><td class="py-2.5 px-4">TO4631（09:05–11:05，含25kg托运，¥1,273）</td></tr>
-              <tr><td class="py-2.5 px-4 font-semibold">2/15（周一）</td><td class="py-2.5 px-4">巴黎</td><td class="py-2.5 px-4">Hôtel Bastille Secret</td><td class="py-2.5 px-4">市区（Navigo Easy）</td></tr>
-              <tr><td class="py-2.5 px-4 font-semibold">2/16（周二）</td><td class="py-2.5 px-4">巴黎迪士尼双园</td><td class="py-2.5 px-4">Hôtel Bastille Secret</td><td class="py-2.5 px-4">RER A 往返（双园票已购）</td></tr>
-              <tr><td class="py-2.5 px-4 font-semibold">2/17–2/21</td><td class="py-2.5 px-4">瑞士 V5.2.1：施皮茨/图恩湖 → 少女峰/文根 → 三山村 → 瑞吉山/卢塞恩 → 苏黎世</td><td class="py-2.5 px-4">Hotel Harder Minerva (3晚) / ibis Zürich City West (1晚已订，¥684.27+到店CHF 7；原卢塞恩酒店可安排取消)</td><td class="py-2.5 px-4">TGV Lyria 9203（07:20–10:26，一等座已购，¥742）</td></tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold whitespace-nowrap">2.10–2.12</td>
+                <td class="py-2.5 px-3">巴塞罗那</td>
+                <td class="py-2.5 px-3 font-medium">Hostal Sans 舒适双人间</td>
+                <td class="py-2.5 px-3 text-right">¥1,030.19</td>
+                <td class="py-2.5 px-3 text-right">¥219.90</td>
+                <td class="py-2.5 px-3 text-right font-bold">¥1,250.09</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">待确认</span> 2/12 退房存包未获回信</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold whitespace-nowrap">2.12–2.14</td>
+                <td class="py-2.5 px-3">马德里</td>
+                <td class="py-2.5 px-3 font-medium">Hostal Alfaro 标准双人房</td>
+                <td class="py-2.5 px-3 text-right">¥1,713.57</td>
+                <td class="py-2.5 px-3 text-right">¥0 <span class="text-slate-400">(暂未列出)</span></td>
+                <td class="py-2.5 px-3 text-right font-bold">¥1,713.57</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">酒店已回信</span> 2/14 05:30自助退房</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold whitespace-nowrap">2.14–2.17</td>
+                <td class="py-2.5 px-3">巴黎</td>
+                <td class="py-2.5 px-3 font-medium">Hôtel Bastille Secret 高级双人房（含双早）</td>
+                <td class="py-2.5 px-3 text-right">¥2,171.04</td>
+                <td class="py-2.5 px-3 text-right">¥139.23</td>
+                <td class="py-2.5 px-3 text-right font-bold">¥2,310.27</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">酒店已回信</span> 32寸免约寄存+2/17打包早餐</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold whitespace-nowrap">2.17–2.20</td>
+                <td class="py-2.5 px-3">因特拉肯</td>
+                <td class="py-2.5 px-3 font-medium">Hotel Harder Minerva 双人房（含双早）</td>
+                <td class="py-2.5 px-3 text-right">¥2,326.74</td>
+                <td class="py-2.5 px-3 text-right">¥169.70</td>
+                <td class="py-2.5 px-3 text-right font-bold">¥2,496.44</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">部分待确认</span> 早餐盒是否收费待确认</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold whitespace-nowrap">2.20–2.21</td>
+                <td class="py-2.5 px-3">苏黎世</td>
+                <td class="py-2.5 px-3 font-medium">ibis Zurich City West 标准双人房<span class="text-slate-400">（非 budget）</span></td>
+                <td class="py-2.5 px-3 text-right">¥684.27</td>
+                <td class="py-2.5 px-3 text-right">¥58.64</td>
+                <td class="py-2.5 px-3 text-right font-bold">¥742.91</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已订含寄存</span> 2/21 支持32寸至17:30</td>
+              </tr>
+            </tbody>
+            <tfoot class="bg-slate-50 border-t-2 border-slate-200 font-bold">
+              <tr>
+                <td class="py-2.5 px-4" colspan="3">五家酒店合计（11 晚 · 2 人）</td>
+                <td class="py-2.5 px-3 text-right">¥7,925.81</td>
+                <td class="py-2.5 px-3 text-right">¥587.47</td>
+                <td class="py-2.5 px-3 text-right text-indigo-700">¥8,513.28</td>
+                <td class="py-2.5 px-4 text-[11px] font-normal text-rose-700">原卢塞恩旧单取消/退款 <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">待核实</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Hotel Service Details & Pending Status -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-envelope-open-text text-emerald-600 mr-2"></i>酒店回信确认与实际操作细则</h3>
+          <div class="text-xs space-y-2 leading-relaxed">
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <div class="flex items-center justify-between mb-1"><b>1. Hostal Sans（巴塞罗那）</b><span class="px-2 py-0.5 rounded bg-rose-200 text-rose-900 text-[10px] font-bold">回信待确认</span></div>
+              2/12 退房后寄存大行李，<b>酒店回信尚未确认</b>。备选 <b>Barcelona Sants 车站寄存</b>。务必预留时间，<b>12:54 前</b>抵达 OUIGO 检票区域。
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="flex items-center justify-between mb-1"><b>2. Hostal Alfaro（马德里）</b><span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 text-[10px] font-bold">酒店已回信确认</span></div>
+              酒店确认 2/14 <b>05:30 可自助退房</b>，钥匙留在前台即可。如需 <b>05:10</b> 离店，入住时再确认。重新核对机场巴士时间，必要时打车。
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="flex items-center justify-between mb-1"><b>3. Hôtel Bastille Secret（巴黎）</b><span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 text-[10px] font-bold">酒店已回信确认</span></div>
+              2/14 入住前可<b>免费寄存 32 寸行李，无需提前预约</b>；24 小时前台，2/17 可提前退房。早餐正常 07:00–11:30；<b>2/16 提前告知前台</b>，2/17 可免费领取两份打包早餐。
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="flex items-center justify-between mb-1"><b>4. Hotel Harder Minerva（因特拉肯）</b><span class="px-2 py-0.5 rounded bg-amber-200 text-amber-900 text-[10px] font-bold">早餐盒费用待确认</span></div>
+              2/17 入住前免费寄存行李。早餐 07:30–09:30。<b>2/19 早餐时预订次日两份早餐盒</b>并告知 2/20 提前退房（钥匙留在房间内关门离开）。<b>早餐盒是否收费仍待酒店确认，不可标免费。</b>2/20 建议 <b>06:15–06:20 离店</b>前往 <b>Interlaken Ost</b>（切勿误去 Interlaken West）。
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="flex items-center justify-between mb-1"><b>5. ibis Zurich City West（苏黎世，非 ibis budget）</b><span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 text-[10px] font-bold">已订含寄存</span></div>
+              2/21 退房后<b>免费寄存行李，支持 32 寸行李</b>，预计 <b>17:30 取回</b>后前往苏黎世机场。注意抵达当日 10:00 前在线办理入住，2/20 06:59（北京时间）前免费取消。
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2.5"><i class="fa-solid fa-plane-departure text-indigo-600 mr-2"></i>已订跨城交通（两人合计 ¥12,508）</h3>
+            <div class="space-y-1.5 text-xs text-slate-700">
+              <div class="flex justify-between py-1.5 border-b border-slate-100"><span><b>往返国际机票</b><br/><span class="text-[11px] text-slate-500">2/10 EK305/187 · 2/21 EK86 · 2/22 EK304</span></span><b class="text-slate-900 shrink-0 ml-2">¥9,874</b></div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100"><span><b>2/12 西班牙高铁</b><br/><span class="text-[11px] text-slate-500">OUIGO 06530 (13:24–16:26, Plus)</span></span><b class="text-slate-900 shrink-0 ml-2">¥619</b></div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100"><span><b>2/14 马德里→巴黎机票</b><br/><span class="text-[11px] text-slate-500">Transavia TO4631 (09:05–11:05, 含25kg)</span></span><b class="text-slate-900 shrink-0 ml-2">¥1,273</b></div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100"><span><b>2/17 巴黎→巴塞尔高铁</b><br/><span class="text-[11px] text-slate-500">TGV Lyria 9203 (07:20–10:26, 一等座)</span></span><b class="text-slate-900 shrink-0 ml-2">¥742</b></div>
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 mt-2">
+                <b>待购买 · 国内青岛↔上海高铁：</b>计划 <b>2/9 去、2/23 回</b>，预计分别 <b>1/26、2/9 开售</b>，以 12306 为准（已纳入 ¥14,000 未来预算池）。
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2"><i class="fa-solid fa-user-group text-teal-600 mr-2"></i>旅行者信息（不公开敏感证件）</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">YAPING ZHAO</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">25岁 · 硕士在读 · 学生票</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">YUWEI LIU</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">24岁 · 博士在读 · 青年/学生票</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+            <b>V5.4 重要变更：</b>巴塞罗那 2/11 加入<b>吻墙</b>（El Muro del Beso）；苏黎世 2/21 <b>已删除瑞士莲巧克力博物馆</b>及 Kilchberg；卢塞恩原旧酒店已移出住宿主表，仅保留取消/退款核实状态。
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Schedule Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-sm">
+          <i class="fa-solid fa-calendar-days text-indigo-600 mr-2"></i>V5.4 全程逐日行程与住宿总表
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-4">日期</th>
+                <th class="py-2.5 px-4">核心安排</th>
+                <th class="py-2.5 px-4">住宿 / 状态</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/9</td><td class="py-2 px-4">青岛 → 上海（高铁待购，预计 1/26 开售）</td><td class="py-2 px-4 text-slate-500">国内住宿（待订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/10</td><td class="py-2 px-4">EK305/EK187 抵巴塞罗那，入住轻量活动</td><td class="py-2 px-4">Hostal Sans（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/11</td><td class="py-2 px-4">古埃尔公园、圣家堂、巴特罗、米拉外观、<b>吻墙</b>、大教堂、叹息桥、哥特区</td><td class="py-2 px-4">Hostal Sans（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/12</td><td class="py-2 px-4">诺坎普博物馆 → 取行李(备选Sants) → 13:24 OUIGO → 马德里太阳门/马约尔</td><td class="py-2 px-4">Hostal Alfaro（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/13</td><td class="py-2 px-4">王宫、普拉多、丽池公园、伯纳乌（球赛或参观二选一，暂不写死开球时间）</td><td class="py-2 px-4">Hostal Alfaro（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/14</td><td class="py-2 px-4">05:30自助退房 → TO4631 抵巴黎 → 免费存包 → 圣礼拜堂、巴黎圣母院、塞纳河沿岸</td><td class="py-2 px-4">Hôtel Bastille Secret（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/15</td><td class="py-2 px-4">卢浮宫、歌剧院、老佛爷、蒙马特高地（铁塔外观为主，游船可选）</td><td class="py-2 px-4">Hôtel Bastille Secret（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/16</td><td class="py-2 px-4">巴黎迪士尼双园（已购）：优先 Frozen → 经典乐园 → 城堡夜秀</td><td class="py-2 px-4">Hôtel Bastille Secret（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/17</td><td class="py-2 px-4">07:20 TGV 抵巴塞尔 → 因特拉肯存包 → 施皮茨、图恩湖及图恩老城（按冬季船班）</td><td class="py-2 px-4">Hotel Harder Minerva（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/18</td><td class="py-2 px-4">少女峰（Eiger Express 上山、冰宫、斯芬克斯，经文根下山；看天气购票）</td><td class="py-2 px-4">Hotel Harder Minerva（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/19</td><td class="py-2 px-4">瑞士三村：米伦、劳特布龙嫩、格林德瓦（无 First/雪朗峰/采尔马特）</td><td class="py-2 px-4">Hotel Harder Minerva（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/20</td><td class="py-2 px-4">07:04 PE82(Ost) → 卢塞恩存包(CHF 40) → 瑞吉山 → 游船 → 老城 → 苏黎世</td><td class="py-2 px-4">ibis Zurich City West（已订）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/21</td><td class="py-2 px-4">ETH、老城、班霍夫大街、苏黎世湖（游船可选）→ 17:30 取包 → 21:50 EK86</td><td class="py-2 px-4 text-slate-500">返程航班（已购）</td></tr>
+              <tr><td class="py-2 px-4 font-semibold whitespace-nowrap">2/22–2/23</td><td class="py-2 px-4">2/22 EK304 抵上海浦东 21:05；2/23 高铁回青岛（待购，预计 2/9 开售）</td><td class="py-2 px-4 text-slate-500">返家</td></tr>
             </tbody>
           </table>
         </div>
@@ -540,7 +581,7 @@
             <i class="fa-solid fa-futbol"></i> 诺坎普球场翻新与时段优化
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Spotify Camp Nou 仍处于改造阶段，参观以<b>巴萨沉浸式博物馆 + 施工观景台</b>为主（约 1.5 小时）。因 Hostal Sans 距球场极近（地铁 L5 仅 2 站），<b>最顺路时段为 2/12（周五）上午 09:30</b>，逛完回酒店拿行李直奔 Sants 站，零回头路！
+            Spotify Camp Nou 仍处于改造阶段，参观以<b>巴萨沉浸式博物馆 + 施工观景台</b>为主（双人参考 <b>€57</b>）。<b>2/12 退房寄存酒店尚未获回信确认</b>，备选 <b>Barcelona Sants 车站寄存</b>，务必于 <b>12:54 前</b>抵达 OUIGO 检票区域。
           </p>
         </div>
 
@@ -555,10 +596,10 @@
 
         <div class="bg-white rounded-2xl p-5 border border-teal-200 shadow-sm">
           <div class="flex items-center gap-2 text-teal-700 font-bold text-sm mb-2">
-            <i class="fa-solid fa-ticket"></i> 瑞士 V5.2.1 · 6 日 STP 通票（待购买）
+            <i class="fa-solid fa-ticket"></i> 瑞士 V5.4 · 6 日 STP 通票（待购买）
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            最终方案：<b>连续 6 日二等座 Swiss Travel Pass</b>（启用 2/17–2/22）。八折促销参考价：<b>成人 CHF 319 + 青年 CHF 225 = CHF 544</b>（常规价 681），<b>尚未正式开售，保持待购买状态</b>；4日原价 vs 6日八折对比详见「瑞士通票」专页。
+            按官方 8 折 6 日二等座 Swiss Travel Pass：<b>青年 CHF 225 + 成人 CHF 319 = CHF 544（预计 ¥4,201）</b>。预计促销购买期 <b>2027/1/19–2/7</b>，2/17 启用。不采用未经验证的所谓六折渠道。
           </p>
         </div>
 
@@ -577,10 +618,10 @@
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
             务必随身携带<b>英文/国际学生证原件 + 护照</b>：<br/>
-            • <b>普拉多博物馆</b>：18–25 岁全日制学生免费！<br/>
-            • <b>巴特罗之家 / 米拉之家</b>：立减约 €6–€8<br/>
-            • <b>圣家堂</b>：约减 €2；<b>古埃尔公园</b>：无常规学生票<br/>
-            • <b>卢浮宫</b>：26 岁以下免票仅限欧盟居民，需购成人票。
+            • <b>普拉多博物馆</b>：双人 €0–15（需核实两人年龄资格，带学生证与护照）<br/>
+            • <b>巴特罗之家</b>：€46 起（学生优惠参考）；<b>马德里王宫</b>：€21.54 参考<br/>
+            • <b>圣家堂</b>：€48（青年/学生，无登塔）；<b>古埃尔公园</b>：€36<br/>
+            • <b>卢浮宫</b>：€64（26岁以下免票仅限欧盟居民）；<b>歌剧院</b>：€40（如入内）。
           </p>
         </div>
       </div>
@@ -597,26 +638,26 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2.5: 3-CITY BUDGET CALCULATOR ==================== -->
+    <!-- ==================== VIEW 2.5: UNIFIED CNY BUDGET DASHBOARD (V5.4) ==================== -->
     <section id="view-budget" class="view-section hidden p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
-      <div class="bg-gradient-to-r from-slate-900 to-indigo-900 rounded-2xl p-6 text-white shadow-md">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 rounded-2xl p-6 text-white shadow-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-semibold mb-2">汇率：1 EUR = 8 RMB</span>
-            <h2 class="text-xl sm:text-2xl font-bold">💰 前三城动态预算计算器</h2>
-            <p class="text-sm text-slate-200 mt-1">巴塞罗那 V3.0 · 马德里 V3.1 · 巴黎 V2.1（不含已购国际机票、跨城高铁 ¥2,634、酒店与迪士尼双园票）</p>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-semibold mb-2">V5.4 统一人民币预算 · 双人合计 · 不含购物/奢侈品</span>
+            <h2 class="text-xl sm:text-2xl font-bold">💰 2027 欧洲全程预算仪表盘</h2>
+            <p class="text-sm text-slate-200 mt-1">已确定订单与预计到店费用、未来门票及交通池、餐饮与其他费用统一汇总，绝不重复计费。</p>
           </div>
           <div class="bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-right shrink-0">
-            <div class="text-xs text-slate-200" id="bgTotalSubtitle">双人总预算</div>
-            <div class="text-3xl font-bold" id="bgTotalEur">€1,125.86</div>
-            <div class="text-sm text-amber-300 font-semibold" id="bgTotalRmb">≈ ¥9,007</div>
+            <div class="text-xs text-slate-200" id="bgTotalSubtitle">全程总预算（两人合计）</div>
+            <div class="text-3xl font-bold" id="bgTotalEur">¥45,662</div>
+            <div class="text-xs text-amber-300 font-semibold mt-0.5" id="bgTotalRmb">参考区间 ¥44,500–46,800 · 建议准备 ¥48,000</div>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Controls -->
-        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-2">查看口径</label>
             <div class="grid grid-cols-2 gap-2">
@@ -626,69 +667,86 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-2">马德里伯纳乌方案（二选一，禁止重复计费）</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-2">马德里伯纳乌方案（二选一 · 含在 ¥14,000 池内参考）</label>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="setMadridMode('tour')" class="madrid-mode-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition" data-mode="tour">Classic Tour (€74/双人)</button>
-              <button onclick="setMadridMode('match')" class="madrid-mode-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition" data-mode="match">皇马看球 (€200/双人)</button>
+              <button onclick="setMadridMode('tour')" class="madrid-mode-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition" data-mode="tour">球场参观 (约 ¥529)</button>
+              <button onclick="setMadridMode('match')" class="madrid-mode-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition" data-mode="match">皇马比赛 (约 ¥1,429)</button>
             </div>
-          </div>
-
-          <div class="space-y-2">
-            <label class="block text-xs font-semibold text-slate-600">巴黎迪士尼可选消费（双人）</label>
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
-              <span class="flex items-center gap-2"><input type="checkbox" id="chkDisneyFast" onchange="recalcBudget()" class="w-4 h-4 accent-indigo-600" /> <span>快速通行证（可选）</span></span>
-              <span class="font-semibold text-slate-700">+€40</span>
-            </label>
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
-              <span class="flex items-center gap-2"><input type="checkbox" id="chkDisneyShop" onchange="recalcBudget()" class="w-4 h-4 accent-indigo-600" /> <span>纪念品预算（可选）</span></span>
-              <span class="font-semibold text-slate-700">+€50</span>
-            </label>
           </div>
 
           <div class="space-y-3 pt-2 border-t border-slate-100">
-            <label class="block text-xs font-semibold text-slate-600">双人餐饮预算调节（€）</label>
             <div>
-              <div class="flex justify-between text-xs mb-1"><span>🇪🇸 巴塞罗那餐饮</span><b id="valFoodBcn">€150</b></div>
-              <input type="range" id="rngFoodBcn" min="60" max="300" step="10" value="150" oninput="recalcBudget()" class="w-full accent-rose-600" />
+              <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-700">未来门票及交通预算池</span><b id="valFuturePool" class="text-amber-700">¥14,000</b></div>
+              <input type="range" id="rngFuturePool" min="11000" max="17000" step="100" value="14000" oninput="recalcBudget()" class="w-full accent-amber-600" />
+              <div class="text-[11px] text-slate-500 mt-0.5">已含：西法九景点(¥3,000) + STP(¥4,201) + 少女峰(¥2,336) + 伯纳乌 + 国内高铁 + 市内公交，不重复累计</div>
             </div>
             <div>
-              <div class="flex justify-between text-xs mb-1"><span>🇪🇸 马德里餐饮</span><b id="valFoodMad">€150</b></div>
-              <input type="range" id="rngFoodMad" min="60" max="300" step="10" value="150" oninput="recalcBudget()" class="w-full accent-amber-600" />
+              <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-700">餐饮预算（¥5,500–7,000）</span><b id="valFoodTotal" class="text-indigo-700">¥6,300</b></div>
+              <input type="range" id="rngFoodTotal" min="5500" max="7000" step="100" value="6300" oninput="recalcBudget()" class="w-full accent-indigo-600" />
             </div>
             <div>
-              <div class="flex justify-between text-xs mb-1"><span>🇫🇷 巴黎餐饮（含迪士尼 €90）</span><b id="valFoodPar">€240</b></div>
-              <input type="range" id="rngFoodPar" min="120" max="420" step="10" value="240" oninput="recalcBudget()" class="w-full accent-indigo-600" />
+              <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-700">其他费用预算（¥1,000–1,800）</span><b id="valOtherTotal" class="text-teal-700">¥1,400</b></div>
+              <input type="range" id="rngOtherTotal" min="1000" max="1800" step="50" value="1400" oninput="recalcBudget()" class="w-full accent-teal-600" />
+              <div class="text-[11px] text-slate-500 mt-0.5">国内住宿 · 接驳 · 保险 · 必要寄存（如卢塞恩 CHF 40）；已购项目不重复计入</div>
             </div>
           </div>
 
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
-            <b>已购项目（不重复计入本表）：</b>国际往返机票、OUIGO 06530 (¥619)、TO4631 (¥1,273)、TGV Lyria (¥742)、三城酒店住宿、巴黎迪士尼双园门票 ×2。
+            <b>已确认/已定项目合计 ¥23,962.28：</b><br/>
+            • 国际及欧洲跨城交通：¥12,508.00<br/>
+            • 五家酒店（11 晚）：¥8,513.28（线上 ¥7,925.81 + 到店 ¥587.47）<br/>
+            • 申根签证（¥856×2）：¥1,712.00<br/>
+            • 巴黎迪士尼双园票（€172）：约 ¥1,229.00
           </div>
+          <button onclick="resetBudgetSliders()" class="w-full py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600">恢复 V5.4 默认值</button>
         </div>
 
-        <!-- Breakdown Table -->
+        <!-- Breakdown Tables -->
         <div class="lg:col-span-7 space-y-4">
-          <div class="grid grid-cols-3 gap-3" id="budgetCityCards"></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="budgetCityCards"></div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <h3 class="font-bold text-slate-800 text-sm">三城分类汇总明细</h3>
-              <button onclick="resetBudgetSliders()" class="text-xs text-slate-500 hover:text-indigo-600">恢复默认</button>
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-bold text-slate-800 text-sm">全程统一预算汇总（CNY）</h3>
+              <span class="text-[11px] text-slate-500">已定 vs 预算分列</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
                 <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
                   <tr>
-                    <th class="py-2.5 px-4">城市</th>
-                    <th class="py-2.5 px-3 text-right">景点门票</th>
-                    <th class="py-2.5 px-3 text-right">市内交通</th>
-                    <th class="py-2.5 px-3 text-right">餐饮</th>
-                    <th class="py-2.5 px-3 text-right">可选</th>
-                    <th class="py-2.5 px-4 text-right font-bold">小计 (EUR)</th>
+                    <th class="py-2.5 px-4">类别</th>
+                    <th class="py-2.5 px-3">状态</th>
+                    <th class="py-2.5 px-4 text-right">金额 (CNY)</th>
                   </tr>
                 </thead>
                 <tbody id="budgetTableBody" class="divide-y divide-slate-100"></tbody>
                 <tfoot id="budgetTableFoot" class="bg-slate-50 border-t-2 border-slate-200 font-bold"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-bold text-slate-800 text-sm">西法待购九项门票参考（两人合计 · 已纳入 ¥14,000 池）</h3>
+              <span class="text-xs font-semibold text-indigo-700">€358.54–373.54 · 预留 ¥3,000</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                  <tr><th class="py-2 px-4">日期</th><th class="py-2 px-3">景点</th><th class="py-2 px-3 text-right">参考价（双人）</th><th class="py-2 px-4">说明 / 官网</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="py-1.5 px-4">2.11</td><td class="py-1.5 px-3 font-medium">古埃尔公园</td><td class="py-1.5 px-3 text-right">€36</td><td class="py-1.5 px-4 text-slate-500"><a class="underline hover:text-indigo-600" href="https://parkguell.barcelona/en" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr><td class="py-1.5 px-4">2.11</td><td class="py-1.5 px-3 font-medium">圣家堂</td><td class="py-1.5 px-3 text-right">€48</td><td class="py-1.5 px-4 text-slate-500">青年/学生，无登塔 · <a class="underline hover:text-indigo-600" href="https://sagradafamilia.org/en/tickets-individuals" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr><td class="py-1.5 px-4">2.11</td><td class="py-1.5 px-3 font-medium">巴特罗之家</td><td class="py-1.5 px-3 text-right">€46 起</td><td class="py-1.5 px-4 text-slate-500">学生优惠参考 · <a class="underline hover:text-indigo-600" href="https://www.casabatllo.es/en/online-tickets/" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr><td class="py-1.5 px-4">2.12</td><td class="py-1.5 px-3 font-medium">诺坎普球场博物馆</td><td class="py-1.5 px-3 text-right">€57</td><td class="py-1.5 px-4 text-slate-500">参考价 · <a class="underline hover:text-indigo-600" href="https://www.fcbarcelona.com/en/tickets/camp-nou-experience/" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr><td class="py-1.5 px-4">2.13</td><td class="py-1.5 px-3 font-medium">马德里王宫</td><td class="py-1.5 px-3 text-right">€21.54</td><td class="py-1.5 px-4 text-slate-500">参考价 · <a class="underline hover:text-indigo-600" href="https://tickets.patrimonionacional.es/es/tickets/palacio-real-de-madrid" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr><td class="py-1.5 px-4">2.13</td><td class="py-1.5 px-3 font-medium">普拉多博物馆</td><td class="py-1.5 px-3 text-right">€0–15</td><td class="py-1.5 px-4 text-slate-500">带学生证与护照核实年龄 · <a class="underline hover:text-indigo-600" href="https://entradas.museodelprado.es/" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr><td class="py-1.5 px-4">2.14</td><td class="py-1.5 px-3 font-medium">圣礼拜堂</td><td class="py-1.5 px-3 text-right">€46</td><td class="py-1.5 px-4 text-slate-500"><a class="underline hover:text-indigo-600" href="https://www.sainte-chapelle.fr/en/visit/practical-information" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr><td class="py-1.5 px-4">2.15</td><td class="py-1.5 px-3 font-medium">卢浮宫</td><td class="py-1.5 px-3 text-right">€64</td><td class="py-1.5 px-4 text-slate-500"><a class="underline hover:text-indigo-600" href="https://www.louvre.fr/en/visit/hours-admission" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr><td class="py-1.5 px-4">2.15</td><td class="py-1.5 px-3 font-medium">巴黎歌剧院</td><td class="py-1.5 px-3 text-right">€40</td><td class="py-1.5 px-4 text-slate-500">如入内 · <a class="underline hover:text-indigo-600" href="https://www.operadeparis.fr/en/visits/palais-garnier" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                  <tr class="bg-amber-50/70"><td class="py-1.5 px-4">2.13</td><td class="py-1.5 px-3 font-medium">伯纳乌（另算·二选一）</td><td class="py-1.5 px-3 text-right font-semibold">参观 ¥529 / 看球 ¥1,429</td><td class="py-1.5 px-4 text-slate-500">不重复计费 · <a class="underline hover:text-amber-700" href="https://www.realmadrid.com/en-US" target="_blank" rel="noopener">官网 ↗</a></td></tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -713,13 +771,13 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: SWITZERLAND V5.2.1 ==================== -->
+    <!-- ==================== VIEW 4: SWITZERLAND V5.4 ==================== -->
     <section id="view-swiss" class="view-section hidden p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
       <div class="bg-gradient-to-r from-teal-900 via-teal-700 to-sky-700 rounded-2xl p-6 text-white shadow-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">瑞士 V5.2.1「双峰六湖·阿尔卑斯冬季深度游」· 2027.02.17–02.21</span>
-            <h2 class="text-xl sm:text-2xl font-bold">🇨🇭 瑞士 V5.2.1 最终执行版 · STP 与预算精算</h2>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">瑞士 V5.4 · 2027.02.17–02.21</span>
+            <h2 class="text-xl sm:text-2xl font-bold">🇨🇭 瑞士 V5.4 最终执行版 · STP 与预算精算</h2>
             <p class="text-sm text-teal-100 mt-1">
               <b>双峰：</b>少女峰 (3454m) · 瑞吉山 (1798m) ｜ <b>六湖：</b>图恩湖 · 布里恩茨湖* · 龙疆湖* · 萨尔嫩湖* · 卢塞恩湖 · 苏黎世湖
             </p>
@@ -738,17 +796,16 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-sm">
-            <i class="fa-solid fa-bed text-teal-600 mr-2"></i>住宿与原酒店状态（V5.2.1 全局更新）
+            <i class="fa-solid fa-bed text-teal-600 mr-2"></i>瑞士住宿与服务（V5.4 · 已移出原卢塞恩住宿安排）
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                <tr><th class="py-2 px-4">日期</th><th class="py-2 px-3">酒店</th><th class="py-2 px-3">状态</th><th class="py-2 px-4">备注</th></tr>
+                <tr><th class="py-2 px-4">日期</th><th class="py-2 px-3">酒店</th><th class="py-2 px-3">状态</th><th class="py-2 px-4">费用与关键服务</th></tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
-                <tr><td class="py-2 px-4 font-semibold">2/17–2/20 (3晚)</td><td class="py-2 px-3 font-medium">Hotel Harder Minerva（因特拉肯）</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已订</span></td><td class="py-2 px-4 text-slate-500">已付参考 ¥2,326.74；D4 需 06:15 提前退房</td></tr>
-                <tr><td class="py-2 px-4 font-semibold">2/20–2/21 (1晚)</td><td class="py-2 px-3 font-medium">ibis Zürich City West（Schiffbaustrasse 11）</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已订</span></td><td class="py-2 px-4 text-slate-500">在线付 ¥684.27 + 到店另付 CHF 7（02/20 06:59 北京时间前免费取消；当日 10:00 前在线办理入住；含行李寄存）</td></tr>
-                <tr class="bg-slate-50/60 text-slate-400"><td class="py-2 px-4 line-through">2/20–2/21</td><td class="py-2 px-3 line-through">Hotel Luzernerhof（卢塞恩）</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">计划取消</span></td><td class="py-2 px-4">等待苏黎世酒店确认后取消（不可标已取消）</td></tr>
+                <tr><td class="py-2 px-4 font-semibold">2/17–2/20 (3晚)</td><td class="py-2 px-3 font-medium">Hotel Harder Minerva（因特拉肯·含双早）</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已订</span></td><td class="py-2 px-4 text-slate-500">线上 ¥2,326.74 + 到店 ¥169.70 = <b>¥2,496.44</b>；早餐 07:30–09:30；2/19 订早餐盒（费用<b>待确认</b>）；2/20 06:15–06:20 离店去 <b>Interlaken Ost</b></td></tr>
+                <tr><td class="py-2 px-4 font-semibold">2/20–2/21 (1晚)</td><td class="py-2 px-3 font-medium">ibis Zurich City West（非 ibis budget）</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已订含寄存</span></td><td class="py-2 px-4 text-slate-500">线上 ¥684.27 + 到店 ¥58.64 = <b>¥742.91</b>；2/21 退房后免费存 32 寸行李至 17:30</td></tr>
               </tbody>
             </table>
           </div>
@@ -758,10 +815,10 @@
             <i class="fa-solid fa-suitcase text-sky-600 mr-2"></i>行李安排（全程仅 D4 一次付费寄存）
           </div>
           <div class="p-4 text-xs space-y-1.5 text-slate-700">
-            <div class="flex justify-between py-1 border-b border-slate-100"><span><b>2/17 (D1)</b></span><span>因特拉肯酒店寄存（免费·待确认）</span></div>
+            <div class="flex justify-between py-1 border-b border-slate-100"><span><b>2/17 (D1)</b></span><span>Hotel Harder Minerva 免费寄存（入住前）</span></div>
             <div class="flex justify-between py-1 border-b border-slate-100"><span><b>2/18–2/19 (D2–D3)</b></span><span>因特拉肯酒店房间</span></div>
             <div class="flex justify-between py-1 border-b border-slate-100"><span><b>2/20 (D4)</b></span><span class="font-bold text-rose-700">卢塞恩火车站寄存（CHF 40）</span></div>
-            <div class="flex justify-between py-1"><span><b>2/21 (D5)</b></span><span>ibis Zürich City West 行李寄存（订单含寄存）</span></div>
+            <div class="flex justify-between py-1"><span><b>2/21 (D5)</b></span><span>ibis Zurich City West 免费存 32 寸至 17:30</span></div>
             <div class="mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
               <b>卢塞恩储物柜参考：</b>XL 60个 (52.5×85.5×45.7cm, 12h CHF15–18) · XXL 30个 (52.5×85.5×94.5cm, 12h CHF18–23)。基础计费 <b>6 小时</b>，约 10h20m 超时追加费用；优先两箱共用 1 个 XXL。
               <a href="https://www.sbb.ch/en/travel-information/services-at-stations/lockers.html" target="_blank" rel="noopener" class="underline font-semibold ml-1">SBB储物柜 ↗</a>
@@ -773,7 +830,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-            <i class="fa-solid fa-sliders text-teal-600"></i> 瑞士 V5.2.1 动态预算参数
+            <i class="fa-solid fa-sliders text-teal-600"></i> 瑞士 V5.4 动态预算参数
           </h3>
 
           <label class="flex items-center justify-between p-3 rounded-xl border border-teal-200 bg-teal-50/50 cursor-pointer">
@@ -810,14 +867,6 @@
           </label>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">瑞士莲巧克力博物馆门票（双人）</label>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="setLindtMode('student')" class="lindt-btn py-2 rounded-xl border text-xs font-bold transition" data-mode="student">学生票 CHF 30 (15×2)</button>
-              <button onclick="setLindtMode('adult')" class="lindt-btn py-2 rounded-xl border text-xs font-bold transition" data-mode="adult">成人票 CHF 34 (17×2)</button>
-            </div>
-          </div>
-
-          <div>
             <div class="flex justify-between text-xs mb-1">
               <span class="font-semibold text-slate-700">双人每日餐饮（5 天）</span>
               <b id="lblSwissDailyFood" class="text-teal-700">CHF 120 / 天（共 600）</b>
@@ -847,7 +896,7 @@
           <div id="europeGrandCard" class="rounded-2xl p-4 bg-slate-900 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-sm">瑞士 V5.2.1 费用明细（双人合计）</div>
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 font-bold text-slate-800 text-sm">瑞士 V5.4 费用明细（双人合计）</div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
                 <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
@@ -889,11 +938,10 @@
             <a href="https://www.rigi.ch/en/inform/timetables" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">瑞吉山时刻表 ↗</a>
             <a href="https://www.lakelucerne.ch/en/information/timetable/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">SGV 卢塞恩湖游船 ↗</a>
             <a href="https://www.zentralbahn.ch/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">Zentralbahn 全景车 ↗</a>
-            <a href="https://www.lindt-home-of-chocolate.com/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">瑞士莲博物馆购票 ↗</a>
             <a href="https://harderminerva.com/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">因特拉肯酒店官网 ↗</a>
             <a href="https://www.meteoswiss.admin.ch/" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 font-semibold text-slate-700">MeteoSwiss 天气 ↗</a>
           </div>
-          <div class="text-[11px] text-slate-500 pt-1">最近更新：2026-12-27；标注“待确认”班次须于 2027-02-10 前后按官方冬季时刻复核。</div>
+          <div class="text-[11px] text-slate-500 pt-1">最近更新：2026-12-28（V5.4）；标注“待确认”班次须于 2027-02-10 前后按官方冬季时刻复核。</div>
         </div>
 
         <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
@@ -903,7 +951,7 @@
               <span class="text-xs text-slate-400 group-open:rotate-180 transition">▼</span>
             </summary>
             <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-2 leading-relaxed">
-              <p>以下景点<b>已从本次 V5.2.1 主线彻底移除，不计入本次任何交通、门票、行李或预算</b>：</p>
+              <p>以下景点<b>已从本次 V5.4 主线彻底移除，不计入本次任何交通、门票、行李或预算</b>：</p>
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">采尔马特 Zermatt</span>
                 <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">马特洪峰 / Gornergrat</span>
@@ -915,6 +963,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">厄希嫩湖 Oeschinensee</span>
                 <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">日内瓦湖 Lake Geneva</span>
                 <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">伯尔尼纳快车 Bernina Express</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">瑞士莲巧克力博物馆（Kilchberg）</span>
               </div>
             </div>
           </details>
@@ -1157,7 +1206,15 @@
             transitToNext: { mode: '步行', duration: '约12分钟', tight: false }
           },
           {
-            time: '19:00 – 19:12', name: '巴塞罗那大教堂外观 (Barcelona Cathedral)', type: 'sight',
+            time: '18:52 – 19:02', name: '吻墙 (El Muro del Beso · Plaça d’Isidre Nonell)', type: 'sight',
+            lat: 41.3847, lng: 2.1769,
+            gmaps: 'https://www.google.com/maps/search/?api=1&query=El+Muro+del+Beso+Placa+Isidre+Nonell+Barcelona',
+            desc: '由数千张市民摄影马赛克拼成的著名街头艺术墙，紧邻巴塞罗那大教堂，串联哥特区与叹息桥步行线。',
+            tags: ['V5.4新增', '免费打卡'],
+            transitToNext: { mode: '步行', duration: '约2分钟', tight: false }
+          },
+          {
+            time: '19:05 – 19:15', name: '巴塞罗那大教堂外观 (Barcelona Cathedral)', type: 'sight',
             lat: 41.3840, lng: 2.1762, img: 'Barcelona_Cathedral_Saint_Eulalia.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Barcelona+Cathedral',
             desc: '哥特式主教座堂正立面夜景，仅参观外观。',
@@ -1213,7 +1270,7 @@
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Hostal+Alfaro+Madrid&destination=Hostal+Alfaro+Madrid&waypoints=Puerta+del+Sol+Madrid|Plaza+Mayor+Madrid|Mercado+de+San+Miguel+Madrid|Catedral+de+la+Almudena|Royal+Palace+of+Madrid|Plaza+de+Oriente+Madrid|Metropolis+Building+Madrid&travelmode=walking',
         summary: '08:30 退房存行李，上午乘 L5 去诺坎普（Barça Immersive Tour 博物馆，不看球）；12:00 抵 Sants 站乘已购 OUIGO 06530 赴马德里；傍晚走完马德里老城经典步行闭环。',
         alerts: [
-          { type: 'tight', title: '诺坎普开放核实 & 高铁安检提醒', text: 'Spotify Camp Nou 仍处于分阶段施工中，<b>请勿将博物馆门票误当作完整球场参观</b>，需核实 2/12 实际开放区域及中国硕博学生票资格。OUIGO 12:54 登车、13:24 发车，12:20 前抵达 Sants 站预留安检。' },
+          { type: 'tight', title: '诺坎普开放核实 & 高铁安检提醒', text: 'Spotify Camp Nou 仍处于施工中（双人参考 <b>€57</b>）。<b>Hostal Sans 2/12 退房存包尚未获酒店回信确认</b>，备选 <b>Barcelona Sants 车站寄存</b>。OUIGO 12:54 登车、13:24 发车，务必于 12:54 前抵检票区。' },
           { type: 'info', title: '马德里交通卡（抵达即购）', text: '在 Atocha 站购 1 张 <b>Tarjeta Multi (€2.50) + Metrobús 十次票 (€7.30) = €9.80</b>，两人共用每次每人刷一下。首程 L1 消耗 2 次额度。' }
         ],
         restaurants: ['r-mad-1', 'r-mad-2', 'r-mad-3'],
@@ -1222,8 +1279,8 @@
             time: '08:30 – 09:10', name: 'Hostal Sans（退房寄存行李出发）', type: 'hotel',
             lat: 41.3752, lng: 2.1337,
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Sans+Barcelona',
-            desc: '07:30 起床、08:00 早餐、08:30 退房寄存行李，09:10 乘 L5 前往诺坎普。',
-            tags: ['当日起点', '退房存包'],
+            desc: '07:30 起床、08:00 早餐、08:30 退房。<b>寄存大行李酒店回信尚未确认</b>（备选 Barcelona Sants 车站寄存），09:10 乘 L5 前往诺坎普。',
+            tags: ['当日起点', '寄存待确认'],
             transitToNext: { mode: '地铁 L5 前往 Collblanc（诺坎普）', duration: '09:10–09:30（约20分钟）', tight: false }
           },
           {
@@ -1232,7 +1289,7 @@
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Spotify+Camp+Nou+Barcelona',
             officialUrl: 'https://www.fcbarcelona.com/en/tickets/camp-nou-experience/',
             desc: '09:10 从酒店乘 L5 出发，09:30 抵外围，10:00–11:00 参观 Barça Immersive Tour 博物馆（仅参观不看球），11:00–11:20 逛官方商店。',
-            tags: ['双人学生票预算 €47', '施工区域待核实'],
+            tags: ['双人参考 €57', '施工区域待核实'],
             transitToNext: { mode: '地铁 L5 回酒店拿行李 (11:45–12:00) → L5 至 Sants 站', duration: '11:20–12:20（共60分钟）', tight: true }
           },
           {
@@ -1326,14 +1383,14 @@
       },
       {
         day: 4, date: '2/13', weekday: '周六', country: 'ES', city: '马德里', version: 'Madrid V3.1',
-        title: '王宫 · 普拉多 · 丽池公园 · 伯纳乌（Tour / 看球切换）',
+        title: '王宫 · 普拉多 · 丽池公园 · 伯纳乌（看球或参观二选一）',
         hotel: 'Hostal Alfaro',
-        dailyBudget: 'Tour 方案门票 €109 / 看球方案 €235（双人）',
+        dailyBudget: '王宫€21.54 + 普拉多€0–15 + 伯纳乌（参观¥529 / 看球¥1,429 二选一）',
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Museo+del+Prado&destination=Plaza+de+Cibeles&waypoints=Palacio+de+Cristal+Madrid|Estanque+Grande+del+Retiro|Puerta+de+Alcala&travelmode=walking',
         summary: '马德里唯一完整旅行日！上午王宫、下午普拉多（13:30 预约）与丽池公园地标步行，傍晚乘 27 路公交前往伯纳乌（因地铁站可能临时关闭）。',
         alerts: [
-          { type: 'student', title: '普拉多年龄与学生资格核实', text: 'YUWEI（24岁）按未满 25 岁学生免费计算；YAPING（25岁）按成人票 €15 计算（双人共 €15）。出发前须再次核对官方年龄规则及学生证明要求。' },
-          { type: 'tight', title: '⚠️ 伯纳乌地铁站可能临时关闭 & 皇马赛程待定', text: '伯纳乌地铁站预计涉及 2027 Q1 临时关闭，优先乘 <b>27 路公交</b>（Cibeles 72号站 → Lima-Bernabéu 42号站，25–35分钟）。皇马 vs Athletic Club 暂假设 2/13 20:00 开球，<b>若改至 2/14 与航班冲突则切换为 Classic Tour</b>！' }
+          { type: 'student', title: '普拉多年龄与学生资格核实', text: '双人参考 <b>€0–15</b>，请携带有效学生证与护照，现场核实两人年龄资格。' },
+          { type: 'tight', title: '⚠️ 伯纳乌地铁站可能临时关闭 & 皇马赛程待定', text: '优先乘 <b>27 路公交</b>。<b>根据皇马官方赛程安排伯纳乌球赛（暂估¥1,429）或球场参观（约¥529），暂不写死开球时间</b>，二选一不重复计费。' }
         ],
         restaurants: ['r-mad-1', 'r-mad-2', 'r-mad-3'],
         stops: [
@@ -1430,8 +1487,8 @@
             time: '05:10', name: 'Hostal Alfaro（凌晨退房出发）', type: 'hotel',
             lat: 40.4153, lng: -3.7008,
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Hostal+Alfaro+Madrid',
-            desc: '04:45 起床，05:10 退房步行至 Cibeles 机场巴士站乘坐 N27。',
-            tags: ['当日起点', '凌晨出发'],
+            desc: '<b>酒店已确认 05:30 可自助退房（钥匙留前台）</b>；如需 05:10 离店入住时再确认。重新核对机场巴士时间，必要时打车。',
+            tags: ['当日起点', '05:30自助退房确认'],
             transitToNext: { mode: '步行至 Cibeles + N27 机场快线（06:00熔断打车）', duration: '约70分钟', tight: true }
           },
           {
@@ -1454,8 +1511,8 @@
             time: '13:20 – 14:10', name: 'Hôtel Bastille Secret 寄存行李 & 午餐', type: 'hotel',
             lat: 48.8551, lng: 2.3716,
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Bastille+Secret+Paris',
-            desc: '地址：24 Rue de la Roquette, Paris。13:20–13:35 寄存行李，13:35–14:10 附近简餐，14:10 路过巴士底广场乘 M1 至 Châtelet。',
-            tags: ['已定住宿 3晚', '近巴士底广场'],
+            desc: '地址：24 Rue de la Roquette, Paris（含双早）。<b>入住前可免费寄存 32 寸行李，无需预约</b>；24 小时前台，2/17 可提前退房。',
+            tags: ['已定3晚含双早', '32寸免约寄存'],
             transitToNext: { mode: '地铁 M1 Bastille → Châtelet', duration: '14:20–14:40（约20分钟）', tight: false }
           },
           {
@@ -1664,7 +1721,7 @@
       {
         day: 7, date: '2/16', weekday: '周二', country: 'FR', city: '巴黎迪士尼', version: 'Paris V2.1',
         title: '巴黎迪士尼双园全天 · 冰雪奇缘 · 城堡烟花秀',
-        hotel: 'Hôtel Bastille Secret',
+        hotel: 'Hôtel Bastille Secret（2/16 提前告知前台：2/17 免费领两份打包早餐）',
         dailyBudget: '门票已购！交通 RER A €10.40 + 餐饮 €90（可选速通€40/纪念品€50）',
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Paris+Gare+de+Lyon&destination=Marne-la-Vallee+Chessy&travelmode=transit',
         summary: '06:30 起床，Gare de Lyon 乘 RER A 往返迪士尼双园！上午至午后主攻第一园 Disney Adventure World（World of Frozen 优先），下午至晚间转战 Disneyland Park 观看 Disney Tales of Magic 夜间演出。',
@@ -1726,12 +1783,12 @@
         ]
       },
       {
-        day: 8, date: '2/17', weekday: '周三', country: 'CH', city: '巴黎 → 巴塞尔 → 施皮茨 → 图恩湖', version: '瑞士 V5.2.1',
+        day: 8, date: '2/17', weekday: '周三', country: 'CH', city: '巴黎 → 巴塞尔 → 施皮茨 → 图恩湖', version: '瑞士 V5.4',
         title: 'D1：TGV 抵瑞士 · 施皮茨湾与城堡外观 · 图恩湖游船 · 图恩老城',
         hotel: 'Hotel Harder Minerva（因特拉肯第 1 晚 · 已订）',
         dailyBudget: '图恩湖游船与普通铁路 STP 覆盖（新增 CHF 0 + 餐饮）',
         routeUrl: 'https://www.google.com/maps/dir/Basel+SBB,+Switzerland/Interlaken+West,+Switzerland/Spiez,+Switzerland/Spiez+Schiffstation,+Switzerland/Thun,+Switzerland/Interlaken+West,+Switzerland/',
-        summary: '<b>瑞士 V5.2.1 D1</b>：TGV Lyria 9203（已购）抵巴塞尔，经铁路直赴因特拉肯存包简餐；下午赴施皮茨漫步湖湾与城堡外观（冬季内部关闭），<b>15:34–16:20 乘 BLS 图恩湖游船（STP 覆盖，待核）</b>抵图恩老城，傍晚回因特拉肯。',
+        summary: '<b>瑞士 V5.4 D1</b>：TGV Lyria 9203（已购）抵巴塞尔，经铁路直赴因特拉肯存包简餐；下午赴施皮茨漫步湖湾与城堡外观（冬季内部关闭），<b>15:34–16:20 乘 BLS 图恩湖游船（STP 覆盖，待核）</b>抵图恩老城，傍晚回因特拉肯。',
         alerts: [
           { type: 'info', title: '施皮茨城堡冬季关闭 & 游船待核', text: '施皮茨城堡冬季内部关闭，仅外观参观。重点核实 2/17 <b>15:34–16:20 图恩湖游船</b>是否运营；若 TGV 晚点错过游船，改乘铁路游览图恩。' }
         ],
@@ -1748,8 +1805,8 @@
             time: '13:00 – 13:30', name: 'Hotel Harder Minerva（寄存行李 · 简餐）', type: 'hotel',
             lat: 46.6852, lng: 7.8525, gmaps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Harder+Minerva+Interlaken',
             officialUrl: 'https://harderminerva.com/',
-            desc: '因特拉肯第 1 晚（已订），寄存行李并简餐（免费寄存政策待酒店确认）。',
-            tags: ['已订第1晚', '寄存待确认'],
+            desc: '因特拉肯第 1 晚（已订含双早，线上 ¥2,326.74 + 到店 ¥169.70），<b>入住前可免费寄存行李</b>。',
+            tags: ['已订第1晚', '入住前免费寄存'],
             transitToNext: { mode: '火车前往 Spiez Bahnhof（STP 覆盖）', duration: '13:30–14:00（约20–30m）', tight: false }
           },
           {
@@ -1783,12 +1840,12 @@
         ]
       },
       {
-        day: 9, date: '2/18', weekday: '周四', country: 'CH', city: '少女峰 · 文根', version: '瑞士 V5.2.1',
+        day: 9, date: '2/18', weekday: '周四', country: 'CH', city: '少女峰 · 文根', version: '瑞士 V5.4',
         title: 'D2：少女峰经典环线 (3454m) · 文根无车山村深度游',
         hotel: 'Hotel Harder Minerva（因特拉肯第 2 晚）',
         dailyBudget: '少女峰 STP 补票双人 CHF 302.40（可选座 CHF 20）',
         routeUrl: 'https://www.google.com/maps/dir/Interlaken+Ost,+Switzerland/Grindelwald+Terminal,+Switzerland/Eigergletscher,+Switzerland/Jungfraujoch,+Switzerland/Kleine+Scheidegg,+Switzerland/Wengen,+Switzerland/Lauterbrunnen,+Switzerland/Interlaken+Ost,+Switzerland/',
-        summary: '<b>瑞士 V5.2.1 D2</b>：Interlaken Ost → Grindelwald Terminal → Eiger Express (09:00) → Eigergletscher → Jungfraujoch (10:15–13:00) → Kleine Scheidegg → <b>Wengen 文根深度游 (14:30–16:30)</b> → Lauterbrunnen → 返回因特拉肯。',
+        summary: '<b>瑞士 V5.4 D2</b>：Interlaken Ost → Grindelwald Terminal → Eiger Express (09:00) → Eigergletscher → Jungfraujoch (10:15–13:00) → Kleine Scheidegg → <b>Wengen 文根深度游 (14:30–16:30)</b> → Lauterbrunnen → 返回因特拉肯。',
         alerts: [
           { type: 'info', title: 'D2 与 D3 天气互换机制 & 购票建议', text: '出发前 1–2 天按天气买票，<b>D2 与 D3 允许整体互换</b>，将能见度最好的一天留给少女峰！双人补票暂按 CHF 302.40 估算（须核验实际环线报价），可选座位预约 CHF 20。' }
         ],
@@ -1833,14 +1890,14 @@
         ]
       },
       {
-        day: 10, date: '2/19', weekday: '周五', country: 'CH', city: '米伦 · 劳特布龙嫩 · 格林德瓦', version: '瑞士 V5.2.1',
+        day: 10, date: '2/19', weekday: '周五', country: 'CH', city: '米伦 · 劳特布龙嫩 · 格林德瓦', version: '瑞士 V5.4',
         title: 'D3：三大阿尔卑斯山村深度游（不登雪朗峰 / First）',
         hotel: 'Hotel Harder Minerva（因特拉肯第 3 晚）',
         dailyBudget: '常规山村交通全部由 STP 覆盖（CHF 0 + 餐饮）',
         routeUrl: 'https://www.google.com/maps/dir/Interlaken+Ost,+Switzerland/Lauterbrunnen,+Switzerland/Grutschalp,+Switzerland/Murren,+Switzerland/Stechelberg,+Switzerland/Lauterbrunnen,+Switzerland/Grindelwald,+Switzerland/Interlaken+Ost,+Switzerland/',
-        summary: '<b>瑞士 V5.2.1 D3</b>：米伦 (经 Grütschalp 上、Stechelberg 141路下) → 劳特布龙嫩 (施陶巴赫瀑布、山谷、教堂) → Zweilütschinen 换乘 → <b>格林德瓦小镇车站 / Dorfstrasse / 梦幻山坡 / 艾格峰北壁</b>！常规交通全由 STP 覆盖。',
+        summary: '<b>瑞士 V5.4 D3</b>：米伦 (经 Grütschalp 上、Stechelberg 141路下) → 劳特布龙嫩 (施陶巴赫瀑布、山谷、教堂) → Zweilütschinen 换乘 → <b>格林德瓦小镇车站 / Dorfstrasse / 梦幻山坡 / 艾格峰北壁</b>！常规交通全由 STP 覆盖。',
         alerts: [
-          { type: 'tight', title: '🚨 当晚必做：D4 提前退房准备提醒！', text: '① 提前结清住宿税及其他费用；② 确认次日 <b>06:15 左右提前退房</b>与钥匙归还方式；③ 询问能否提供打包早餐（不行则今晚先买面包/三明治）；④ 提前整理行李早点睡！' },
+          { type: 'tight', title: '🚨 当晚必做：D4 提前退房准备提醒！', text: '① <b>2/19 早餐（07:30–09:30）时预订次日两份早餐盒</b>并告知 2/20 提前退房；② <b>早餐盒是否收费仍待酒店确认，不可默认免费</b>；③ 钥匙留在房间内关门离开；④ 次日建议 <b>06:15–06:20 离店</b>赴 <b>Interlaken Ost</b>（切勿误去 West）。' },
           { type: 'info', title: '季节 & 车站区分提示', text: '冬季施陶巴赫瀑布可能结冰。前往格林德瓦小镇须在 <b>Grindelwald 小镇车站</b>下车（注意区分 Grindelwald Terminal）。当天不安排雪朗峰与 First 登顶。' }
         ],
         restaurants: ['r-int-3', 'r-int-1'],
@@ -1884,12 +1941,12 @@
         ]
       },
       {
-        day: 11, date: '2/20', weekday: '周六', country: 'CH', city: '全景列车 · 瑞吉山 · 卢塞恩 · 苏黎世', version: '瑞士 V5.2.1',
+        day: 11, date: '2/20', weekday: '周六', country: 'CH', city: '全景列车 · 瑞吉山 · 卢塞恩 · 苏黎世', version: '瑞士 V5.4',
         title: 'D4：PE82 全景列车 · 瑞吉山蓝上红下 · 卢塞恩湖游船 · 老城 → 苏黎世',
         hotel: 'ibis Zürich City West（Schiffbaustrasse 11 · 已付 ¥684.27 + 到店 CHF 7）',
         dailyBudget: '卢塞恩站寄存 CHF 40（铁路/齿轨/游船均 STP 全免）',
         routeUrl: 'https://www.google.com/maps/dir/Interlaken+Ost,+Switzerland/Luzern,+Switzerland/Arth-Goldau,+Switzerland/Rigi+Kulm,+Switzerland/Vitznau,+Switzerland/Luzern,+Switzerland/Zurich+HB,+Switzerland/ibis+Zurich+City+West/',
-        summary: '<b>瑞士 V5.2.1 D4 核心日</b>：07:04 PE82 全景列车（右窗看布里恩茨/龙疆/萨尔嫩湖，不下车）→ 卢塞恩存包 → Arth-Goldau → <b>10:55 蓝线 R81 上山 → Rigi Kulm → 14:00 红线 R82 下山 → Vitznau → 14:49–15:47 卢塞恩湖游船</b> → 老城 → 晚赴苏黎世入住！',
+        summary: '<b>瑞士 V5.4 D4 核心日</b>：07:04 PE82 全景列车（右窗看布里恩茨/龙疆/萨尔嫩湖，不下车）→ 卢塞恩存包 → Arth-Goldau → <b>10:55 蓝线 R81 上山 → Rigi Kulm → 14:00 红线 R82 下山 → Vitznau → 14:49–15:47 卢塞恩湖游船</b> → 老城 → 晚赴苏黎世入住！',
         alerts: [
           { type: 'tight', title: '班次待核：卢塞恩→Arth-Goldau & 14:49 游船', text: '须按 2/20 官方时刻核验卢塞恩→Arth-Goldau（修正旧版 10:06/10:13 冲突）以衔接 10:55 R81；并核验 <b>SGV 14:49–15:47 游船</b>及 Vitznau 换乘。<b>08:04 全景列车为备用班次</b>。' },
           { type: 'tip', title: '卢塞恩站行李寄存（全程唯一付费寄存）', text: '寄存约 10h20m（基础计费 6h，超时追加费用）。优先两箱共用 1 个 XXL（30个），不够则用两个 XL（60个），双人预算 <b>CHF 40</b>。' }
@@ -1900,7 +1957,7 @@
             time: '06:15 – 07:04', name: 'Hotel Harder Minerva 退房 → Interlaken Ost（PE82）', type: 'hotel',
             lat: 46.6906, lng: 7.8689, gmaps: 'https://www.google.com/maps/search/?api=1&query=Interlaken+Ost+station',
             officialUrl: 'https://www.zentralbahn.ch/',
-            desc: '05:45 起床，06:15 提前退房，06:40 抵东站乘 <b>07:04 PE82 全景列车</b>（08:04 备用）。右窗欣赏布里恩茨湖、布吕尼希山口、龙疆湖、萨尔嫩湖，不下车。',
+            desc: '05:45 起床，钥匙留在房内关门离开，<b>06:15–06:20 离开酒店</b>赴 <b>Interlaken Ost</b>（切勿误去 West），乘 <b>07:04 PE82 全景列车</b>（08:04 备用，08:55 抵卢塞恩）。' ,
             tags: ['STP全免', '右窗座位'],
             transitToNext: { mode: 'PE82 全景列车直达卢塞恩（约1h51m）', duration: '07:04–08:55', tight: false }
           },
@@ -1940,28 +1997,28 @@
           {
             time: '20:45', name: 'ibis Zürich City West（宜必思苏黎世城市西部酒店）入住', type: 'hotel',
             lat: 47.3885, lng: 8.5194, gmaps: 'https://www.google.com/maps/search/?api=1&query=ibis+Zurich+City+West+Schiffbaustrasse+11',
-            desc: '地址：Schiffbaustrasse 11, 5区, 苏黎世。15:00 后入住 / 11:00 前退房。<b>在线已付 ¥684.27，到店另付 CHF 7（约 ¥58.64）</b>。抵达当日上午 10:00 前需在线办理入住！从 Zürich HB 可乘电车 4 路或 S-Bahn 至 Hardbrücke 站（STP 全免）。',
+            desc: '<b>ibis Zurich City West（不是 ibis budget）</b> · 地址：Schiffbaustrasse 11, 5区, 苏黎世。线上已付 ¥684.27 + 到店 ¥58.64（合计 ¥742.91）。2/21 退房后<b>免费寄存 32 寸行李至 17:30</b>。抵达当日 10:00 前在线办理入住。',
             tags: ['已订1晚', '到店付CHF 7', '含行李寄存']
           }
         ]
       },
       {
-        day: 12, date: '2/21', weekday: '周日', country: 'CH', city: '苏黎世 · 瑞士莲博物馆 · 机场', version: '瑞士 V5.2.1',
-        title: 'D5：ETH 联邦理工 · 老城 · 瑞士莲巧克力博物馆 · 苏黎世湖 · 返程',
-        hotel: '阿联酋航空 EK86（21:50 起飞 → 2/22 EK304 返沪）',
-        dailyBudget: '瑞士莲学生 CHF 30（或成人 34）· 市内/机场 STP 覆盖',
-        routeUrl: 'https://www.google.com/maps/dir/Zurich+HB/ETH+Zurich/Grossmunster+Zurich/Lindenhof+Zurich/Bahnhofstrasse+Zurich/Lindt+Home+of+Chocolate+Kilchberg/Zurich+Airport/',
-        summary: '<b>瑞士 V5.2.1 D5</b>：不再安排任何雪山！上午 Polybahn → ETH / Polyterrasse / 苏黎世大学外观 → 老城/大教堂/林登霍夫/班霍夫大街与苏黎世湖；<b>14:00 预约瑞士莲巧克力博物馆</b>，17:45–18:15 抵机场！',
+        day: 12, date: '2/21', weekday: '周日', country: 'CH', city: '苏黎世 · 返程航班', version: '瑞士 V5.4',
+        title: 'D5：ETH 联邦理工 · 苏黎世老城 · 班霍夫大街 · 苏黎世湖 · 机场返程',
+        hotel: '阿联酋航空 EK86（21:50 起飞 → 2/22 EK304 抵沪 → 2/23 高铁回青）',
+        dailyBudget: '市内/机场 STP 覆盖 · 短途游船可选',
+        routeUrl: 'https://www.google.com/maps/dir/Zurich+HB/ETH+Zurich/Grossmunster+Zurich/Lindenhof+Zurich/Bahnhofstrasse+Zurich/Burkliplatz+Zurich/ibis+Zurich+City+West/Zurich+Airport/',
+        summary: '<b>瑞士 V5.4 D5</b>：不再安排瑞士莲巧克力博物馆及专程前往 Kilchberg！轻松游览 <b>ETH 联邦理工、老城、班霍夫大街与苏黎世湖</b>（短途游船可选），<b>17:30 左右回酒店取行李</b>，前往机场搭乘 21:50 EK86 返程。',
         alerts: [
-          { type: 'info', title: '周日开放 & 瑞士莲预约提醒', text: '当天为周日，大部分普通商业门店关闭，不安排大规模购物；ETH 以公共区域及外观为主。<b>Lindt Home of Chocolate 建议尽早预约 2/21 14:00</b>（学生 CHF 15/人，成人 17/人）。' }
+          { type: 'info', title: '周日开放 & 17:30 取行李提醒', text: '当天为周日，大部分普通商业门店关闭，班霍夫大街以观光为主；ETH 以公共区域及外观为主。<b>ibis Zurich City West 退房后免费寄存 32 寸行李，预计 17:30 取回</b>后乘火车赴苏黎世机场。' }
         ],
         restaurants: [],
         stops: [
           {
-            time: '09:00', name: 'ibis Zürich City West（退房 · 行李寄存）', type: 'hotel',
+            time: '09:00', name: 'ibis Zurich City West（退房 · 免费存 32 寸行李）', type: 'hotel',
             lat: 47.3885, lng: 8.5194, gmaps: 'https://www.google.com/maps/search/?api=1&query=ibis+Zurich+City+West+Schiffbaustrasse+11',
-            desc: '08:00 早餐，09:00 退房（11:00 前离店），将行李寄存于酒店（订单显示含行李寄存）。从酒店乘电车 4 路或 Hardbrücke 火车赴 Central/HB。',
-            tags: ['已订酒店', '含行李寄存'],
+            desc: '08:00 早餐，09:00 退房，将行李<b>免费寄存于酒店（支持 32 寸，预计 17:30 取回）</b>。乘电车 4 路或 S-Bahn 至 Central/HB。',
+            tags: ['已订酒店', '免费存32寸行李'],
             transitToNext: { mode: '电车/火车至 Central + Polybahn 缆车（STP 覆盖）', duration: '09:00–09:30', tight: false }
           },
           {
@@ -1973,25 +2030,24 @@
             transitToNext: { mode: '步行', duration: '约10分钟', tight: false }
           },
           {
-            time: '10:30 – 13:30', name: 'Niederdorf 老城 · 苏黎世大教堂 · 林登霍夫 · 班霍夫大街 · 苏黎世湖', type: 'sight',
+            time: '10:30 – 14:30', name: 'Niederdorf 老城 · 大教堂 · 林登霍夫 · 班霍夫大街 · 苏黎世湖', type: 'sight',
             lat: 47.3701, lng: 8.5441, img: 'Zurich_Old_Town.jpg',
             gmaps: 'https://www.google.com/maps/search/?api=1&query=Grossmunster+Zurich',
-            desc: '10:30 Niederdorf/大教堂 → 11:15 林登霍夫山/利马特河 → 12:00 午餐 → 13:00 班霍夫大街与苏黎世湖。',
-            tags: ['周日观光为主'],
-            transitToNext: { mode: '前往 Kilchberg（市郊铁路/公交，STP 覆盖）', duration: '13:30–14:00', tight: false }
+            desc: '轻松漫步老城、苏黎世大教堂、林登霍夫山、班霍夫大街及苏黎世湖畔。<b>苏黎世湖短途游船可选</b>（STP 覆盖常规航线）。',
+            tags: ['周日观光为主', '短途游船可选'],
+            transitToNext: { mode: '电车/S-Bahn 返回酒店取行李', duration: '17:00–17:30', tight: false }
           },
           {
-            time: '14:00 – 15:45', name: 'Lindt Home of Chocolate 瑞士莲巧克力博物馆', type: 'sight',
-            lat: 47.3220, lng: 8.5477, gmaps: 'https://www.google.com/maps/search/?api=1&query=Lindt+Home+of+Chocolate+Kilchberg',
-            officialUrl: 'https://www.lindt-home-of-chocolate.com/',
-            desc: '地址：Schokoladenplatz 1, 8802 Kilchberg。推荐预约 <b>14:00 入场</b>，游览约 1h45m。学生票参考 CHF 15/人，成人 CHF 17/人。',
-            tags: ['建议尽早预约', '学生CHF 30/成人34'],
-            transitToNext: { mode: '返回苏黎世市区 + 酒店取行李', duration: '15:45–17:30', tight: false }
+            time: '17:30 – 17:45', name: 'ibis Zurich City West 取行李 → 前往机场', type: 'hotel',
+            lat: 47.3885, lng: 8.5194, gmaps: 'https://www.google.com/maps/search/?api=1&query=ibis+Zurich+City+West+Schiffbaustrasse+11',
+            desc: '取回寄存的 32 寸行李，经 Hardbrücke / Zürich HB 乘火车前往苏黎世机场（STP 覆盖）。',
+            tags: ['17:30取包'],
+            transitToNext: { mode: '火车前往苏黎世机场（STP 覆盖）', duration: '约20–30分钟', tight: false }
           },
           {
-            time: '17:45 – 21:50', name: 'Zürich Airport 苏黎世机场（EK86 → EK304）', type: 'flight',
+            time: '18:15 – 21:50', name: 'Zürich Airport 苏黎世机场（EK86 → EK304）', type: 'flight',
             lat: 47.4582, lng: 8.5555, gmaps: 'https://www.google.com/maps/search/?api=1&query=Zurich+Airport',
-            desc: '17:45–18:15 抵机场，18:15–21:00 值机托运、退税、安检与晚餐，21:50 EK86 飞往迪拜，2/22 换乘 EK304 抵沪。',
+            desc: '值机托运、退税、安检与晚餐，21:50 EK86 飞往迪拜（次日 07:05 抵）；2/22 09:15 EK304 飞上海浦东（21:05 抵）；2/23 高铁回青岛。',
             tags: ['STP覆盖机场线', '已购返程航班']
           }
         ]
@@ -2002,27 +2058,27 @@
     // 2. TICKET & PRE-TRIP CHECKLIST DATA
     // =========================================================================
     const CHECKLIST_ITEMS = [
-      { id: 'c1', urgency: '高优先级 · 提前1个月+', city: '巴塞罗那', title: '古埃尔公园 (2/11 09:30)', detail: '单人 €18 / 双人 €36 · 需提前预约。', status: '待购买', url: 'https://parkguell.barcelona/en' },
-      { id: 'c2', urgency: '高优先级 · 优先核查2月维修', city: '巴塞罗那', title: '圣家堂 (2/11 14:00 · 不登塔)', detail: '双人学生票预算 €48 · 必须优先核实 2027/2/11 开放与维修/停售情况。', status: '待核实', url: 'https://sagradafamilia.org/en/tickets-individuals' },
-      { id: 'c3', urgency: '高优先级 · 提前2–4周', city: '巴塞罗那', title: '巴特罗之家 (2/11 16:30)', detail: '学生参考价 €23/人（双人 €46），价格随日期浮动 · 米拉/桂尔宫仅外观免费。', status: '待购买', url: 'https://www.casabatllo.es/en/online-tickets/' },
-      { id: 'c4', urgency: '中优先级 · 核查施工开放区域', city: '巴塞罗那', title: 'Spotify Camp Nou 巴萨博物馆 (2/12 10:00)', detail: '双人学生票预算 €47 · 球场施工中，仅作博物馆参观，核实学生票资格。', status: '待核实', url: 'https://www.fcbarcelona.com/en/tickets/camp-nou-experience/' },
-      { id: 'c5', urgency: '出发前 · 2027票价待核', city: '巴塞罗那', title: 'Hola Barcelona 48 小时交通卡 ×2', detail: '单人 €16.83 / 双人 €33.66 · 2/10 晚激活至 2/12 晚（旧版 T-familiar 已弃用）。', status: '待购买', url: 'https://www.holabarcelona.com/en/' },
-      { id: 'c6', urgency: '中优先级 · 提前2–3周', city: '马德里', title: '马德里王宫 (2/13 10:00)', detail: '双人学生票 €20（€10/人），携有效学生证原件。', status: '待购买', url: 'https://tickets.patrimonionacional.es/es/tickets/palacio-real-de-madrid' },
-      { id: 'c7', urgency: '中优先级 · 提前2–3周', city: '马德里', title: '普拉多博物馆 (2/13 13:30)', detail: 'YAPING(25岁) €15 + YUWEI(24岁学生) 免费 = 双人 €15 · 核对年龄规则。', status: '待购买', url: 'https://entradas.museodelprado.es/' },
-      { id: 'c8', urgency: '高优先级 · 盯官方赛程', city: '马德里', title: '伯纳乌：皇马比赛 (€200/双人) 或 Classic Tour (€74/双人)', detail: '仅 2/13 晚确定比赛才现场看球；若排在 2/14 则改约 17:30 Tour。同时核查伯纳乌地铁站维修与 N27 班次。', status: '待核实', url: 'https://www.realmadrid.com/en-US' },
-      { id: 'c9', urgency: '高优先级 · 提前2–3周', city: '巴黎', title: '圣礼拜堂 (2/14 15:00) + 巴黎圣母院 (提前2天免费约)', detail: '圣礼拜堂 €23/人（双人 €46）；圣母院免费但需盯官方放票。', status: '待购买', url: 'https://www.sainte-chapelle.fr/en/visit/practical-information' },
-      { id: 'c10', urgency: '高优先级 · 确认20:30班次', city: '巴黎', title: 'Bateaux Parisiens 塞纳河游船 (2/14 20:30)', detail: '单人 €18 / 双人 €36 · Port de la Bourdonnais 码头出发（铁塔已取消登顶）。', status: '待购买', url: 'https://www.bateauxparisiens.com/en/cruise-tours/guided-tour.html' },
-      { id: 'c11', urgency: '高优先级 · 提前1个月+', city: '巴黎', title: '卢浮宫 (2/15 09:00) + 巴黎歌剧院 (2/15 13:30)', detail: '卢浮宫非欧盟按成人票 €32/人（双人 €64）；歌剧院青年票 €20/人（双人 €40）。', status: '待购买', url: 'https://www.louvre.fr/en/visit/hours-admission' },
-      { id: 'c12', urgency: '出发前 · 查营业与末班车', city: '巴黎迪士尼', title: '核查 2/16 营业时间、烟花与末班 RER A', detail: '双园门票已购！核实 Tales of Magic 时间与 23:00 返回 Gare de Lyon 的末班车。', status: '已购', url: 'https://www.disneylandparis.com/en-int/calendars/park-hours', defaultChecked: true },
-      { id: 'c13', urgency: '已落实 ✓', city: '瑞士住宿', title: 'ibis Zürich City West 宜必思城市西部酒店（2/20–2/21，1晚）', detail: 'Schiffbaustrasse 11 · 在线已付 ¥684.27 + 到店另付 CHF 7。2/20 06:59(北京时间)前免费取消；抵达当日 10:00 前在线办理入住！', status: '已购', defaultChecked: true },
-      { id: 'c15', urgency: '高优先级 · 立即处理', city: '瑞士住宿', title: '取消原卢塞恩 Hotel Luzernerhof 订单', detail: '苏黎世 ibis 酒店已预订确认，请及时核实并办理取消避免扣款。', status: '待核实' },
-      { id: 'c16', urgency: '高优先级 · 尽早预约', city: '瑞士景点', title: '购买瑞士莲巧克力博物馆门票（2/21 14:00）', detail: '学生 CHF 15/人（双人 30）或成人 17/人（双人 34），核实学生证资格。', status: '待购买', url: 'https://www.lindt-home-of-chocolate.com/' },
-      { id: 'c17', urgency: '高优先级 · 2027/1/19–2/7', city: '瑞士通票', title: '检查 SBB 八折促销并购买连续 6 日 STP（1成人+1青年）', detail: '预期促销 CHF 544（原价 681），启用 2/17–2/22。', status: '待购买', url: 'https://int-www.sbb.ch/de/angebote/swiss-travel-pass' },
-      { id: 'c18', urgency: '中优先级 · 2/10前后', city: '瑞士交通', title: '核验两段游船（2/17 图恩湖、2/20 卢塞恩湖）及 2/20 普通铁路班次', detail: '重点核对 2/17 15:34、2/20 07:04 PE82、卢塞恩→Arth-Goldau、R81/R82 及 14:49 游船。', status: '待核实', url: 'https://www.sbb.ch/en' },
-      { id: 'c19', urgency: '中优先级 · 2/16–2/18', city: '瑞士山地', title: '查看少女峰天气及山顶摄像头，决定 D2/D3 是否互换并购补票', detail: '补票参考 CHF 302.40/双人，可选座 CHF 20。', status: '待购买', url: 'https://www.jungfrau.ch/' },
-      { id: 'c20', urgency: '高优先级 · 2/19 晚', city: '瑞士住宿', title: '确认因特拉肯酒店 D4 06:15 提前退房、结账与打包早餐', detail: '提前结清住宿税、确认钥匙归还，无法打包则提前买面包。', status: '待确认', url: 'https://harderminerva.com/' },
-      { id: 'c21', urgency: '出发前', city: '全程准备', title: '离线保存所有电子票据与酒店订单', detail: '含 TGV、STP、少女峰、瑞士莲及返程航班 EK86/EK304。', status: '待准备' },
-      { id: 'c14', urgency: '已落实 ✓', city: '全程跨城交通', title: '国际机票、OUIGO(¥619)、TO4631(¥1,273)、TGV Lyria一等座(¥742)', detail: '已购跨城交通双人合计 ¥2,634，不计入三城预算；请将所有电子票离线保存。', status: '已购', defaultChecked: true }
+      { id: 'c1', urgency: '待购票 · 提前1个月+', city: '巴塞罗那', title: '古埃尔公园 (2/11)', detail: '双人参考 €36 · 预约时间以实际购票为准。', status: '待购买', url: 'https://parkguell.barcelona/en' },
+      { id: 'c2', urgency: '待购票 · 核查维修', city: '巴塞罗那', title: '圣家堂 (2/11 · 无登塔)', detail: '双人青年/学生参考 €48 · 优先核实 2027/2/11 开放情况。', status: '待核实', url: 'https://sagradafamilia.org/en/tickets-individuals' },
+      { id: 'c3', urgency: '待购票 · 提前2–4周', city: '巴塞罗那', title: '巴特罗之家 (2/11)', detail: '双人学生优惠参考 €46 起 · 米拉之家仅外观免费。', status: '待购买', url: 'https://www.casabatllo.es/en/online-tickets/' },
+      { id: 'c4', urgency: '待购票 · 核查开放区域', city: '巴塞罗那', title: '诺坎普球场博物馆 (2/12 上午)', detail: '双人参考 €57 · 球场施工中，仅作博物馆参观。', status: '待核实', url: 'https://www.fcbarcelona.com/en/tickets/camp-nou-experience/' },
+      { id: 'c_hs', urgency: '待确认 · 酒店回信', city: '巴塞罗那住宿', title: 'Hostal Sans 2/12 退房后大行李寄存确认', detail: '酒店回信尚未确认！备选 Barcelona Sants 车站寄存，务必 12:54 前抵 OUIGO 检票区。', status: '待确认' },
+      { id: 'c6', urgency: '待购票 · 提前2–3周', city: '马德里', title: '马德里王宫 (2/13)', detail: '双人参考 €21.54 · 携带有效学生证原件。', status: '待购买', url: 'https://tickets.patrimonionacional.es/es/tickets/palacio-real-de-madrid' },
+      { id: 'c7', urgency: '待购票 · 核实年龄', city: '马德里', title: '普拉多博物馆 (2/13)', detail: '双人参考 €0–15 · 携带有效学生证与护照，核实两人年龄资格。', status: '待核实', url: 'https://entradas.museodelprado.es/' },
+      { id: 'c8', urgency: '待确认 · 盯官方赛程', city: '马德里', title: '伯纳乌：球赛 (约¥1,429) 或参观 (约¥529) 二选一', detail: '暂不写死开球时间，按皇马官方赛程决定，二选一不重复计费。', status: '待核实', url: 'https://www.realmadrid.com/en-US' },
+      { id: 'c9', urgency: '待购票 · 提前2–3周', city: '巴黎', title: '圣礼拜堂 (2/14) + 巴黎圣母院 (免费预约)', detail: '圣礼拜堂双人参考 €46；圣母院免费但需盯官方放票。', status: '待购买', url: 'https://www.sainte-chapelle.fr/en/visit/practical-information' },
+      { id: 'c10', urgency: '可选项目', city: '巴黎', title: '塞纳河游船（可选）', detail: '2/14 或 2/15 按体力灵活安排，铁塔以外观为主。', status: '可选', url: 'https://www.bateauxparisiens.com/en/cruise-tours/guided-tour.html' },
+      { id: 'c11', urgency: '待购票 · 提前1个月+', city: '巴黎', title: '卢浮宫 (2/15 €64) + 巴黎歌剧院 (如入内 €40)', detail: '卢浮宫双人参考 €64；歌剧院如入内 €40。', status: '待购买', url: 'https://www.louvre.fr/en/visit/hours-admission' },
+      { id: 'c12', urgency: '已预订 ✓', city: '巴黎迪士尼', title: '双园门票 (€172 ≈ ¥1,229) · 优先 Frozen 园区', detail: '已订！2/16 优先 Frozen → 经典乐园及城堡夜秀；记得 2/16 告知酒店 2/17 免费打包早餐。', status: '已购', url: 'https://www.disneylandparis.com/en-int/calendars/park-hours', defaultChecked: true },
+      { id: 'c13', urgency: '已预订 ✓', city: '瑞士住宿', title: 'ibis Zurich City West（2/20–2/21，非 ibis budget）', detail: '线上 ¥684.27 + 到店 ¥58.64 = ¥742.91；2/21 退房免费存 32 寸行李至 17:30；抵达当日 10:00 前在线入住。', status: '已购', defaultChecked: true },
+      { id: 'c15', urgency: '待核实 · 旧单处理', city: '瑞士住宿', title: '核实原卢塞恩 Hotel Luzernerhof 是否已取消及退款', detail: '已移出主住宿安排（2/20 晚改住苏黎世），旧单取消与退款状态需单独核实。', status: '待核实' },
+      { id: 'c17', urgency: '待购票 · 1/19–2/7', city: '瑞士通票', title: '官方 8 折连续 6 日 STP 二等座（1青年+1成人）', detail: '青年 CHF 225 + 成人 CHF 319 = CHF 544（预计 ¥4,201），2/17 启用。不走未经验证六折渠道。', status: '待购买', url: 'https://int-www.sbb.ch/de/angebote/swiss-travel-pass' },
+      { id: 'c18', urgency: '待核实 · 2/10前后', city: '瑞士交通', title: '核验图恩湖/卢塞恩湖冬季游船、PE82 及瑞吉山时刻', detail: '核对 2/17 游船、2/20 07:04 PE82（08:04 备选）、卢塞恩→Arth-Goldau 及 Vitznau 游船。', status: '待核实', url: 'https://www.sbb.ch/en' },
+      { id: 'c19', urgency: '待购票 · 看天气', city: '瑞士山地', title: '少女峰补票（CHF 302.40，约 ¥2,336）', detail: '临近出行根据天气与山顶摄像头决定购买。', status: '待购买', url: 'https://www.jungfrau.ch/' },
+      { id: 'c20', urgency: '待确认 · 2/19 早餐', city: '瑞士住宿', title: 'Hotel Harder Minerva 早餐盒费用确认及提前退房', detail: '2/19 早餐(07:30–09:30)订两份早餐盒并告知 2/20 提前退房（钥匙留房内）；费用待确认！06:15–06:20 离店去 Interlaken Ost。', status: '待确认', url: 'https://harderminerva.com/' },
+      { id: 'c_dom', urgency: '待购票 · 12306', city: '国内交通', title: '青岛往返上海高铁（2/9 去 · 2/23 回）', detail: '预计分别 1/26、2/9 开售，以 12306 为准（已纳入 ¥14,000 未来预算池）。', status: '待购买' },
+      { id: 'c14', urgency: '已预订 ✓', city: '跨城交通', title: '国际机票(¥9,874)、OUIGO(¥619)、TO4631(¥1,273)、TGV(¥742)', detail: '已订交通双人合计 ¥12,508；离线保存电子票据。', status: '已购', defaultChecked: true },
+      { id: 'c21', urgency: '出发前准备', city: '全程准备', title: 'Hostal Alfaro 05:10 离店确认 & 离线保存全部订单', detail: '已确认 05:30 可自助退房；若需 05:10 离店入住时再确认。', status: '待准备' }
     ];
 
     // =========================================================================
@@ -2564,7 +2620,6 @@
       { name: 'ibis Zürich City West（已订）', type: 'hotel', lat: 47.3885, lng: 8.5194, time: '2/20晚–2/21', note: 'Schiffbaustrasse 11 · 已付¥684.27+CHF 7', q: 'ibis Zurich City West Schiffbaustrasse 11' },
       { name: 'ETH 苏黎世联邦理工 & Polyterrasse', type: 'city', lat: 47.3764, lng: 8.5479, time: '2/21 09:30', note: 'Polybahn 上山', q: 'ETH Zurich Polyterrasse' },
       { name: 'Grossmünster / Niederdorf / 林登霍夫', type: 'city', lat: 47.3701, lng: 8.5441, time: '2/21 10:30', note: '老城步行线', q: 'Grossmunster Zurich' },
-      { name: 'Lindt 瑞士莲巧克力博物馆', type: 'city', lat: 47.3220, lng: 8.5477, time: '2/21 14:00', note: '建议预约 · 学生CHF 30', q: 'Lindt Home of Chocolate Kilchberg' },
       { name: 'Zürich Airport (ZRH)', type: 'station', lat: 47.4582, lng: 8.5555, time: '2/21 17:45', note: 'EK86 21:50 起飞', q: 'Zurich Airport' }
     ];
 
@@ -2748,61 +2803,44 @@
     }
 
     function resetBudgetSliders() {
-      document.getElementById('rngFoodBcn').value = 150;
-      document.getElementById('rngFoodMad').value = 150;
-      document.getElementById('rngFoodPar').value = 240;
-      document.getElementById('chkDisneyFast').checked = false;
-      document.getElementById('chkDisneyShop').checked = false;
+      document.getElementById('rngFuturePool').value = 14000;
+      document.getElementById('rngFoodTotal').value = 6300;
+      document.getElementById('rngOtherTotal').value = 1400;
       setMadridMode('tour');
       setBudgetPeople(2);
     }
 
-    function fmtEur(n) {
-      return '€' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function fmtCny(n) {
+      return '¥' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function recalcBudget() {
-      const fBcn = Number(document.getElementById('rngFoodBcn').value);
-      const fMad = Number(document.getElementById('rngFoodMad').value);
-      const fPar = Number(document.getElementById('rngFoodPar').value);
-      document.getElementById('valFoodBcn').textContent = `€${fBcn}`;
-      document.getElementById('valFoodMad').textContent = `€${fMad}`;
-      document.getElementById('valFoodPar').textContent = `€${fPar}`;
+      const futureEl = document.getElementById('rngFuturePool');
+      if (!futureEl) return;
+      const fixedTransport = 12508.00;
+      const fixedHotels = 8513.28; // 线上 ¥7,925.81 + 到店 ¥587.47
+      const fixedVisa = 1712.00;   // ¥856 × 2
+      const fixedDisney = 1229.00; // €172
+      const fixedTotal = fixedTransport + fixedHotels + fixedVisa + fixedDisney; // 23962.28
 
-      const fast = document.getElementById('chkDisneyFast').checked ? 40 : 0;
-      const shop = document.getElementById('chkDisneyShop').checked ? 50 : 0;
-      const parOpt = fast + shop;
+      const futurePool = Number(futureEl.value);
+      const foodTotal = Number(document.getElementById('rngFoodTotal').value);
+      const otherTotal = Number(document.getElementById('rngOtherTotal').value);
 
-      const madTickets = madridMode === 'tour' ? 109 : 235; // Royal €20 + Prado €15 + Tour €74 or Match €200
-      const rows = [
-        { city: '🇪🇸 巴塞罗那 V3.0', tickets: 177, transit: 33.66, food: fBcn, opt: 0, color: 'text-rose-600' },
-        { city: `🇪🇸 马德里 V3.1 (${madridMode === 'tour' ? 'Tour' : '看球'})`, tickets: madTickets, transit: 19.80, food: fMad, opt: 0, color: 'text-amber-700' },
-        { city: '🇫🇷 巴黎 V2.1', tickets: 186, transit: 60.40, food: fPar, opt: parOpt, color: 'text-indigo-600' }
-      ];
+      document.getElementById('valFuturePool').textContent = '¥' + futurePool.toLocaleString('en-US');
+      document.getElementById('valFoodTotal').textContent = '¥' + foodTotal.toLocaleString('en-US');
+      document.getElementById('valOtherTotal').textContent = '¥' + otherTotal.toLocaleString('en-US');
 
+      const grandDouble = fixedTotal + futurePool + foodTotal + otherTotal;
       const scale = budgetPeople === 1 ? 0.5 : 1;
-      const totTickets = rows.reduce((s, r) => s + r.tickets, 0) * scale;
-      const totTransit = rows.reduce((s, r) => s + r.transit, 0) * scale;
-      const totFood = rows.reduce((s, r) => s + r.food, 0) * scale;
-      const totOpt = rows.reduce((s, r) => s + r.opt, 0) * scale;
-      const grand = totTickets + totTransit + totFood + totOpt;
+      const grandShow = grandDouble * scale;
 
-      document.getElementById('bgTotalSubtitle').textContent = budgetPeople === 2 ? '双人总预算（2 人）' : '人均预算（1 人）';
-      document.getElementById('bgTotalEur').textContent = fmtEur(grand);
-      document.getElementById('bgTotalRmb').textContent = `≈ ¥${Math.round(grand * 8).toLocaleString('en-US')}`;
+      document.getElementById('bgTotalSubtitle').textContent = budgetPeople === 2 ? '全程总预算（两人合计）' : '全程人均预算（1 人）';
+      document.getElementById('bgTotalEur').textContent = '¥' + Math.round(grandShow).toLocaleString('en-US');
+      document.getElementById('bgTotalRmb').textContent = budgetPeople === 2
+        ? '参考区间 ¥44,500–46,800 · 建议准备 ¥48,000'
+        : '人均参考 ¥22,250–23,400 · 建议准备 ¥24,000';
 
-      // Sync overview cards (always double-person)
-      const ovTotal = (177 + 33.66 + 150) + (madTickets + 19.80 + 150) + (186 + 60.40 + 240);
-      const ovMad = madTickets + 19.80 + 150;
-      const ovTotalEl = document.getElementById('ovTotalEur');
-      if (ovTotalEl) {
-        ovTotalEl.textContent = fmtEur(ovTotal);
-        document.getElementById('ovTotalRmb').textContent = `≈ ¥${Math.round(ovTotal * 8).toLocaleString('en-US')}`;
-        document.getElementById('ovModeLabel').textContent = madridMode === 'tour' ? 'Classic Tour 方案' : '皇马看球方案';
-        document.getElementById('ovMadridEur').textContent = fmtEur(ovMad);
-      }
-
-      // Sync mode buttons
       document.querySelectorAll('.madrid-mode-btn').forEach(btn => {
         const active = btn.dataset.mode === madridMode;
         btn.className = active
@@ -2810,39 +2848,40 @@
           : 'madrid-mode-btn py-2 px-3 rounded-xl border text-xs font-bold transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
       });
 
-      document.getElementById('budgetCityCards').innerHTML = rows.map(r => {
-        const sub = (r.tickets + r.transit + r.food + r.opt) * scale;
-        return `
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500">${r.city}</div>
-            <div class="text-lg sm:text-xl font-bold mt-1 ${r.color}">${fmtEur(sub)}</div>
-            <div class="text-[11px] text-slate-400">≈ ¥${Math.round(sub * 8).toLocaleString('en-US')}</div>
-          </div>
-        `;
-      }).join('');
+      const cards = [
+        { label: '已定订单/到店', val: fixedTotal * scale, cls: 'text-emerald-700' },
+        { label: '未来门票/交通', val: futurePool * scale, cls: 'text-amber-700' },
+        { label: '餐饮预算', val: foodTotal * scale, cls: 'text-indigo-700' },
+        { label: '其他费用', val: otherTotal * scale, cls: 'text-teal-700' }
+      ];
+      document.getElementById('budgetCityCards').innerHTML = cards.map(c => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500">${c.label}</div>
+          <div class="text-lg font-bold mt-1 ${c.cls}">¥${Math.round(c.val).toLocaleString('en-US')}</div>
+        </div>
+      `).join('');
 
-      document.getElementById('budgetTableBody').innerHTML = rows.map(r => {
-        const sub = (r.tickets + r.transit + r.food + r.opt) * scale;
-        return `
-          <tr class="hover:bg-slate-50/70">
-            <td class="py-2.5 px-4 font-semibold text-slate-800">${r.city}</td>
-            <td class="py-2.5 px-3 text-right">${fmtEur(r.tickets * scale)}</td>
-            <td class="py-2.5 px-3 text-right">${fmtEur(r.transit * scale)}</td>
-            <td class="py-2.5 px-3 text-right">${fmtEur(r.food * scale)}</td>
-            <td class="py-2.5 px-3 text-right text-slate-500">${r.opt > 0 ? fmtEur(r.opt * scale) : '—'}</td>
-            <td class="py-2.5 px-4 text-right font-bold ${r.color}">${fmtEur(sub)}</td>
-          </tr>
-        `;
-      }).join('');
+      const rows = [
+        { name: '国际及欧洲跨城交通（EK305/187/86/304 + OUIGO + TO4631 + TGV）', status: '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已预订</span>', val: fixedTransport * scale },
+        { name: '五家酒店住宿（11 晚：线上 ¥7,925.81 + 到店 ¥587.47）', status: '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已订+预计到店</span>', val: fixedHotels * scale },
+        { name: '申根签证（¥856 × 2）', status: '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已确定</span>', val: fixedVisa * scale },
+        { name: '巴黎迪士尼双园票（€172）', status: '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">已预订</span>', val: fixedDisney * scale },
+        { name: '未来门票及交通池（西法九景点+STP+少女峰+伯纳乌' + (madridMode === 'match' ? '看球' : '参观') + '+国内高铁+公交）', status: '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">待购票·预算池</span>', val: futurePool * scale },
+        { name: '餐饮预算（默认区间 ¥5,500–7,000）', status: '<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">估算</span>', val: foodTotal * scale },
+        { name: '其他费用（国内住宿/接驳/保险/必要寄存，不重复计已购）', status: '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">估算</span>', val: otherTotal * scale }
+      ];
+      document.getElementById('budgetTableBody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-2.5 px-4 font-medium text-slate-800">${r.name}</td>
+          <td class="py-2.5 px-3">${r.status}</td>
+          <td class="py-2.5 px-4 text-right font-semibold text-slate-900">${fmtCny(r.val)}</td>
+        </tr>
+      `).join('');
 
       document.getElementById('budgetTableFoot').innerHTML = `
         <tr>
-          <td class="py-3 px-4 text-slate-900">三城合计（${budgetPeople === 2 ? '双人' : '人均'}）</td>
-          <td class="py-3 px-3 text-right">${fmtEur(totTickets)}</td>
-          <td class="py-3 px-3 text-right">${fmtEur(totTransit)}</td>
-          <td class="py-3 px-3 text-right">${fmtEur(totFood)}</td>
-          <td class="py-3 px-3 text-right">${totOpt > 0 ? fmtEur(totOpt) : '—'}</td>
-          <td class="py-3 px-4 text-right text-indigo-700 text-sm">${fmtEur(grand)}</td>
+          <td class="py-3 px-4 text-slate-900" colspan="2">全程合计（${budgetPeople === 2 ? '两人' : '人均'} · 不含购物及奢侈品）</td>
+          <td class="py-3 px-4 text-right text-indigo-700 text-sm">${fmtCny(grandShow)}</td>
         </tr>
       `;
       if (typeof recalcSwiss === 'function' && document.getElementById('chkStpPromo')) recalcSwiss();
@@ -2914,13 +2953,6 @@
       recalcSwiss();
     }
 
-    let lindtMode = 'student';
-
-    function setLindtMode(mode) {
-      lindtMode = mode;
-      recalcSwiss();
-    }
-
     function recalcSwiss() {
       const promo = document.getElementById('chkStpPromo').checked;
       const adults = Math.max(0, Number(document.getElementById('inpStpAdult').value) || 0);
@@ -2936,23 +2968,15 @@
       const passCost = adults * adultPrice + youths * youthPrice;
       const jungfrauCost = 302.40;
       const seatCost = reserveSeat ? 20 : 0;
-      const lindtCost = lindtMode === 'student' ? 30 : 34;
       const foodCost = dailyFood * 5;
       const zurichCityTaxCHF = 7;
 
-      const totalCHF = passCost + jungfrauCost + seatCost + lindtCost + lockerCost + foodCost + zurichCityTaxCHF;
+      const totalCHF = passCost + jungfrauCost + seatCost + lockerCost + foodCost + zurichCityTaxCHF;
       const totalCNY = totalCHF * exchangeRate + zurichHotelCNY;
       const perPersonCNY = totalCNY / 2;
 
       document.getElementById('lblStpCost').textContent = `CHF ${passCost}`;
       document.getElementById('lblSwissDailyFood').textContent = `CHF ${dailyFood} / 天（共 ${foodCost}）`;
-
-      document.querySelectorAll('.lindt-btn').forEach(btn => {
-        const active = btn.dataset.mode === lindtMode;
-        btn.className = active
-          ? 'lindt-btn py-2 rounded-xl border text-xs font-bold transition bg-teal-600 text-white border-teal-600 shadow-sm'
-          : 'lindt-btn py-2 rounded-xl border text-xs font-bold transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
-      });
 
       document.getElementById('swissVerdictCard').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -2980,21 +3004,18 @@
         </div>
       `;
 
-      const threeCityEUR = getThreeCityTotalEUR();
-      const grandEuropeCNY = threeCityEUR * 8 + totalCNY + 2634;
       document.getElementById('europeGrandCard').innerHTML = `
         <div>
-          <div class="text-[11px] text-slate-300">欧洲全程双人参考（前三城实时 €${threeCityEUR.toFixed(2)} + 瑞士 V5.2.1 + 已购跨城 ¥2,634）</div>
-          <div class="text-xl font-bold mt-0.5">≈ ¥${Math.round(grandEuropeCNY).toLocaleString('en-US')} <span class="text-xs font-normal text-slate-300">（不含国际机票、已付西法及因特拉肯酒店、迪士尼票）</span></div>
+          <div class="text-[11px] text-slate-300">V5.4 瑞士费用参考（STP 与少女峰已纳入「预算计算器」¥14,000 未来预算池，不重复计费）</div>
+          <div class="text-xl font-bold mt-0.5">瑞士境内 CHF ${totalCHF.toFixed(2)} <span class="text-xs font-normal text-slate-300">≈ ¥${Math.round(totalCHF * exchangeRate).toLocaleString('en-US')} + 苏黎世已付 ¥${zurichHotelCNY.toLocaleString('en-US')}</span></div>
         </div>
-        <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold shrink-0">实时全联动</span>
+        <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold shrink-0">V5.4 无重复计费</span>
       `;
 
       const rows = [
         { name: `6日 STP（${adults}成人×${adultPrice} + ${youths}青年×${youthPrice}）`, note: promo ? '待购买 · 八折促销' : '常规原价', val: `CHF ${passCost.toFixed(2)}` },
         { name: '少女峰往返补票（D2）', note: 'STP 折扣估算 · 待核实', val: 'CHF 302.40' },
         { name: '少女峰可选座位预约', note: reserveSeat ? 'CHF 10/人 · 已计入' : '未预约（可选）', val: `CHF ${seatCost.toFixed(2)}` },
-        { name: `瑞士莲巧克力博物馆（${lindtMode === 'student' ? '学生票' : '成人票'}）`, note: 'D5 建议约 14:00', val: `CHF ${lindtCost.toFixed(2)}` },
         { name: '卢塞恩火车站行李寄存（D4 唯一付费）', note: '约 10h20m 保守估算', val: `CHF ${lockerCost.toFixed(2)}` },
         { name: `5 天双人餐饮（CHF ${dailyFood}/天）`, note: '默认 120×5=600', val: `CHF ${foodCost.toFixed(2)}` },
         { name: 'ibis Zürich City West 到店城市税', note: '到店另付（截图约 ¥58.64）', val: 'CHF 7.00' },
